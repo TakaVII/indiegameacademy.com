@@ -1,27 +1,27 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import VideoClass from "../../components/VideoClass.astro";
+import ProofStrip from "../../components/ProofStrip.astro";
 import { programs, links } from "../../config";
 const l1 = programs.level1;
 const faqs = [
-  { q: "Is Level 1 really free?", a: "Yes. Level 1 is free, and it's staying that way." },
   { q: "Do I need experience?", a: "No. Level 1 is built for total beginners, career changers and hobbyists." },
   { q: "What will we build?", a: "A small game, start to finish. The game and the engine change every cohort: recent weekends covered a 3D platformer in Unreal and a 2D platformer in Unity." },
   { q: "Where does it happen?", a: "Live and online, in the IGA Discord, over one weekend." },
 ];
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 1: Embark",
-  description: "A free weekend game development bootcamp for beginners, taught live online by industry professionals.",
+  description: "A weekend game development bootcamp for beginners, taught live online by industry professionals.",
   provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD", category: "Free" },
 };
 ---
-<Base title="Level 1: Embark — free weekend game dev bootcamp" description="Level 1 is a free, live weekend bootcamp for beginners: make your first game and get a taste of design, production, art and narrative with industry professionals." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 1: Embark" }]} schema={courseSchema}>
+<Base title="Level 1: Embark — weekend game dev bootcamp for beginners" description="Level 1 is a live weekend bootcamp for beginners: make your first game and get a taste of design, production, art and narrative with industry professionals." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 1: Embark" }]} schema={courseSchema}>
   <section class="page-hero page-hero--banners">
     <div class="wrap">
-      <span class="kicker" style="color:var(--white)">Level 1: Embark · Free</span>
+      <span class="kicker" style="color:var(--white)">Level 1: Embark · For beginners</span>
       <h1>Make your first game in a weekend</h1>
-      <p class="lead">Ever dreamt of making your own game but don't know where to begin? Level 1 is a free, live weekend bootcamp. You'll build a small game with classmates and get a taste of the whole game development pie.</p>
+      <p class="lead">Ever dreamt of making your own game but don't know where to begin? Level 1 is a live weekend bootcamp. You'll build a small game with classmates and get a taste of the whole game development pie.</p>
       <div class="row">
         <a class="iga-btn iga-btn--primary" href={l1.cta.href}>{l1.cta.label}</a>
         <a class="iga-btn iga-btn--secondary" href={links.discord}>Join the Discord</a>
@@ -30,7 +30,7 @@ const courseSchema = {
         <div><dt>Next weekend</dt><dd>{l1.next || "Coming soon: get notified"}</dd></div>
         <div><dt>Length</dt><dd>One weekend of live lessons</dd></div>
         <div><dt>Where</dt><dd>Online, in our Discord</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Price</dt><dd>Announced with the next date</dd></div>
         <div><dt>Experience</dt><dd>None needed</dd></div>
       </dl>
     </div>
@@ -60,11 +60,23 @@ const courseSchema = {
   </section>
 
   <section class="section section--card">
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <h2>Watch a recent IGA class</h2>
+        <p class="lead">Rapid prototyping: how to turn a game idea into something playable fast, then improve it. Level 1 works the same way, live and with classmates.</p>
+      </div>
+      <VideoClass id="DUfJVmLuRLc" title="Rapid prototyping and the iterative design process" label="Watch the class" />
+    </div>
+  </section>
+
+  <section class="section section--card">
     <div class="wrap" style="max-width:860px">
       <h2>Questions</h2>
       <div class="faq">{faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div>
     </div>
   </section>
+
+  <ProofStrip />
 
   <CtaBand title="Ready for the next step?" text="After Level 1, go solo in Level 2 or join a team in Level 3." primary={{ label: "See Level 2", href: "/programs/level-2/" }} secondary={{ label: "See Level 3", href: "/programs/level-3/" }} />
 </Base>

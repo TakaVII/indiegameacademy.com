@@ -1,0 +1,26 @@
+---
+/** Graduate quote(s) plus the Course Report badge. Used on the Level pages. */
+import { links } from "../config";
+import { testimonials } from "../data/testimonials";
+interface Props { count?: number; title?: string }
+const { count = 2, title = "What graduates say" } = Astro.props;
+---
+<section class="section section--card proof-strip">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <div class="grid grid--2">
+      {testimonials.slice(0, count).map((t) => (
+        <figure class="quote"><blockquote>"{t.quote}"</blockquote><figcaption><b>{t.name}</b>{t.role}</figcaption></figure>
+      ))}
+    </div>
+    <a class="proof-strip__cr" href={links.courseReport} rel="noopener" data-cta="course-report">
+      <img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" />
+      <span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span>
+    </a>
+  </div>
+</section>
+<style>
+  .proof-strip__cr { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: #fff; border-radius: 14px; color: var(--night-navy); font-weight: 600; text-decoration: none; }
+  .proof-strip__cr:hover span { text-decoration: underline; }
+  .proof-strip__cr img { width: 220px; height: auto; }
+</style>

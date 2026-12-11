@@ -1,0 +1,24 @@
+---
+import { partners } from "../data/partners";
+---
+<section class="section partners" aria-labelledby="partners-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="partners-title">Our partners &amp; friends!</h2>
+      <p>The job boards, events and communities we team up with.</p>
+    </div>
+    <ul class="partners__grid" role="list">
+      {partners.map((p) => (
+        <li><a href={p.href} rel="noopener" data-cta={`partner-${p.name}`} aria-label={p.name}><img src={p.logo} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .partners__grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .partners__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1000px) { .partners__grid { grid-template-columns: repeat(6, 1fr); } }
+  .partners__grid a { display: flex; align-items: center; justify-content: center; height: 110px; padding: var(--space-4); background: #fff; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+  .partners__grid a:hover, .partners__grid a:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+  .partners__grid img { max-height: 78px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+</style>

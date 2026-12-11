@@ -52,10 +52,11 @@ export const programs = {
   level1: {
     name: "Level 1: Embark",
     short: "Level 1",
-    price: "Free",
+    // Level 1 will likely become paid (2026-12-11): no "free" wording anywhere until the price is set.
+    price: "Price with next date",
     length: "One weekend",
     next: "", // e.g. "Saturday, December 6, 2026"
-    cta: links.level1Tickets ? { label: "Get a free ticket", href: links.level1Tickets } : { label: "Get notified", href: links.newsletter },
+    cta: links.level1Tickets ? { label: "Get your ticket", href: links.level1Tickets } : { label: "Get notified", href: links.newsletter },
   },
   level2: {
     name: "Level 2: Explore",
@@ -114,10 +115,9 @@ export const nav = [
     label: "Programs",
     href: "/programs/",
     children: [
-      { label: "Level 1: Embark (free)", href: "/programs/level-1/" },
+      { label: "Level 1: Embark", href: "/programs/level-1/" },
       { label: "Level 2: Explore", href: "/programs/level-2/" },
       { label: "Level 3: Publish", href: "/programs/level-3/" },
-      { label: "Masterclasses", href: "/programs/masterclasses/" },
       { label: "All programs", href: "/programs/" },
     ],
   },
@@ -140,7 +140,6 @@ export const nav = [
     href: "/about/",
     children: [
       { label: "About IGA", href: "/about/" },
-      { label: "Professors", href: "/about/professors/" },
       { label: "FAQ", href: "/faq/" },
       { label: "Press kit", href: "/press/" },
     ],

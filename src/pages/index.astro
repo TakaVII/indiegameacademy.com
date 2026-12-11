@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import GameCard from "../components/GameCard.astro";
 import Path from "../components/Path.astro";
 import CtaBand from "../components/CtaBand.astro";
+import Partners from "../components/Partners.astro";
 import { programs, stats, links, gauntlet } from "../config";
 import games from "../data/games.json";
 import { testimonials } from "../data/testimonials";
@@ -13,7 +14,7 @@ const featured = ["mecha-marauders", "rose-to-revolution", "fig-broccoli", "mete
   .filter(Boolean) as typeof games;
 const l3 = programs.level3;
 ---
-<Base title="Indie Game Academy" description="Live, online game development school. Build and launch a game with a team in 8 weeks, pitch it to publishers, and learn to run an indie studio. Level 1 is free.">
+<Base title="Indie Game Academy" description="Live, online game development school. Build and launch a game with a team in 8 weeks, pitch it to publishers, and learn to run an indie studio.">
   <section class="hero">
     <div class="wrap hero__inner">
       <div class="hero__copy">
@@ -22,9 +23,9 @@ const l3 = programs.level3;
         <p class="lead">Indie Game Academy is a live, online game dev school. You learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
         <div class="row">
           <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
-          <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">Start free with Level 1</a>
+          <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
         </div>
-        <p class="caption hero__note">{l3.next ? l3.next : "Level 3: 8 weeks, live, $999 (scholarships available)."} Level 1 is free.</p>
+        <p class="caption hero__note">{l3.next ? l3.next : "Level 3: 8 weeks, live, $999 (scholarships available)."}</p>
       </div>
       <div class="hero__art">
         <img src="/brand/iga-crest.png" alt="Indie Game Academy crest" width="420" height="420" fetchpriority="high" />
@@ -60,7 +61,7 @@ const l3 = programs.level3;
     <div class="wrap">
       <div class="section-head">
         <span class="kicker" style="color:var(--white)">Your path</span>
-        <h2 style="text-shadow:0 3px 0 var(--night-navy)">Start free. Level up when you're ready.</h2>
+        <h2 style="text-shadow:0 3px 0 var(--night-navy)">Start where you are. Level up when you're ready.</h2>
         <p>Every program ends with something real in your hands: a game, a team, a pitch. Take them in order or jump in where you are.</p>
       </div>
       <Path />
@@ -117,8 +118,8 @@ const l3 = programs.level3;
         <span class="kicker">After Level 3</span>
         <h2>The Indie Game Foundry</h2>
         <p class="lead">Our publishing arm. The Foundry helps the most promising IGA games reach players on Steam.</p>
-        <ul class="checks">
-          {foundryGames.map((g) => <li><b>{g.title}</b> by {g.studio}. <a href={g.steam}>Wishlist on Steam</a></li>)}
+        <ul class="foundry-strip" role="list">
+          {foundryGames.map((g) => <li><a href={g.steam} data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
         </ul>
         <a class="iga-btn iga-btn--secondary" href="/foundry/">Meet the Foundry</a>
       </div>
@@ -152,9 +153,14 @@ const l3 = programs.level3;
           </figure>
         ))}
       </div>
-      <p class="mt-8 caption">Rated 4.97/5 by graduates on <a href={links.courseReport}>Course Report</a>.</p>
+      <a class="course-report" href={links.courseReport} rel="noopener" data-cta="course-report">
+        <img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" />
+        <span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span>
+      </a>
     </div>
   </section>
+
+  <Partners />
 
   <section class="section">
     <div class="wrap split">
@@ -183,6 +189,14 @@ const l3 = programs.level3;
   @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.3fr 0.7fr; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-4); }
+  .foundry-strip { list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-6); display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .foundry-strip a { display: block; color: inherit; text-decoration: none; }
+  .foundry-strip img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .foundry-strip span { display: block; font-size: .85rem; margin-top: var(--space-2); }
+  .foundry-strip a:hover span { text-decoration: underline; }
+  .course-report { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: #fff; border-radius: 14px; color: var(--night-navy); font-weight: 600; text-decoration: none; }
+  .course-report:hover span { text-decoration: underline; }
+  .course-report img { width: 220px; height: auto; }
   .hero__art img { width: min(100%, 380px); margin: 0 auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
   @media (max-width: 899px) { .hero__art { display: none; } .hero { padding: var(--space-12) 0; } }
 </style>

@@ -32,11 +32,15 @@ import { foundryGames } from "../data/foundry";
       </div>
       <div class="grid grid--3">
         {foundryGames.map((g) => (
-          <article class="card">
+          <article class="card foundry-game">
+            <a class="foundry-game__img" href={g.steam} tabindex="-1" aria-hidden="true"><img src={g.image} alt="" width="460" height="215" loading="lazy" /></a>
             <span class="kicker">{g.studio}</span>
             <h3>{g.title}</h3>
             <p>{g.pitch}</p>
-            <div class="card__foot"><a class="iga-btn iga-btn--primary iga-btn--small" href={g.steam}>Wishlist on Steam</a></div>
+            <div class="card__foot row">
+              <a class="iga-btn iga-btn--primary iga-btn--small" href={g.steam} data-cta={`wishlist-${g.title}`}>Wishlist on Steam</a>
+              {g.demo && <a class="iga-btn iga-btn--ghost iga-btn--small" href={g.demo}>Play the demo</a>}
+            </div>
           </article>
         ))}
       </div>
@@ -70,4 +74,7 @@ import { foundryGames } from "../data/foundry";
 <style>
   .foundry-logos { display: flex; gap: var(--space-8); align-items: center; justify-content: center; }
   .foundry-logos img { width: 45%; max-width: 220px; height: auto; }
+  .foundry-game { overflow: hidden; }
+  .foundry-game__img { display: block; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-4); }
+  .foundry-game__img img { width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; display: block; }
 </style>

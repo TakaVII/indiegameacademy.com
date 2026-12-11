@@ -2,9 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import GameCard from "../../components/GameCard.astro";
+import VideoClass from "../../components/VideoClass.astro";
 import { programs, links } from "../../config";
 import games from "../../data/games.json";
-import professors from "../../data/professors.json";
 import { testimonials } from "../../data/testimonials";
 
 const l3 = programs.level3;
@@ -12,7 +12,7 @@ const showcase = ["rose-to-revolution", "mecha-marauders", "meteor-down"].map((s
 const faqs = [
   { q: "Is Level 3 live or self-paced?", a: "Live. You meet twice a week, Tuesdays and Thursdays, 6:30-8:30 PM EST, in our Discord. Sessions are recorded for enrolled students in case you miss one." },
   { q: "Do I need a team?", a: "No. Bring your own team of any size, come solo, or let us form a team for you at the Sorting Ceremony in week one. Teams run from 1 to 7 people." },
-  { q: "What level do I need to be?", a: "You should have finished a few small projects or game jams in any discipline: programming, art, design, writing, audio, production or marketing. If you're brand new, start with Level 1 (free)." },
+  { q: "What level do I need to be?", a: "You should have finished a few small projects or game jams in any discipline: programming, art, design, writing, audio, production or marketing. If you're brand new, start with Level 1." },
   { q: "How much time does it take?", a: "Two 2-hour live classes a week, plus the time your team spends building." },
   { q: "How do scholarships work?", a: `Scholarships are a lottery: apply, and if you're drawn you pay ${l3.scholarshipPrice} (60% off) instead of ${l3.price}.` },
   { q: "Will Level 3 get me a job?", a: "We don't promise jobs or placements. We help you ship a game, build a team and learn to run a studio. Graduates have gone on to found studios and earn game credits." },
@@ -38,7 +38,6 @@ const sessions = [
   "Data and metrics", "Business and budgeting", "Go-to-market", "Social media marketing",
   "Founding and funding", "How to pitch your game", "Live service planning", "Final pitch",
 ];
-const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christina-marie-drake", "viktor-blanke-2"].includes(p.slug));
 ---
 <Base title="Level 3: Publish — launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $999, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
@@ -77,6 +76,16 @@ const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christ
     </div>
   </section>
 
+  <section class="section section--card">
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <h2>See what Level 3 is like</h2>
+        <p class="lead">Teams, Houses, a launched game and Pitch Night, from the people who run it.</p>
+      </div>
+      <VideoClass id="1-E-FjTy2B8" title="IGA Level 3 returns: launch a game with a team" poster="/video-thumbs/1-E-FjTy2B8.webp" label="Watch the video" />
+    </div>
+  </section>
+
   <section class="section section--alt">
     <div class="wrap">
       <div class="section-head">
@@ -103,14 +112,7 @@ const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christ
       </div>
       <div class="stack">
         <h3 style="color:var(--headline)">Taught by industry veterans</h3>
-        <p class="muted">Led by headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU) with guest professors. Past professors include:</p>
-        {profs.map((p) => (
-          <div class="prof">
-            {p.image ? <img src={p.image} alt={p.name} loading="lazy" width="88" height="88" /> : <span></span>}
-            <div><h3>{p.name}</h3><p>{p.bio}</p></div>
-          </div>
-        ))}
-        <a href="/about/professors/">Meet all our professors</a>
+        <p class="muted">Led by headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU), with guest professors from the industry joining for their specialty.</p>
       </div>
     </div>
   </section>
@@ -131,7 +133,7 @@ const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christ
         <ul class="checks crosses">
           <li>You want a recorded course to watch at your own pace.</li>
           <li>You're looking for a job guarantee. We don't offer one.</li>
-          <li>You've never made a game. Start with <a href="/programs/level-1/">Level 1</a>, it's free.</li>
+          <li>You've never made a game. Start with <a href="/programs/level-1/">Level 1</a>.</li>
           <li>You can't make two evening classes a week (EST) for 8 weeks.</li>
         </ul>
       </div>
@@ -167,6 +169,7 @@ const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christ
       <div class="grid grid--2 mt-8">
         {testimonials.slice(0, 2).map((t) => <figure class="quote"><blockquote>"{t.quote}"</blockquote><figcaption><b>{t.name}</b>{t.role}</figcaption></figure>)}
       </div>
+      <a class="cr-badge" href={links.courseReport} rel="noopener" data-cta="course-report"><img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" /><span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span></a>
     </div>
   </section>
 
@@ -182,3 +185,9 @@ const profs = professors.filter((p) => ["renee-gittins", "sybil-collas", "christ
 
   <CtaBand title="Launch a dang game." text={`Level 3 is ${l3.price} for 8 weeks, with scholarships at ${l3.scholarshipPrice}. ${l3.next || "Apply now and we'll confirm the next start date."}`} primary={{ label: "Apply to Level 3", href: l3.cta.href }} secondary={{ label: "Book a free chat", href: links.consultation }} />
 </Base>
+
+<style>
+  .cr-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: #fff; border-radius: 14px; color: var(--night-navy); font-weight: 600; text-decoration: none; }
+  .cr-badge img { width: 220px; height: auto; }
+  .cr-badge:hover span { text-decoration: underline; }
+</style>

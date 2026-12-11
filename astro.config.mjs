@@ -19,12 +19,14 @@ const redirects = {
   "/class-schedule": "/programs/",
   "/pricing": "/programs/",
   "/education-pathway": "/programs/",
-  "/live-masterclass-series": "/programs/masterclasses/",
+  "/live-masterclass-series": "/programs/",
+  "/programs/masterclasses": "/programs/",
+  "/about/professors": "/about/",
   // Foundry
   "/foundry-cohort-0": "/foundry/",
   "/foundryquest": "/foundry/",
   // About
-  "/our-professors": "/about/professors/",
+  "/our-professors": "/about/",
   "/values": "/about/#values",
   "/press-kit": "/press/",
   "/press-release-guide": "/press/",
@@ -60,7 +62,7 @@ const redirects = {
 const legacy = JSON.parse(fs.readFileSync(new URL("./src/data/legacy-redirects.json", import.meta.url), "utf8"));
 Object.assign(redirects, legacy);
 for (const g of games) redirects[`/game/${g.oldSlug}`] = `/games/${g.slug}/`;
-for (const p of professors) redirects[`/professors/${p.slug}`] = `/about/professors/#${p.slug}`;
+for (const p of professors) redirects[`/professors/${p.slug}`] = "/about/";
 
 export default defineConfig({
   site: "https://indiegameacademy.com",

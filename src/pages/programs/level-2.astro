@@ -1,11 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import GameCard from "../../components/GameCard.astro";
+import VideoClass from "../../components/VideoClass.astro";
+import ProofStrip from "../../components/ProofStrip.astro";
+import games from "../../data/games.json";
 import { programs, links, site } from "../../config";
 const l2 = programs.level2;
 // The holiday price shows until the end of saleEnds (EST). Built after that date, the page shows only the base price;
 // pages built before it hide the sale lines in the browser once the date passes (script in PromoBar).
 const saleOn = new Date(`${l2.saleEnds}T23:59:59-05:00`).getTime() > Date.now();
+// 3D platformers made by IGA students (genres from the games archive).
+const platformers = ["super-shallot-gals", "my-grave-adventure", "animal-attacker"].map((s) => games.find((g) => g.slug === s)).filter(Boolean) as typeof games;
+// The eight live classes of the January 2027 cohort (Tue + Thu, 6:30-8:30 PM EST).
+const classDates = [["Tue", "Jan 19"], ["Thu", "Jan 21"], ["Tue", "Jan 26"], ["Thu", "Jan 28"], ["Tue", "Feb 2"], ["Thu", "Feb 4"], ["Tue", "Feb 9"], ["Thu", "Feb 11"]];
 const usingFallback = !links.level2Deposit && !links.level2Register;
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 2: Explore",
@@ -69,6 +77,16 @@ const steps = links.level2Deposit ? [
     </div>
   </section>
 
+  <section class="section section--card">
+    <div class="wrap split l2-video">
+      <div>
+        <h2>Watch a class before you sign up</h2>
+        <p class="lead">In this free class we open Unreal from nothing and start building a 3D platformer. Level 2 takes that kind of project all the way to a finished game, live, over eight classes.</p>
+      </div>
+      <VideoClass id="vZqhTMe3x_c" title="How to build a 3D platformer in Unreal" badge="/brand/level-2-badge.png" label="Watch the free class" />
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap grid grid--2">
       <div>
@@ -91,8 +109,45 @@ const steps = links.level2Deposit ? [
     </div>
   </section>
 
+  <section class="section section--banners">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 style="text-shadow:0 3px 0 var(--night-navy)">Eight live classes, two a week</h2>
+        <p>Every Tuesday and Thursday, 6:30-8:30 PM EST, live in our Discord. Four weeks, from an empty project to your own game.</p>
+      </div>
+      <ol class="l2-cal" role="list">
+        {classDates.map(([d, date], i) => (
+          <li class={i === classDates.length - 1 ? "is-last" : ""}><span class="l2-cal__n">Class {i + 1}</span><span class="l2-cal__d">{d}</span><span class="l2-cal__date">{date}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3D platformers made by IGA students</h2>
+        <p>Built by student teams in our programs.</p>
+      </div>
+      <div class="grid grid--3">{platformers.map((g) => <GameCard game={g} />)}</div>
+    </div>
+  </section>
+
   <section class="section section--tight">
     <div class="wrap">
+      <div class="l2-price">
+        <div class="l2-price__main">
+          <p class="l2-price__label">Level 2 · January 2027</p>
+          {saleOn && <p data-until={l2.saleEnds}><s>{l2.price}</s> <b>{l2.salePrice}</b> <span>{l2.saleLabel.toLowerCase()} until {l2.saleEndsText}</span></p>}
+          {saleOn ? <p data-after={l2.saleEnds} hidden><b>{l2.price}</b></p> : <p><b>{l2.price}</b></p>}
+        </div>
+        <ul class="l2-price__list" role="list">
+          <li><b>{l2.deposit}</b> holds your spot today</li>
+          <li><b>{l2.scholarshipPrice}</b> with a scholarship (apply after you sign up)</li>
+          <li>8 live classes and your own 3D platformer</li>
+          <li>Buy it for yourself or as a gift for a friend</li>
+        </ul>
+      </div>
       <h2>How to join</h2>
       <ol class="steps">
         {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
@@ -103,6 +158,8 @@ const steps = links.level2Deposit ? [
       <p class="muted" style="margin-top:var(--space-4)">Buying Level 2 for a friend? Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we'll put the spot in their name.</p>
     </div>
   </section>
+
+  <ProofStrip />
 
   <CtaBand title="Want to build with a team?" text="Level 3 puts you in a team for 8 weeks, launches your game and ends at Pitch Night." primary={{ label: "See Level 3", href: "/programs/level-3/" }} secondary={{ label: "Join the Discord", href: links.discord }} />
 </Base>
@@ -116,4 +173,22 @@ const steps = links.level2Deposit ? [
   .steps li::before { content: counter(s); font-family: var(--font-display); color: var(--golden-yellow); font-size: 28px; }
   .steps h3 { margin: var(--space-2) 0; font-size: 18px; }
   .steps p { margin: 0; }
+  .l2-video { align-items: center; }
+  .l2-cal { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .l2-cal { grid-template-columns: repeat(4, 1fr); } }
+  .l2-cal li { background: var(--night-navy); border: 2px solid rgba(255,255,255,.12); border-radius: var(--radius-md); padding: var(--space-4) var(--space-3); text-align: center; display: grid; gap: 2px; }
+  .l2-cal li.is-last { border-color: var(--golden-yellow); }
+  .l2-cal__n { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--golden-yellow); font-weight: 700; }
+  .l2-cal__d { color: #fff; opacity: .8; }
+  .l2-cal__date { font-family: var(--font-display); color: #fff; font-size: 22px; }
+  .l2-price { display: grid; gap: var(--space-6); align-items: center; margin-bottom: var(--space-12); padding: var(--space-8); border-radius: var(--radius-md); background: linear-gradient(135deg, #6657EA 0%, #25225A 100%); color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+  @media (min-width: 800px) { .l2-price { grid-template-columns: 1fr 1.2fr; } }
+  .l2-price p { margin: 0; }
+  .l2-price__label { font-weight: 700; opacity: .9; margin-bottom: var(--space-2) !important; }
+  .l2-price__main b { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 72px); color: var(--golden-yellow); line-height: 1; }
+  .l2-price__main s { font-size: 24px; opacity: .7; margin-right: var(--space-2); }
+  .l2-price__main span { display: block; margin-top: var(--space-2); }
+  .l2-price__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+  .l2-price__list li { padding-left: 28px; position: relative; }
+  .l2-price__list li::before { content: "★"; position: absolute; left: 0; color: var(--golden-yellow); }
 </style>

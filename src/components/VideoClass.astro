@@ -1,0 +1,46 @@
+---
+/**
+ * A YouTube video that loads only when clicked (no YouTube cookies or scripts before that).
+ * The poster is our own artwork (`poster` image, or a branded card with `badge`), so community
+ * members' names from Discord screenshots never show on the page.
+ */
+interface Props { id: string; title: string; badge?: string; poster?: string; label?: string }
+const { id, title, badge = "/brand/iga-crest-256.png", poster, label = "Watch the class" } = Astro.props;
+---
+<div class="video-class" data-yt={id}>
+  <button type="button" class="video-class__btn" aria-label={`Play video: ${title}`} data-cta={`video-${id}`}>
+    {poster
+      ? <><img class="video-class__poster" src={poster} alt="" width="960" height="540" loading="lazy" /><span class="video-class__play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#F6517C"/><path d="M45 24 27 14v20z" fill="#fff"/></svg><span>{label}</span></span></>
+      : <span class="video-class__card"><img src={badge} alt="" width="180" height="180" loading="lazy" /><span class="video-class__title">{title}</span><span class="video-class__play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#F6517C"/><path d="M45 24 27 14v20z" fill="#fff"/></svg><span>{label}</span></span></span>}
+  </button>
+</div>
+<script is:inline>
+  document.querySelectorAll(".video-class").forEach(function (box) {
+    var btn = box.querySelector("button");
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?autoplay=1&rel=0";
+      f.title = btn.getAttribute("aria-label").replace("Play video: ", "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+</script>
+<style>
+  .video-class { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); background: var(--night-navy); }
+  .video-class :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-class__btn { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .video-class__btn:focus-visible { outline: 3px solid var(--golden-yellow); outline-offset: -3px; }
+  .video-class__poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-class__card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); text-align: center; background: radial-gradient(circle at 50% 35%, #6657EA 0%, #25225A 55%, #1A1840 100%); }
+  .video-class__card img { width: clamp(70px, 18%, 140px); height: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.4)); }
+  .video-class__title { font-family: var(--font-display); color: #fff; font-size: clamp(16px, 2vw, 24px); line-height: 1.15; max-width: 22ch; }
+  .video-class__play { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(26,24,64,.85); color: #fff; font-weight: 700; white-space: nowrap; transition: transform .15s ease; }
+  .video-class__play svg { width: 40px; height: auto; }
+  .video-class__btn:hover .video-class__play { transform: translateX(-50%) scale(1.06); }
+  .video-class__card .video-class__play { position: static; transform: none; margin-top: var(--space-2); }
+  .video-class__btn:hover .video-class__card .video-class__play { transform: scale(1.06); }
+</style>
