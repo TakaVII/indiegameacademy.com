@@ -21,7 +21,7 @@ export const gauntlet = {
 };
 
 export const links = {
-  discord: "https://discord.gg/xDMFw4mdtX",
+  discord: "https://discord.gg/9FR7g72bxj",
   newsletter: "https://mailchi.mp/a607b7639271/iga-email-signup",
   // Mailchimp embedded form action (same audience as the signup page). Leave empty to link to the signup page instead.
   newsletterAction: "",
