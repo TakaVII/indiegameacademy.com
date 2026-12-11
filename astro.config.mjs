@@ -55,6 +55,10 @@ const redirects = {
   "/team-management": "/",
   "/team-management-2": "/",
 };
+// Old WordPress archive, tag, student, event and shop URLs (read from the live WP sitemaps 2026-12-11).
+// Template and test pages (/elementor-hf/, /cohart-category/, /delete-me-testing-shortcodes/) are left to 404 on purpose.
+const legacy = JSON.parse(fs.readFileSync(new URL("./src/data/legacy-redirects.json", import.meta.url), "utf8"));
+Object.assign(redirects, legacy);
 for (const g of games) redirects[`/game/${g.oldSlug}`] = `/games/${g.slug}/`;
 for (const p of professors) redirects[`/professors/${p.slug}`] = `/about/professors/#${p.slug}`;
 

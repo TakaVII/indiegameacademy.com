@@ -8,6 +8,8 @@ export const site = {
   description:
     "Indie Game Academy is a live, online game development school. Learn with industry veterans, build and launch a game with a team, and pitch it to publishers.",
   email: "team@indiegameacademy.com",
+  // Google Tag Manager container for indiegameacademy.com. A PUBLIC_GTM_ID repository variable overrides it.
+  gtm: "GTM-5HWHDT7",
 };
 
 // The Gauntlet stays internal until the formal announcement (January 2027).
@@ -24,6 +26,10 @@ export const links = {
   // Mailchimp embedded form action (same audience as the signup page). Leave empty to link to the signup page instead.
   newsletterAction: "",
   level3Apply: "https://form.jotform.com/261977870970676",
+  // Level 2 (January 2027 cohort). Stripe payment link for the $99 deposit, and the Jotform registration form.
+  // While both are empty, Level 2 buttons go to the consultation call so they never break.
+  level2Deposit: "",
+  level2Register: "https://form.jotform.com/260064398621357",
   // Set to the Eventbrite page of the next Level 1 weekend. Until then Level 1 sends people to the newsletter.
   level1Tickets: "",
   consultation: "https://calendly.com/if-you-willem/iga-career-consultation",
@@ -54,10 +60,24 @@ export const programs = {
   level2: {
     name: "Level 2: Explore",
     short: "Level 2",
-    price: "$499",
-    length: "One month",
-    next: "",
-    cta: { label: "Join the waitlist", href: links.newsletter },
+    price: "$599",
+    // Holiday price, shown until the end of saleEnds (EST). After that date the pages show the base price.
+    salePrice: "$449",
+    saleLabel: "Holiday price",
+    saleEnds: "2026-12-31",
+    saleEndsText: "December 31",
+    deposit: "$99",
+    scholarshipPrice: "$299",
+    length: "4 weeks",
+    schedule: "Tuesdays and Thursdays, 6:30-8:30 PM EST",
+    project: "a 3D platformer in Unreal Engine",
+    next: "Starts Tuesday, January 19, 2027",
+    nextShort: "Jan 19",
+    cta: links.level2Deposit
+      ? { label: "Hold my spot for $99", href: links.level2Deposit }
+      : links.level2Register
+        ? { label: "Register for Level 2", href: links.level2Register }
+        : { label: "Book a chat to join", href: links.consultation },
   },
   level3: {
     name: "Level 3: Publish",
@@ -70,6 +90,15 @@ export const programs = {
     earlyBird: "", // e.g. "Early bird ($200 off) closes Friday, January 15"
     cta: { label: "Apply now", href: links.level3Apply },
   },
+};
+
+// Site-wide promo bar above the header. Hidden automatically after endsOn (end of day, EST). Set to null for none.
+export const promo: { id: string; text: string; cta: string; href: string; endsOn: string } | null = {
+  id: "l2-jan-2027",
+  text: "Level 2 starts January 19: build a 3D platformer in Unreal. Holiday price $449 until December 31.",
+  cta: "See Level 2",
+  href: "/programs/level-2/",
+  endsOn: "2027-01-19",
 };
 
 // Public proof points (sources in the IGA notes: .agents/product-marketing.md).

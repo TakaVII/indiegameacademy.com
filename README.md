@@ -35,7 +35,13 @@ Node 22+.
 - Programs moved to `/programs/level-1/`, `/programs/level-2/`, `/programs/level-3/`. Every old URL in the WordPress sitemap has a redirect page (meta refresh + canonical) defined in `astro.config.mjs`.
 
 ## Analytics
-Set a repository variable `PUBLIC_GTM_ID` (Settings > Secrets and variables > Actions > Variables) to load Google Tag Manager.
+Google Tag Manager loads container `GTM-5HWHDT7` from `site.gtm` in `src/config.ts`; a repository variable `PUBLIC_GTM_ID` overrides it. Outbound CTA clicks push `iga_cta_click` (with `cta_type`: apply_or_register, level2_deposit, book_chat, discord_join, email_signup, level1_ticket, internal) to the dataLayer; set up a GA4 event tag on it in GTM.
+
+**Promo bar:** `promo` in `src/config.ts` (text, link, `endsOn`). Anything marked `data-until="YYYY-MM-DD"` hides itself after that day (EST) even without a rebuild; `data-after` shows content only after that day.
+
+**Level 2 (Jan 2027 cohort):** dates, prices (base $599, holiday $449 until Dec 31, $99 deposit, $299 scholarship) and links in `level2` / `links.level2Deposit` / `links.level2Register` in `src/config.ts`. Registration is Jotform 260064398621357. Paste the Stripe deposit link into `level2Deposit` when it exists: the main button then becomes "Hold my spot for $99" and the join steps reorder themselves.
+
+**Old WordPress URLs:** `src/data/legacy-redirects.json` (187 entries from the WP sitemap) is merged into the redirects in `astro.config.mjs`.
 
 ## Deploy: GitHub Pages
 1. Repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.

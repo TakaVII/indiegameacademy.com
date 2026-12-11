@@ -1,0 +1,31 @@
+---
+// Thin announcement bar above the header, driven by `promo` in src/config.ts.
+// The inline script also handles dated content anywhere on the page:
+//   data-until="YYYY-MM-DD"  hidden after that day ends (EST)
+//   data-after="YYYY-MM-DD"  shown only after that day ends (EST)
+import { promo } from "../config";
+const expired = promo ? new Date(`${promo.endsOn}T23:59:59-05:00`).getTime() < Date.now() : true;
+---
+{promo && !expired && (
+  <div class="promo-bar" data-until={promo.endsOn}>
+    <div class="wrap promo-bar__in">
+      <p>{promo.text}</p>
+      <a href={promo.href} data-cta="promo-bar">{promo.cta} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+)}
+<script is:inline>
+  (function () {
+    var end = function (d) { return new Date(d + "T23:59:59-05:00").getTime(); };
+    var now = Date.now();
+    document.querySelectorAll("[data-until]").forEach(function (el) { if (now > end(el.getAttribute("data-until"))) el.hidden = true; });
+    document.querySelectorAll("[data-after]").forEach(function (el) { el.hidden = now <= end(el.getAttribute("data-after")); });
+  })();
+</script>
+<style>
+  .promo-bar { background: var(--academy-purple, #6657ea); color: #fff; font-size: 14px; }
+  .promo-bar__in { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: center; padding-block: 8px; text-align: center; }
+  .promo-bar p { margin: 0; }
+  .promo-bar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .promo-bar[hidden] { display: none; }
+</style>

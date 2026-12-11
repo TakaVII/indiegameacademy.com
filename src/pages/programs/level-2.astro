@@ -1,25 +1,52 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import { programs, links } from "../../config";
+import { programs, links, site } from "../../config";
 const l2 = programs.level2;
+// The holiday price shows until the end of saleEnds (EST). Built after that date, the page shows only the base price;
+// pages built before it hide the sale lines in the browser once the date passes (script in PromoBar).
+const saleOn = new Date(`${l2.saleEnds}T23:59:59-05:00`).getTime() > Date.now();
+const usingFallback = !links.level2Deposit && !links.level2Register;
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 2: Explore",
-  description: "A one-month live online game development bootcamp: hone technical skills and take a complete game through the solo dev pipeline to release.",
+  description: "A four-week live online game development course: build a 3D platformer in Unreal Engine, with light code and Blueprints, in two live classes a week.",
   provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
-  offers: { "@type": "Offer", price: "499", priceCurrency: "USD", category: "Paid" },
+  offers: [
+    ...(saleOn ? [{ "@type": "Offer", price: "449", priceCurrency: "USD", category: "Paid", priceValidUntil: l2.saleEnds }] : []),
+    { "@type": "Offer", price: "599", priceCurrency: "USD", category: "Paid" },
+  ],
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", startDate: "2027-01-19", endDate: "2027-02-11", courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: ["Tuesday", "Thursday"], startTime: "18:30", endTime: "20:30", scheduleTimezone: "America/New_York", startDate: "2027-01-19", endDate: "2027-02-11" } },
 };
+// Until the Stripe deposit link exists, registration comes first and we send the deposit link by email.
+const steps = links.level2Deposit ? [
+  { t: `Hold your spot with ${l2.deposit}`, d: "A small deposit saves your seat in the January cohort." },
+  { t: "Register", d: "Fill in the Level 2 registration form." },
+  { t: "Pay the rest with us", d: `We contact you to settle the balance. The ${l2.saleLabel.toLowerCase()} of ${l2.salePrice} holds until ${l2.saleEndsText}.` },
+  { t: "Want a scholarship?", d: `Scholarship applications open after you sign up. With a scholarship, Level 2 costs ${l2.scholarshipPrice}.` },
+] : [
+  { t: "Register", d: "Fill in the Level 2 registration form. It takes a few minutes." },
+  { t: `Hold your spot with ${l2.deposit}`, d: "We email you a secure link to pay the deposit that saves your seat." },
+  { t: "Pay the rest with us", d: `We contact you to settle the balance. The ${l2.saleLabel.toLowerCase()} of ${l2.salePrice} holds until ${l2.saleEndsText}.` },
+  { t: "Want a scholarship?", d: `Scholarship applications open after you sign up. With a scholarship, Level 2 costs ${l2.scholarshipPrice}.` },
+];
 ---
-<Base title="Level 2: Explore — one-month solo game dev bootcamp" description="Level 2 is a one-month live bootcamp ($499): an industry veteran guides you through the full solo dev pipeline, engine, source control and publishing a complete game." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={courseSchema}>
+<Base title="Level 2: Explore — build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30-8:30 PM EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={courseSchema}>
   <section class="page-hero page-hero--banners">
     <div class="wrap split">
       <div>
-        <span class="kicker" style="color:var(--white)">Level 2: Explore · {l2.price}</span>
-        <h1>Take a game from idea to release, solo</h1>
-        <p class="lead">A month-long bootcamp for devs who want the full solo experience. An industry veteran guides you as you customize a complete game and publish it, learning the engine, source control and release on the way.</p>
+        <span class="kicker" style="color:var(--white)">Level 2: Explore · {l2.next}</span>
+        <h1>Build a 3D platformer in Unreal in four weeks</h1>
+        <p class="lead">Two live classes a week with an industry veteran. You spend the month inside Unreal Engine, with light code and Blueprints, and finish with a 3D platformer you made.</p>
+        <p class="price-line">
+          {saleOn && <span data-until={l2.saleEnds}><b>{l2.salePrice}</b> {l2.saleLabel.toLowerCase()} until {l2.saleEndsText} <s>{l2.price}</s> · </span>}
+          {saleOn ? <span data-after={l2.saleEnds} hidden><b>{l2.price}</b> · </span> : <span><b>{l2.price}</b> · </span>}
+          <span>hold your spot with {l2.deposit}</span>
+        </p>
         <div class="row">
-          <a class="iga-btn iga-btn--primary" href={l2.cta.href}>{l2.cta.label}</a>
-          <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a free chat</a>
+          <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-hero">{l2.cta.label}</a>
+          {links.level2Deposit && links.level2Register
+            ? <a class="iga-btn iga-btn--ghost" href={links.level2Register} data-cta="l2-hero-register">Register</a>
+            : !usingFallback && <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a free chat</a>}
         </div>
       </div>
       <img class="badge-img" src="/brand/level-2-badge.png" alt="Level 2 badge: IGA Complete" width="360" height="301" />
@@ -29,11 +56,15 @@ const courseSchema = {
   <section class="section--tight">
     <div class="wrap">
       <dl class="facts" style="margin-top:0">
-        <div><dt>Next cohort</dt><dd>{l2.next || "Returning soon: join the waitlist"}</dd></div>
-        <div><dt>Length</dt><dd>One month</dd></div>
-        <div><dt>Where</dt><dd>Live, online</dd></div>
-        <div><dt>Price</dt><dd>{l2.price}</dd></div>
-        <div><dt>You leave with</dt><dd>A complete game, published by you</dd></div>
+        <div><dt>Starts</dt><dd>Tuesday, January 19, 2027</dd></div>
+        <div><dt>Schedule</dt><dd>{l2.schedule}</dd></div>
+        <div><dt>Length</dt><dd>4 weeks, 8 live classes</dd></div>
+        <div><dt>Price</dt><dd>
+          {saleOn && <span data-until={l2.saleEnds}>{l2.salePrice} until {l2.saleEndsText}, then {l2.price}</span>}
+          {saleOn ? <span data-after={l2.saleEnds} hidden>{l2.price}</span> : l2.price}
+          <br /><span class="muted">{l2.scholarshipPrice} with a scholarship</span>
+        </dd></div>
+        <div><dt>You leave with</dt><dd>Your own 3D platformer, built in Unreal</dd></div>
       </dl>
     </div>
   </section>
@@ -43,22 +74,46 @@ const courseSchema = {
       <div>
         <h2>What you'll do</h2>
         <ul class="checks">
-          <li>Customize a fully featured game (the game changes every cohort) and make it yours</li>
-          <li>Deep dive into the tools: engine basics and source control</li>
-          <li>Go through the whole solo pipeline, from ideation to release</li>
-          <li>Publish your game</li>
+          <li>Make a 3D platformer from start to finish in live classes</li>
+          <li>Get a lot of hands-on time in Unreal Engine</li>
+          <li>Use Blueprints and light code to make your game play the way you want</li>
+          <li>Ask questions live, twice a week, instead of pausing a video and guessing</li>
         </ul>
       </div>
       <div>
         <h2>Perfect for</h2>
         <ul class="checks">
           <li>Level 1 graduates who want to keep going</li>
-          <li>Aspiring solo developers who want hands-on technical skills</li>
-          <li>Anyone who wants a shipped game before joining a team in Level 3</li>
+          <li>Devs who want real Unreal Engine experience</li>
+          <li>Anyone who wants a finished game before joining a team in Level 3</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <section class="section section--tight">
+    <div class="wrap">
+      <h2>How to join</h2>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+      <div class="row" style="margin-top:var(--space-6)">
+        <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-steps">{l2.cta.label}</a>
+      </div>
+      <p class="muted" style="margin-top:var(--space-4)">Buying Level 2 for a friend? Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we'll put the spot in their name.</p>
+    </div>
+  </section>
+
   <CtaBand title="Want to build with a team?" text="Level 3 puts you in a team for 8 weeks, launches your game and ends at Pitch Night." primary={{ label: "See Level 3", href: "/programs/level-3/" }} secondary={{ label: "Join the Discord", href: links.discord }} />
 </Base>
+
+<style>
+  .price-line { font-size: 18px; margin: 0 0 var(--space-6); }
+  .price-line b { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--golden-yellow); }
+  .price-line s { opacity: .75; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .steps li { counter-increment: s; background: var(--surface-card); border-radius: var(--radius-md); padding: var(--space-4); }
+  .steps li::before { content: counter(s); font-family: var(--font-display); color: var(--golden-yellow); font-size: 28px; }
+  .steps h3 { margin: var(--space-2) 0; font-size: 18px; }
+  .steps p { margin: 0; }
+</style>
