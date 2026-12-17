@@ -18,7 +18,8 @@ const classDates = [["Tue", "Jan 19"], ["Thu", "Jan 21"], ["Tue", "Jan 26"], ["T
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 2: Explore",
   description: "A four-week live online game development course: build a 3D platformer in Unreal Engine, with light code and Blueprints, in two live classes a week.",
-  provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
+  url: "https://indiegameacademy.com/programs/level-2/",
+  provider: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" },
   offers: [
     ...(saleOn ? [{ "@type": "Offer", price: "449", priceCurrency: "USD", category: "Paid", priceValidUntil: l2.saleEnds }] : []),
     { "@type": "Offer", price: "599", priceCurrency: "USD", category: "Paid" },
@@ -63,7 +64,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 ---
-<Base title="Level 2: Explore: build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-level2.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 2: Explore, build a 3D platformer in Unreal" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-level2.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap split">
       <div>

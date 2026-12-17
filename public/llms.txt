@@ -8,7 +8,7 @@ Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ y
 
 - [Level 1: Embark](https://indiegameacademy.com/programs/level-1/): a live weekend bootcamp for beginners. Make your first small game and get a taste of design, production, art and narrative. Next date is announced on the page; join the waitlist when no cohort is open.
 - [Level 2: Explore](https://indiegameacademy.com/programs/level-2/): 4 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build your own 3D platformer in Unreal Engine. Base price $599; a $99 deposit holds your spot. Scholarship price $299, awarded by lottery (20%, 1 in 5), requested on the registration form and drawn 1 to 2 weeks before the first class; students who are not drawn pay the full price. Withdrawal before the first class gets a full refund; after the first class starts, refunds are not guaranteed. Every class is recorded. Hours outside class are not included. There are no specific prerequisites and no fixed cap on seats (cohorts normally run at about 40 students at most). The January 2027 cohort starts January 19, 2027; check the page for the current cohort and any discount dates.
-- [Level 3: Publish](https://indiegameacademy.com/programs/level-3/): 8 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build and launch an original game with a team on itch.io, then pitch it to publishers at Pitch Night. $1,199, scholarships available. No cohort is open right now: join the waitlist at https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform and IGA emails you when the next cohort is announced.
+- [Level 3: Publish](https://indiegameacademy.com/programs/level-3/): 8 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build and launch an original game with a team on itch.io, then pitch it to publishers at Pitch Night. $1,199; scholarship price $399, awarded by lottery. No cohort is open right now: join the waitlist at https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform and IGA emails you when the next cohort is announced.
 - [All programs](https://indiegameacademy.com/programs/): compare Level 1, 2 and 3.
 
 ## Publishing and student games
@@ -32,3 +32,7 @@ Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ y
 - [Press kit](https://indiegameacademy.com/press/)
 - [Course Report reviews](https://www.coursereport.com/schools/indie-game-academy): 4.97/5 average rating.
 - [Discord](https://discord.gg/9FR7g72bxj)
+
+## Optional
+
+- [Sitemap](https://indiegameacademy.com/sitemap-index.xml): every indexable page on the site.

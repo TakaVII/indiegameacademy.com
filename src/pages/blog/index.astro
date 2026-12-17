@@ -4,7 +4,7 @@ import posts from "../../data/posts.json";
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 ---
-<Base title="Blog: game design, indie studios and breaking in" description="Guides and stories from Indie Game Academy: game design documents, prototyping, narrative, marketing your indie game and running an indie studio." crumbs={[{ label: "Learn", href: "/learn/" }, { label: "Blog" }]}>
+<Base title="Blog: game design and indie studios" description="Guides and stories from Indie Game Academy: game design documents, prototyping, narrative, marketing your indie game and running an indie studio." crumbs={[{ label: "Learn", href: "/learn/" }, { label: "Blog" }]}>
   <section class="page-hero">
     <div class="wrap">
       <span class="kicker">Blog</span>

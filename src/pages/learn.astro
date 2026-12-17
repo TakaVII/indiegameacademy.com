@@ -24,7 +24,7 @@ const items = [
       {items.map((i) => (
         <article class="card">
           <span class="kicker">{i.kicker}</span>
-          <h3>{i.title}</h3>
+          <h2>{i.title}</h2>
           <p class="muted">{i.text}</p>
           <div class="card__foot"><a class="iga-btn iga-btn--primary iga-btn--small" href={i.href} {...(i.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{i.cta}</a></div>
         </article>

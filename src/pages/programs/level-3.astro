@@ -29,7 +29,8 @@ const courseSchema = {
   "@type": "Course",
   name: "Level 3: Publish",
   description: "An 8-week live online game development bootcamp: build and launch an original game with a team and pitch it to publishers.",
-  provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
+  url: "https://indiegameacademy.com/programs/level-3/",
+  provider: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" },
   offers: { "@type": "Offer", price: "1199", priceCurrency: "USD", category: "Paid" },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT4H/week" },
 };
@@ -39,7 +40,7 @@ const sessions = [
   "Founding and funding", "How to pitch your game", "Live service planning", "Final pitch",
 ];
 ---
-<Base title="Level 3: Publish: launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $1,199, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 3: Publish, launch a game with a team" description="Live, online game dev bootcamp: build an original game with a team in 8 weeks, launch it on itch.io and pitch to publishers at Pitch Night. $1,199." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap">
       <span class="kicker" style="color:var(--white)">Level 3: Publish</span>

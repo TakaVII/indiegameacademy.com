@@ -13,10 +13,11 @@ const faqs = [
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 1: Embark",
   description: "A weekend game development bootcamp for beginners, taught live online by people who ship games.",
-  provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
+  url: "https://indiegameacademy.com/programs/level-1/",
+  provider: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" },
 };
 ---
-<Base title="Level 1: Embark, weekend game dev bootcamp for beginners" description="Level 1 is a live weekend bootcamp for beginners: make your first game and get a taste of design, production, art and narrative with people who ship games." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 1: Embark" }]} schema={courseSchema}>
+<Base title="Level 1: Embark, weekend bootcamp for beginners" description="Level 1 is a live weekend bootcamp for beginners: make your first game and get a taste of design, production, art and narrative with people who ship games." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 1: Embark" }]} schema={courseSchema}>
   <section class="page-hero page-hero--banners">
     <div class="wrap">
       <span class="kicker" style="color:var(--white)">Level 1: Embark · For beginners</span>
