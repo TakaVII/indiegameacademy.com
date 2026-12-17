@@ -172,7 +172,34 @@ const faqSchema = {
           <p class="l2-price__label">Level 2 · January 2027</p>
           {saleOn && <p data-until={l2.saleEnds}><s>{l2.price}</s> <b>{l2.salePrice}</b> <span>{l2.saleLabel.toLowerCase()} until {l2.saleEndsText}</span></p>}
           {saleOn ? <p data-after={l2.saleEnds} hidden><b>{l2.price}</b></p> : <p><b>{l2.price}</b></p>}
-          <img class="l2-price__art" src="/brand/level2-price-art.jpg" alt="Level 2: Explore. A wizard jumping across floating 3D platforms toward a finish flag. Build your 3D platformer." width="1000" height="750" loading="lazy" decoding="async" />
+          <div class="l2-poster">
+            <p class="l2-poster__brand"><img src="/brand/iga-crest-256.png" alt="" width="34" height="34" loading="lazy" decoding="async" /><span>Indie Game Academy</span></p>
+            {saleOn ? (
+              <>
+                <p class="l2-poster__pill" data-until={l2.saleEnds}>{l2.saleLabel}</p>
+                <p class="l2-poster__pill" data-after={l2.saleEnds} hidden>Level 2: Explore</p>
+              </>
+            ) : (
+              <p class="l2-poster__pill">Level 2: Explore</p>
+            )}
+            <p class="l2-poster__title">Level 2<br />is here.</p>
+            <p class="l2-poster__sub">Make a 3D platformer in Unreal Engine</p>
+            <ul class="l2-poster__list" role="list">
+              {saleOn ? (
+                <>
+                  <li data-until={l2.saleEnds}><b>{l2.salePrice}</b> until {l2.saleEndsText}, then {l2.price}</li>
+                  <li data-after={l2.saleEnds} hidden><b>{l2.price}</b> for the January cohort</li>
+                </>
+              ) : (
+                <li><b>{l2.price}</b> for the January cohort</li>
+              )}
+              <li>Starts <b>Tuesday, January 19, 2027</b></li>
+              <li>Tue + Thu <b>6:30–8:30pm EST</b>, 8 live classes</li>
+              <li>Every class is <b>recorded</b></li>
+              <li><b>{l2.scholarshipPrice}</b> with a scholarship (lottery, 1 in 5)</li>
+            </ul>
+            <a class="l2-poster__cta" href={l2.cta.href} target="_blank" rel="noopener" data-cta="l2-price-poster">Hold your spot for {l2.deposit}</a>
+          </div>
         </div>
         <ul class="l2-price__list" role="list">
           <li><b>{l2.deposit}</b> today holds your spot; the remaining balance is due after signup</li>
@@ -275,8 +302,24 @@ const faqSchema = {
   .l2-price { display: grid; gap: var(--space-6); align-items: center; margin-bottom: var(--space-12); padding: var(--space-8); border-radius: var(--radius-md); background: linear-gradient(135deg, #6657EA 0%, #25225A 100%); color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
   @media (min-width: 800px) { .l2-price { grid-template-columns: 0.95fr 1.05fr; align-items: stretch; } }
   .l2-price__main { display: flex; flex-direction: column; }
-  .l2-price__art { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-top: var(--space-6); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
-  @media (min-width: 800px) { .l2-price__art { margin-top: auto; padding-top: 0; } .l2-price__main > p:last-of-type { margin-bottom: var(--space-6); } .l2-price__list { align-content: center; } }
+  @media (min-width: 800px) { .l2-price__main .l2-poster { margin-top: auto; } .l2-price__main > p:last-of-type { margin-bottom: var(--space-6); } .l2-price__list { align-content: center; } }
+  /* Text-only poster in the language of the IGA social posts: night navy with
+     the diamond pattern, raspberry pill, gold Russo One title, gold CTA pill.
+     No artwork: the facts carry it, and the price switches off with the sale. */
+  .l2-price__main .l2-poster { margin-top: var(--space-6); padding: var(--space-6); border-radius: 12px; background-color: #14123a; background-image: linear-gradient(45deg, rgba(226,220,248,.07) 25%, transparent 25%, transparent 75%, rgba(226,220,248,.07) 75%), linear-gradient(-45deg, rgba(226,220,248,.07) 25%, transparent 25%, transparent 75%, rgba(226,220,248,.07) 75%); background-size: 56px 56px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .l2-price__main .l2-poster [hidden] { display: none !important; }
+  .l2-price__main .l2-poster__brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .l2-price__main .l2-poster__brand img { width: 34px; height: 34px; }
+  .l2-price__main .l2-poster__brand span, .l2-price__main .l2-poster__list b { display: inline; margin-top: 0; }
+  .l2-price__main .l2-poster__pill { display: inline-block; margin-top: var(--space-4); padding: 6px 16px; border-radius: var(--radius-pill); background: var(--vibrant-raspberry); color: var(--night-navy); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .l2-price__main .l2-poster__title { margin-top: var(--space-4); font-family: var(--font-display); font-size: clamp(40px, 6vw, 56px); line-height: 1.02; text-transform: uppercase; color: var(--golden-yellow); text-shadow: 0 3px 0 rgba(10, 9, 38, 0.9); }
+  .l2-price__main .l2-poster__sub { margin-top: var(--space-2); font-size: 16px; font-weight: 600; }
+  .l2-price__main .l2-poster__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); font-size: 15px; }
+  .l2-price__main .l2-poster__list li { padding-left: 24px; position: relative; }
+  .l2-price__main .l2-poster__list li::before { content: "◆"; position: absolute; left: 0; top: 1px; font-size: 11px; color: var(--golden-yellow); }
+  .l2-price__main .l2-poster__list b { font-family: var(--font-body); font-weight: 700; font-size: 15px; color: #fff; line-height: inherit; }
+  .l2-price__main .l2-poster__cta { display: block; margin-top: var(--space-6); padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); background: var(--golden-yellow); color: var(--night-navy); font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; }
+  .l2-price__main .l2-poster__cta:hover { filter: brightness(1.07); text-decoration: none; }
   @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { height: 100%; padding: var(--space-6); } }
   .l2-price p { margin: 0; }
   .l2-price__label { font-weight: 700; opacity: .9; margin-bottom: var(--space-2) !important; }
