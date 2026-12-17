@@ -5,15 +5,15 @@ const steps = [
   { label: "Free class", href: "/free-class/", price: "Free", text: "A live class and the Discord community." },
   { label: programs.level1.name, href: "/programs/level-1/", price: programs.level1.price, text: "A weekend to make your first game." },
   { label: programs.level2.name, href: "/programs/level-2/", price: programs.level2.price, text: "Four weeks solo-developing a full game in-engine." },
-  { label: programs.level3.name, href: "/programs/level-3/", price: programs.level3.price, text: "Eight weeks, a team, a launched game, pitched to real Publishers." },
-  { label: "Indie Game Foundry", href: "/foundry/", price: "Publishing", text: "Our publishing arm for the most promising games." },
+  { label: programs.level3.name, href: "/programs/level-3/", price: programs.level3.price, text: "Eight weeks, a team, a launched game, pitched to publishers at Pitch Night." },
+  { label: "Indie Game Foundry", href: "/foundry/", price: "Publishing", text: "Our publishing arm for the games we invite to keep going toward Steam." },
 ];
 if (gauntlet.public) steps.push({ label: "The Gauntlet", href: gauntlet.url, price: "2027", text: "Get discovered and funded, live." });
 ---
 <ol class="path">
   {steps.map((s) => (
     <li>
-      <a href={s.href}>{s.label}</a>
+      <a href={s.href} {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{s.label}</a>
       <span class="price">{s.price}</span>
       <p>{s.text}</p>
     </li>

@@ -16,8 +16,8 @@ const {
       <p>{text}</p>
     </div>
     <div class="row" style="justify-content:center">
-      <a class="iga-btn iga-btn--primary" href={primary.href}>{primary.label}</a>
-      <a class="iga-btn iga-btn--secondary" href={secondary.href}>{secondary.label}</a>
+      <a class="iga-btn iga-btn--primary" href={primary.href} {...(primary.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{primary.label}</a>
+      <a class="iga-btn iga-btn--secondary" href={secondary.href} {...(secondary.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{secondary.label}</a>
     </div>
   </div>
 </section>

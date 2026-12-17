@@ -1,4 +1,4 @@
-/* Indie Game Academy — website styles.
+/* Indie Game Academy: website styles.
    Tokens mirror the IGA design system (claude.ai artifact "Indie Game Academy", tokens.json).
    The website uses the "night" theme. Change values in the design system first, then here. */
 
@@ -349,4 +349,36 @@ thead th.us { color: var(--headline); }
   .gradient-card, .game-card, .game-card__media img, .game-card__cta, .path li { transition: none; }
   .gradient-card:hover, .game-card:hover, .path li:hover { transform: none; }
   .game-card:hover .game-card__media img { transform: none; }
+}
+
+/* ---- Desktop system (approved 2026-12-17): one container, one rhythm.
+   Everything below is >=900px only; mobile layout is untouched. ---- */
+@media (min-width: 900px) {
+  .wrap { padding: 0 40px; }
+  .section { padding: 72px 0; }
+  .section--tight { padding: 40px 0; }
+  .page-hero { padding: 72px 0; }
+  .section-head { max-width: 760px; margin-bottom: 32px; }
+  .split { gap: 56px; }
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .quote { padding: 28px; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .stat { padding: var(--space-4) 32px; }
+  .stat:first-child { padding-left: 0; }
+  .stat + .stat { border-left: 1px solid rgba(226, 220, 248, 0.18); }
+  .stat__value { font-size: 48px; }
+}
+@media (min-width: 1000px) {
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .facts { grid-template-columns: repeat(5, 1fr); }
+  .facts--6 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1100px) {
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .path { grid-template-columns: repeat(5, 1fr); }
+  .timeline { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1200px) {
+  :root { --max: 1280px; }
+  .facts--6 { grid-template-columns: repeat(6, 1fr); }
 }

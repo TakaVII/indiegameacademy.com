@@ -17,7 +17,7 @@ interface Props {
   type?: "website" | "article";
   noindex?: boolean;
 }
-const { title, description = site.description, image = "/brand/og-default.png", imageAlt = "Indie Game Academy — Launch a game. Found a studio. Live game dev school, 4.97/5 on Course Report.", crumbs, schema, type = "website", noindex = false } = Astro.props;
+const { title, description = site.description, image = "/brand/og-default.png", imageAlt = "Indie Game Academy: Launch a game. Found a studio. Live game dev school, 4.97/5 on Course Report.", crumbs, schema, type = "website", noindex = false } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | Live game dev school for indie founders` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
@@ -97,6 +97,24 @@ const schemas = [org, crumbSchema, ...(Array.isArray(schema) ? schema : schema ?
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Every external link opens in a new tab. Static templates already carry
+      // target/rel; this covers links inside imported blog/game HTML and any
+      // widget-injected anchors. Same-site and mailto links are left alone.
+      (function () {
+        document.querySelectorAll("a[href]").forEach(function (a) {
+          try {
+            var u = new URL(a.href, location.href);
+            if ((u.protocol === "http:" || u.protocol === "https:") && u.hostname !== location.hostname) {
+              a.target = "_blank";
+              var rel = (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+              if (rel.indexOf("noopener") === -1) rel.push("noopener");
+              a.setAttribute("rel", rel.join(" "));
+            }
+          } catch (e) {}
+        });
+      })();
+    </script>
     <script is:inline>
       // Sends one dataLayer event per conversion click, so GTM/GA4 can count them as key events.
       (function () {

@@ -1,12 +1,12 @@
 ---
 // Official Course Report reviews widget (carousel of selected reviews).
 // The link inside must stay visible and followable (never nofollowed
-// or hidden) — that is part of Course Report's widget terms.
+// or hidden): that is part of Course Report's widget terms.
 // Performance: the third-party script is only injected when the widget is
 // about to enter the viewport, so it never blocks first render; until then
 // (and if it fails) the plain link to our Course Report page shows.
 ---
-<div class="coursereport-reviews" data-school="indie-game-academy" data-layout="carousel" data-reviews="76814,73732,72002,72000,71866,71757,71754,71753,71752"><a href="https://www.coursereport.com/schools/indie-game-academy">Indie Game Academy reviews on Course Report</a></div>
+<div class="coursereport-reviews" data-school="indie-game-academy" data-layout="carousel" data-reviews="76814,73732,72002,72000,71866,71757,71754,71753,71752"><a href="https://www.coursereport.com/schools/indie-game-academy" target="_blank" rel="noopener">Indie Game Academy reviews on Course Report</a></div>
 <script is:inline>
   (function () {
     var el = document.querySelector(".coursereport-reviews");

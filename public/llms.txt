@@ -1,19 +1,19 @@
 # Indie Game Academy
 
-> Indie Game Academy (IGA) is a live, online game development school founded in 2020. It turns students into game devs and game devs into indie studio founders: live classes twice a week with working pros from the industry, team games launched in public, Pitch Night in front of publishers, and its own publishing arm, the Indie Game Foundry. Rated 4.97/5 on Course Report, with 1,000+ core-program graduates and 48 of 50 Level 3 games launched.
+> Indie Game Academy (IGA) is a live, online game development school founded in 2020. It turns students into game devs and game devs into indie studio founders: live classes twice a week with people who ship games, team games launched in public, Pitch Night in front of publishers, and its own publishing arm, the Indie Game Foundry. Rated 4.97/5 on Course Report, with 1,000+ core-program graduates and 48 of 50 Level 3 games launched (96%).
 
-Professors rotate every cohort by specialty. The constant is headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU). Contact: team@indiegameacademy.com
+Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU, Lumosity) teaches in Level 2 alongside the professor who leads the technical side, and teaches most Level 3 sessions. He has taught 10,000+ developers counting one-off classes and workshops, a wider number than the 1,000+ core-program graduates. Contact: team@indiegameacademy.com
 
 ## Programs
 
 - [Level 1: Embark](https://indiegameacademy.com/programs/level-1/): a live weekend bootcamp for beginners. Make your first small game and get a taste of design, production, art and narrative. Next date is announced on the page; join the waitlist when no cohort is open.
-- [Level 2: Explore](https://indiegameacademy.com/programs/level-2/): 4 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build your own 3D platformer in Unreal Engine. Base price $599; a $99 deposit holds your spot. Scholarship price $299, awarded by lottery (20%, 1 in 5), requested on the registration form. The January 2027 cohort starts January 19, 2027; check the page for the current cohort and any discount dates.
-- [Level 3: Publish](https://indiegameacademy.com/programs/level-3/): 8 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build and launch an original game with a team on itch.io, then pitch it to publishers at Pitch Night. $1,199, scholarships available. When no cohort is open the page shows the waitlist instead of dates.
+- [Level 2: Explore](https://indiegameacademy.com/programs/level-2/): 4 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build your own 3D platformer in Unreal Engine. Base price $599; a $99 deposit holds your spot. Scholarship price $299, awarded by lottery (20%, 1 in 5), requested on the registration form and drawn 1 to 2 weeks before the first class; students who are not drawn pay the full price. Withdrawal before the first class gets a full refund; after the first class starts, refunds are not guaranteed. Every class is recorded. Hours outside class are not included. There are no specific prerequisites and no hard cohort cap (normally 40 at most, past cohorts 7 to 50). The January 2027 cohort starts January 19, 2027; check the page for the current cohort and any discount dates.
+- [Level 3: Publish](https://indiegameacademy.com/programs/level-3/): 8 weeks, live online, Tuesdays and Thursdays 6:30-8:30pm EST. Build and launch an original game with a team on itch.io, then pitch it to publishers at Pitch Night. $1,199, scholarships available. No cohort is open right now: join the waitlist at https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform and IGA emails you when the next cohort is announced.
 - [All programs](https://indiegameacademy.com/programs/): compare Level 1, 2 and 3.
 
 ## Publishing and student games
 
-- [Indie Game Foundry](https://indiegameacademy.com/foundry/): IGA's publishing arm, helping the most promising community games reach Steam. Cohort 0: Whiskers, Wizards & Wands (Sweet and Power Sauce), Daughter of the Rift (Future Suit Games) and The Box is Alive (Ludocratic Games).
+- [Indie Game Foundry](https://indiegameacademy.com/foundry/): IGA's publishing arm, helping the community games we invite to keep going reach Steam. There is no open Foundry cohort and no Foundry waitlist; general interest goes to team@indiegameacademy.com. Cohort 0: Whiskers, Wizards & Wands (Sweet and Power Sauce), Daughter of the Rift (Future Suit Games) and The Box is Alive (Ludocratic Games).
 - [Student games](https://indiegameacademy.com/games/): games built and launched by IGA student teams.
 - [Steam publisher page](https://store.steampowered.com/publisher/indiegamefoundry)
 
@@ -26,7 +26,7 @@ Professors rotate every cohort by specialty. The constant is headmaster Willem D
 
 ## About
 
-- [About IGA](https://indiegameacademy.com/about/): founding team (Willem Delventhal, Headmaster; Jessica Rowley, Chief of Operations; Ulises Rubino, Chief of Marketing), how we teach, and our values.
+- [About IGA](https://indiegameacademy.com/about/): founding team (Willem Delventhal, Headmaster; Jessica Rowley, Chief Wizard of Operations; Ulises Rubino, Chief of Marketing), how we teach, and our values.
 - [FAQ](https://indiegameacademy.com/faq/): programs, prices, live classes, schedules and accessibility.
 - [Events](https://indiegameacademy.com/events/): free classes, Pitch Nights, jams and the Indie Game Guildhall podcast.
 - [Press kit](https://indiegameacademy.com/press/)

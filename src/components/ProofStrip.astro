@@ -13,7 +13,7 @@ const { count = 2, title = "What graduates say" } = Astro.props;
         <figure class="quote"><blockquote>"{t.quote}"</blockquote><figcaption><b>{t.name}</b>{t.role}</figcaption></figure>
       ))}
     </div>
-    <a class="proof-strip__cr" href={links.courseReport} rel="noopener" data-cta="course-report">
+    <a class="proof-strip__cr" href={links.courseReport} target="_blank" rel="noopener" data-cta="course-report">
       <img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" />
       <span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span>
     </a>

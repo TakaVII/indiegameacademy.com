@@ -4,12 +4,12 @@ import { partners } from "../data/partners";
 <section class="section partners" aria-labelledby="partners-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="partners-title">Our partners &amp; friends!</h2>
+      <h2 id="partners-title">Our partners and friends</h2>
       <p>The job boards, events and communities we team up with.</p>
     </div>
     <ul class="partners__grid" role="list">
       {partners.map((p) => (
-        <li><a href={p.href} rel="noopener" data-cta={`partner-${p.name}`} aria-label={p.name}><img src={p.logo} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></a></li>
+        <li><a href={p.href} target="_blank" rel="noopener" data-cta={`partner-${p.name}`} aria-label={p.name}><img src={p.logo} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></a></li>
       ))}
     </ul>
   </div>

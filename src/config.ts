@@ -6,7 +6,7 @@ export const site = {
   url: "https://indiegameacademy.com",
   tagline: "We turn students into game devs and game devs into indie studio founders.",
   description:
-    "Indie Game Academy is a live, online game development school. Learn with industry veterans, build and launch a game with a team, and pitch it to publishers.",
+    "Indie Game Academy is a live, online game development school. Take live classes with people who ship games, build and launch a game with a team, and pitch it to publishers at Pitch Night.",
   email: "team@indiegameacademy.com",
   // Google Tag Manager container for indiegameacademy.com. A PUBLIC_GTM_ID repository variable overrides it.
   gtm: "GTM-5HWHDT7",
@@ -26,6 +26,8 @@ export const links = {
   // Mailchimp embedded form action (same audience as the signup page). Leave empty to link to the signup page instead.
   newsletterAction: "",
   level3Apply: "https://form.jotform.com/261977870970676",
+  // Level 3 waitlist (Google Form, Drive: Work / Indie Game Academy). Used while no cohort is open.
+  level3Waitlist: "https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform",
   // Level 2 (January 2027 cohort). Stripe payment link for the $99 deposit, and the Jotform registration form.
   // While both are empty, Level 2 buttons go to the consultation call so they never break.
   level2Deposit: "https://buy.stripe.com/6oU14o5Tt9sV65C1bx0gw09",
@@ -90,8 +92,8 @@ export const programs = {
     schedule: "Tuesdays and Thursdays, 6:30-8:30 PM EST",
     next: "", // e.g. "Cohort 10 starts Tuesday, March 2, 2027"
     earlyBird: "", // e.g. "Early bird ($200 off) closes Friday, January 15"
-    // No open cohort: waitlist, not an application. When `next` is set, point this at the application form.
-    cta: { label: "Join the waitlist", href: links.newsletter },
+    // No open cohort: waitlist form, not an application. When `next` is set, point this at the application form.
+    cta: { label: "Join the waitlist", href: links.level3Waitlist },
   },
 };
 
@@ -122,8 +124,7 @@ export const campaign: {
 export const stats = [
   { value: "4.97/5", label: "average rating on Course Report" },
   { value: "1,000+", label: "core-program graduates" },
-  { value: "95%", label: "Level 3 launch rate: 48 of 50 games launched" },
-  { value: "50K", label: "followers across our channels" },
+  { value: "96%", label: "Level 3 launch rate: 48 of 50 games launched" },
 ];
 
 export const nav = [

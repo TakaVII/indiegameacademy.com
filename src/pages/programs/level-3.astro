@@ -16,8 +16,8 @@ const faqs = [
   { q: "How much time does it take?", a: "Two 2-hour live classes a week, plus the time your team spends building." },
   { q: "How do scholarships work?", a: `Scholarships are a lottery: apply, and if you're drawn you pay ${l3.scholarshipPrice} (67% off) instead of ${l3.price}.` },
   { q: "Will Level 3 get me a job?", a: "We don't promise jobs or placements. We help you ship a game, build a team and learn to run a studio. Graduates have gone on to found studios and earn game credits." },
-  { q: "What happens after Level 3?", a: "Your game is out on itch.io and you've pitched it to publishers at Pitch Night. The most promising games can continue with the Indie Game Foundry, our publishing arm." },
-  { q: "What tools and engine do we use?", a: "Any engine your team knows: the curriculum is engine-agnostic. Classes cover design, production, business, marketing and pitching, not one tool." },
+  { q: "What happens after Level 3?", a: "Your game is out on itch.io and you've pitched it to publishers at Pitch Night. Games we invite to keep going can continue with the Indie Game Foundry, our publishing arm." },
+  { q: "What tools and engine do we use?", a: "Any engine your team knows: the curriculum is engine-agnostic. Classes cover design, production, business, marketing and pitching, whatever engine your team uses." },
 ];
 const faqSchema = {
   "@context": "https://schema.org",
@@ -39,19 +39,20 @@ const sessions = [
   "Founding and funding", "How to pitch your game", "Live service planning", "Final pitch",
 ];
 ---
-<Base title="Level 3: Publish — launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $1,199, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 3: Publish: launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $1,199, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap">
       <span class="kicker" style="color:var(--white)">Level 3: Publish</span>
       <h1>Launch an original game with a team in 8 weeks</h1>
-      <p class="lead">Spend two months live with a squad of veteran professors. Ideate, build and launch a game on itch.io, then pitch it to publishers at Pitch Night. Of the 50 games made in past Level 3 cohorts, 48 launched.</p>
+      <p class="lead">Spend two months live with professors who ship games. Ideate, build and launch a game on itch.io, then pitch it to publishers at Pitch Night. Of the 50 games made in past Level 3 cohorts, 48 launched: a 96% launch rate.</p>
       <div class="row">
-        <a class="iga-btn iga-btn--primary" href={l3.cta.href}>{l3.cta.label}</a>
-        <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
+        <a class="iga-btn iga-btn--primary" href={l3.cta.href} target="_blank" rel="noopener">{l3.cta.label}</a>
+        <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
       </div>
+      {!l3.next && <p class="caption" style="color:var(--white);margin-top:var(--space-3)">No open cohort right now. The waitlist form takes a minute and opens in a new tab. We email you when the next cohort is announced.</p>}
       {l3.earlyBird && <p class="caption" style="color:var(--white);margin-top:var(--space-4)">{l3.earlyBird}</p>}
-      <dl class="facts">
-        <div><dt>Next cohort</dt><dd>{l3.next || "To be announced — join the waitlist"}</dd></div>
+      <dl class="facts facts--6">
+        <div><dt>Next cohort</dt><dd>{l3.next || "To be announced. Join the waitlist"}</dd></div>
         <div><dt>Length</dt><dd>8 weeks, 16 live classes</dd></div>
         <div><dt>Schedule</dt><dd>{l3.schedule}</dd></div>
         <div><dt>Where</dt><dd>Online, in our Discord</dd></div>
@@ -65,7 +66,7 @@ const sessions = [
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">What you'll have at the end</span>
-        <h2>Real things, not just a certificate</h2>
+        <h2>What you walk away with</h2>
       </div>
       <div class="grid grid--4">
         <div class="card"><h3>A launched game</h3><p>Your team's original game, released on itch.io in week 8.</p></div>
@@ -106,13 +107,13 @@ const sessions = [
     <div class="wrap split" style="align-items:start">
       <div>
         <span class="kicker">The classes</span>
-        <h2>Learn the studio, not just the engine</h2>
+        <h2>Learn to run the studio</h2>
         <p class="lead">Sixteen live sessions on what it takes to run an indie studio, taught by people who've done it. Classes are about getting the reps: you apply each one to your own game that week.</p>
         <ul class="checks">{sessions.map((s) => <li>{s}</li>)}</ul>
       </div>
       <div class="stack">
-        <h3>Taught by working pros</h3>
-        <p class="muted">Led by headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU). Professors rotate every cohort: working pros from the industry join for their specialty, so each topic is taught by someone shipping games right now.</p>
+        <h3>Taught by people who ship games</h3>
+        <p class="muted">Led by headmaster Willem Delventhal (10+ years in games: Paradox, Meta, IMVU, Lumosity), who teaches most Level 3 sessions. Professors rotate every cohort: professors who ship games join for their specialty, so each topic is taught by someone working in that craft right now.</p>
       </div>
     </div>
   </section>
@@ -123,7 +124,7 @@ const sessions = [
         <h2>Level 3 is for you if...</h2>
         <ul class="checks">
           <li>You've made a few small projects or game jams and want the indie studio experience.</li>
-          <li>You want to found a studio, not wait to be hired.</li>
+          <li>You want to found a studio instead of waiting on a hiring manager.</li>
           <li>You learn best live, with deadlines and a team that counts on you.</li>
           <li>You finished Level 2 and want to go further.</li>
         </ul>
@@ -169,7 +170,7 @@ const sessions = [
       <div class="grid grid--2 mt-8">
         {testimonials.slice(0, 2).map((t) => <figure class="quote"><blockquote>"{t.quote}"</blockquote><figcaption><b>{t.name}</b>{t.role}</figcaption></figure>)}
       </div>
-      <a class="cr-badge" href={links.courseReport} rel="noopener" data-cta="course-report"><img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" /><span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span></a>
+      <a class="cr-badge" href={links.courseReport} target="_blank" rel="noopener" data-cta="course-report"><img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" /><span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span></a>
     </div>
   </section>
 

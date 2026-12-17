@@ -9,7 +9,7 @@ import { foundryGames } from "../data/foundry";
 <figure class="hero-art">
   <div class="hero-art__stack">
     {foundryGames.map((g, i) => (
-      <a class:list={["hero-art__card", `hero-art__card--${i}`]} href={g.steam} data-cta={`hero-wishlist-${g.title}`} aria-label={`${g.title} by ${g.studio} on Steam`}>
+      <a class:list={["hero-art__card", `hero-art__card--${i}`]} href={g.steam} target="_blank" rel="noopener" data-cta={`hero-wishlist-${g.title}`} aria-label={`${g.title} by ${g.studio} on Steam`}>
         <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
         <span>{g.title} · {g.studio}</span>
       </a>
@@ -32,8 +32,10 @@ import { foundryGames } from "../data/foundry";
   .hero-art__card span { display: block; padding: var(--space-2) var(--space-4); font-size: 14px; font-weight: 600; }
   .hero-art__card:hover, .hero-art__card:focus-visible { transform: translateY(-3px); border-color: rgba(243, 215, 62, 0.6); }
   @media (min-width: 900px) {
-    .hero-art__card--1 { margin-left: var(--space-8); }
-    .hero-art__card--2 { margin-right: var(--space-8); }
+    /* 2x2 key art: first game spans both columns, the other two sit side by
+       side. Edges align with the container; no alternating offsets. */
+    .hero-art__stack { grid-template-columns: 1fr 1fr; }
+    .hero-art__card--0 { grid-column: 1 / -1; }
   }
   .hero-art figcaption { margin-top: var(--space-3); font-size: 13px; color: var(--ink-muted); }
   @media (prefers-reduced-motion: reduce) {

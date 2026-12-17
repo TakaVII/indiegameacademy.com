@@ -15,7 +15,7 @@ const items = [
   <section class="page-hero">
     <div class="wrap">
       <span class="kicker">Learn for free</span>
-      <h1>Free resources to start your game dev journey</h1>
+      <h1>Free resources to start making games</h1>
       <p class="lead">Everything here is free. Pick one, make something small, and come tell us about it in the Discord.</p>
     </div>
   </section>
@@ -26,7 +26,7 @@ const items = [
           <span class="kicker">{i.kicker}</span>
           <h3>{i.title}</h3>
           <p class="muted">{i.text}</p>
-          <div class="card__foot"><a class="iga-btn iga-btn--primary iga-btn--small" href={i.href}>{i.cta}</a></div>
+          <div class="card__foot"><a class="iga-btn iga-btn--primary iga-btn--small" href={i.href} {...(i.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{i.cta}</a></div>
         </article>
       ))}
     </div>
