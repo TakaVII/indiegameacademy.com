@@ -52,7 +52,8 @@ const { text } = Astro.props;
     const css = getComputedStyle(document.documentElement);
     const token = (name: string, fallback: string) =>
       css.getPropertyValue(name).trim() || fallback;
-    const PIXEL_COLOR = token("--headline", "#f3d73e");
+    const PIXEL_COLOR = token("--white", "#ffffff");
+    const ACCENT_COLOR = token("--golden-yellow", "#f3d73e"); // accent word only (STUDIO)
     const BALL_COLOR = token("--accent", "#f6517c");
     const PADDLE_COLOR = token("--link", "#6ab4e8");
 
@@ -92,7 +93,7 @@ const { text } = Astro.props;
     const JITTER = (7 * Math.PI) / 180; // random angle added per bounce
     const LINGER_MS = 3800; // max time allowed in one half before a nudge
 
-    type Pixel = { x: number; y: number; hitAt: number };
+    type Pixel = { x: number; y: number; hitAt: number; accent: boolean };
     type Paddle = { x: number; y: number; w: number; h: number; vertical: boolean };
 
     let w = 0, h = 0, unit = 0, raf = 0, running = false, last = 0;
@@ -140,7 +141,7 @@ const { text } = Astro.props;
           for (const ch of word) {
             const map = PIXEL_MAP[ch];
             map.forEach((row, i) => row.forEach((on, j) => {
-              if (on) pixels.push({ x: startX + j * unit, y: startY + i * unit, hitAt: -Infinity });
+              if (on) pixels.push({ x: startX + j * unit, y: startY + i * unit, hitAt: -Infinity, accent: word === "STUDIO" });
             }));
             startX += (map[0].length + LETTER_SPACING) * unit;
           }
@@ -258,8 +259,8 @@ const { text } = Astro.props;
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
       const gap = Math.max(1, unit * 0.14);
-      ctx.fillStyle = PIXEL_COLOR;
       for (const px of pixels) {
+        ctx.fillStyle = px.accent ? ACCENT_COLOR : PIXEL_COLOR;
         const age = now - px.hitAt;
         // Dim on hit, then fade back so the title is never lost.
         ctx.globalAlpha = age >= RESTORE_MS ? 1 : 0.22 + 0.78 * (age / RESTORE_MS);

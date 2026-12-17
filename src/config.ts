@@ -65,13 +65,13 @@ export const programs = {
     price: "$599",
     // Holiday price, shown until the end of saleEnds (EST). After that date the pages show the base price.
     salePrice: "$449",
-    saleLabel: "Holiday price",
+    saleLabel: "Christmas Discount",
     saleEnds: "2026-12-31",
     saleEndsText: "December 31",
     deposit: "$99",
     scholarshipPrice: "$299",
     length: "4 weeks",
-    schedule: "Tuesdays and Thursdays, 6-8 PM EST",
+    schedule: "Tuesdays and Thursdays, 6:30–8:30pm EST",
     project: "a 3D platformer in Unreal Engine",
     next: "Starts Tuesday, January 19, 2027",
     nextShort: "Jan 19",
@@ -97,10 +97,24 @@ export const programs = {
 // Site-wide promo bar above the header. Hidden automatically after endsOn (end of day, EST). Set to null for none.
 export const promo: { id: string; text: string; cta: string; href: string; endsOn: string } | null = {
   id: "l2-jan-2027",
-  text: "Level 2 starts January 19: solo-develop a full game in-engine. Holiday price $449 until December 31.",
+  text: "Level 2 starts January 19: build a 3D platformer in Unreal. Christmas Discount $449 until December 31.",
   cta: "See Level 2",
   href: "/programs/level-2/",
-  endsOn: "2027-01-19",
+  // The $449 price ends Dec 31, so the bar turns itself off then (build check + client script in PromoBar).
+  endsOn: "2026-12-31",
+};
+
+// Homepage hero campaign module (announcement pill + primary CTA). Swap or null this
+// when the campaign changes; after endsOn the hero falls back to the institutional
+// Level 3 / Level 1 CTAs on its own, no edit needed in January.
+export const campaign: {
+  pill: string; href: string; cta: string; note: string; endsOn: string;
+} | null = {
+  pill: "Level 2 starts Jan 19 · Christmas Discount $449 until Dec 31",
+  href: "/programs/level-2/",
+  cta: "Reserve your seat in Level 2",
+  note: "Level 2: Explore · 4 weeks live, Tue + Thu 6:30–8:30pm EST · $449 until Dec 31, hold your spot with $99.",
+  endsOn: "2026-12-31",
 };
 
 // Public proof points (sources in the IGA notes: .agents/product-marketing.md).

@@ -1,0 +1,42 @@
+---
+// Official Course Report reviews widget (carousel of selected reviews).
+// The link inside must stay visible and followable (never nofollowed
+// or hidden) — that is part of Course Report's widget terms.
+// Performance: the third-party script is only injected when the widget is
+// about to enter the viewport, so it never blocks first render; until then
+// (and if it fails) the plain link to our Course Report page shows.
+---
+<div class="coursereport-reviews" data-school="indie-game-academy" data-layout="carousel" data-reviews="76814,73732,72002,72000,71866,71757,71754,71753,71752"><a href="https://www.coursereport.com/schools/indie-game-academy">Indie Game Academy reviews on Course Report</a></div>
+<script is:inline>
+  (function () {
+    var el = document.querySelector(".coursereport-reviews");
+    if (!el || window.__crwLoaded) return;
+    var load = function () {
+      if (window.__crwLoaded) return;
+      window.__crwLoaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.coursereport.com/widgets/reviews.js";
+      document.body.appendChild(s);
+    };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+      }, { rootMargin: "400px" });
+      io.observe(el);
+    } else {
+      load();
+    }
+  })();
+</script>
+<style is:global>
+  /* Theme the widget to the site: golden accent on navy, site font. */
+  .coursereport-reviews {
+    --crw-accent: var(--golden-yellow, #f3d73e);
+    --crw-font: var(--font-body, Poppins, sans-serif);
+    /* Reserve space so the carousel does not shift the page when it loads. */
+    min-height: 260px;
+    margin-top: var(--space-8);
+  }
+  .coursereport-reviews > a { font-weight: 600; }
+</style>
