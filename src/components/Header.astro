@@ -14,7 +14,8 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Indie Game Academy home">
-      <img src="/brand/iga-logo-horizontal.png" alt="Indie Game Academy" width="800" height="262" decoding="async" />
+      <img src="/brand/iga-crest-256.png" alt="" width="50" height="50" decoding="async" />
+      <span class="brand__word">Indie Game<br /><em>Academy</em></span>
     </a>
     <nav class="menu" id="site-menu" aria-label="Main">
       <ul>
@@ -58,9 +59,14 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
     border: 1px solid rgba(226, 220, 248, 0.16); border-radius: 18px;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
   }
-  .bar { display: flex; align-items: center; gap: var(--space-4); min-height: 62px; padding-inline: var(--space-4); }
-  .brand { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--ink); font-family: var(--font-display); font-size: 14px; line-height: 1.05; flex-shrink: 0; }
-  .brand img { width: min(198px, 44vw); height: auto; max-height: 48px; object-fit: contain; }
+  .bar { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding-inline: var(--space-4); }
+  /* Original crest + text wordmark (Russo One, the site display font). White
+     carries the name, gold accents "Academy", hard navy shadow like the
+     banner headlines. Fixed crest size: no dead space beside the logo. */
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+  .brand img { width: 50px; height: 50px; }
+  .brand__word { font-family: var(--font-display); font-size: 15px; line-height: 1.12; letter-spacing: 0.04em; text-transform: uppercase; text-shadow: 0 2px 0 rgba(10, 9, 38, 0.9); }
+  .brand__word em { font-style: normal; color: var(--golden-yellow); }
   .menu { margin-left: auto; }
   .menu > ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
   .top { font: 600 15px/1 var(--font-body); color: var(--ink); background: none; border: 0; padding: var(--space-3); border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; display: block; white-space: nowrap; }
@@ -84,11 +90,16 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
     .has-sub > .top::after { content: ""; }
     .actions { margin-left: auto; }
   }
-  @media (max-width: 640px) { .brand span { display: none; } }
+  @media (max-width: 640px) {
+    .bar { gap: var(--space-2); padding-inline: var(--space-3); }
+    .brand { gap: 8px; }
+    .brand img { width: 46px; height: 46px; }
+    .brand__word { font-size: 13px; }
+  }
   @media (max-width: 420px) {
-    .brand span { display: none; }
     .actions .iga-btn { font-size: 12px; padding: var(--space-2) var(--space-3); }
   }
+  @media (max-width: 380px) { .brand__word { display: none; } }
 </style>
 
 <script>
