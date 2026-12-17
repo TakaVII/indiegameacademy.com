@@ -4,7 +4,8 @@ import GameCard from "../components/GameCard.astro";
 import Path from "../components/Path.astro";
 import FlowField from "../components/FlowField.astro";
 import PongHeroTitle from "../components/PongHeroTitle.astro";
-import LogoOrb from "../components/LogoOrb.astro";
+import HeroArt from "../components/HeroArt.astro";
+import Professors from "../components/Professors.astro";
 import CampaignPill from "../components/CampaignPill.astro";
 import CourseReportReviews from "../components/CourseReportReviews.astro";
 import CtaBand from "../components/CtaBand.astro";
@@ -48,28 +49,28 @@ const websiteSchema = {
               <a class="iga-btn iga-btn--ghost" href="/programs/">Explore programs</a>
             </div>
             <div class="row" data-after={campaign!.endsOn} hidden>
-              <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
-              <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
+              <a class="iga-btn iga-btn--primary" href="/programs/">Explore programs</a>
+              <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
             </div>
           </>
         ) : (
           <div class="row">
-            <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
-            <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
+            <a class="iga-btn iga-btn--primary" href="/programs/">Explore programs</a>
+            <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
           </div>
         )}
         <p class="hero__rating"><span aria-hidden="true">★</span> <a href={links.courseReport} rel="noopener" data-cta="hero-course-report">4.97/5 on Course Report</a> · 1,000+ graduates · 48 of 50 games launched</p>
         {campaignOn ? (
           <>
             <p class="caption hero__note" data-until={campaign!.endsOn}>{campaign!.note}</p>
-            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
+            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart}>Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url}>the Indie Game Gauntlet</a></>}, or join the waitlist for the next class.</p>
           </>
         ) : (
-          <p class="caption hero__note">{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
+          <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart}>Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url}>the Indie Game Gauntlet</a></>}, or join the waitlist for the next class.</p>
         )}
       </div>
       <div class="hero__art">
-        <LogoOrb />
+        <HeroArt />
       </div>
     </div>
   </section>
@@ -82,11 +83,32 @@ const websiteSchema = {
     </div>
   </section>
 
+  <section class="section section--card">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">From our graduates</span>
+        <h2>Don't just take our word for it</h2>
+      </div>
+      <div class="grid grid--3">
+        {testimonials.map((t) => (
+          <figure class="quote">
+            <blockquote>"{t.quote}"</blockquote>
+            <figcaption><b>{t.name}</b>{t.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="lead" style="margin-top:var(--space-8)">Rated 4.97/5 by graduates on Course Report:</p>
+      <CourseReportReviews />
+    </div>
+  </section>
+
+  <Professors />
+
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">The Age of Indie</span>
-        <h2>Don't wait to be hired. Build your own studio.</h2>
+        <h2>Don't wait to be hired. Build your own <span class="accent">studio</span>.</h2>
         <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. But in the dark there is a beam of light. Indie studios are rising, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
       </div>
       <div class="grid grid--4">
@@ -140,7 +162,7 @@ const websiteSchema = {
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">Made at IGA</span>
-        <h2>Play our graduates' games</h2>
+        <h2>Play our graduates' <span class="accent">games</span></h2>
         <p>These games were built by student teams in our programs. Credit goes to them: we just made sure they launched a dang game.</p>
       </div>
       <div class="grid grid--3">
@@ -153,14 +175,14 @@ const websiteSchema = {
   <section class="section">
     <div class="wrap split">
       <div>
-        <img src="/brand/indie-game-foundry-logo.png" alt="Indie Game Foundry logo" width="300" height="324" loading="lazy" style="max-width:260px;margin:0 auto" />
+        <img src="/brand/indie-game-foundry-logo.png" alt="Indie Game Foundry logo" width="300" height="324" loading="lazy" decoding="async" style="max-width:260px;margin:0 auto" />
       </div>
       <div>
         <span class="kicker">After Level 3</span>
         <h2>The Indie Game Foundry</h2>
         <p class="lead">Our publishing arm. The Foundry helps the most promising IGA games reach players on Steam.</p>
         <ul class="foundry-strip" role="list">
-          {foundryGames.map((g) => <li><a href={g.steam} data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
+          {foundryGames.map((g) => <li><a href={g.steam} data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" decoding="async" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
         </ul>
         <a class="iga-btn iga-btn--secondary" href="/foundry/">Meet the Foundry</a>
       </div>
@@ -179,25 +201,6 @@ const websiteSchema = {
       </div>
     </section>
   )}
-
-  <section class="section section--card">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">From our graduates</span>
-        <h2>Don't just take our word for it</h2>
-      </div>
-      <div class="grid grid--3">
-        {testimonials.map((t) => (
-          <figure class="quote">
-            <blockquote>"{t.quote}"</blockquote>
-            <figcaption><b>{t.name}</b>{t.role}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <p class="lead" style="margin-top:var(--space-8)">Rated 4.97/5 by graduates on Course Report:</p>
-      <CourseReportReviews />
-    </div>
-  </section>
 
   <Partners />
 
@@ -223,9 +226,10 @@ const websiteSchema = {
 </Base>
 
 <style>
-  .hero { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--night-navy) 0%, rgba(26,24,64,.92) 45%, rgba(26,24,64,.35) 100%), var(--surface-alt) var(--banners) right center / 1116px auto repeat; padding: var(--space-16) 0; }
+  .hero { position: relative; overflow: hidden; background: radial-gradient(900px circle at 85% -10%, rgba(102,87,234,.45), transparent 60%), linear-gradient(180deg, var(--night-navy) 0%, #201d52 100%); padding: var(--space-16) 0; }
+  @media (min-width: 900px) { .hero { padding: var(--space-24) 0; } }
   .hero__inner { position: relative; z-index: 1; display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.3fr 0.7fr; } }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-12); } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-3); }
   .hero__rating { margin: var(--space-4) 0 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
@@ -239,5 +243,5 @@ const websiteSchema = {
   @media (prefers-reduced-motion: reduce) { .foundry-strip img { transition: none; } .foundry-strip a:hover img { transform: none; } }
   .foundry-strip span { display: block; font-size: .85rem; margin-top: var(--space-2); }
   .foundry-strip a:hover span { text-decoration: underline; }
-  @media (max-width: 899px) { .hero__art { display: none; } .hero { padding: var(--space-12) 0; } }
+  @media (max-width: 899px) { .hero { padding: var(--space-12) 0; } .hero__art { max-width: 520px; } }
 </style>

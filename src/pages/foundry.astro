@@ -3,8 +3,16 @@ import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { links, gauntlet } from "../config";
 import { foundryGames } from "../data/foundry";
+const foundrySchema = {
+  "@context": "https://schema.org", "@type": "ItemList",
+  name: "Indie Game Foundry Cohort 0 games",
+  itemListElement: foundryGames.map((g, i) => ({
+    "@type": "ListItem", position: i + 1,
+    item: { "@type": "VideoGame", name: g.title, description: g.pitch, url: g.steam, author: { "@type": "Organization", name: g.studio } },
+  })),
+};
 ---
-<Base title="Indie Game Foundry: our publishing arm" description="The Indie Game Foundry is Indie Game Academy's publishing arm: it helps the most promising games from our community reach Steam. Wishlist Cohort 0." crumbs={[{ label: "Foundry" }]}>
+<Base title="Indie Game Foundry: our publishing arm" description="The Indie Game Foundry is Indie Game Academy's publishing arm: it helps the most promising games from our community reach Steam. Wishlist Cohort 0." image="/brand/og-foundry.png" imageAlt="Indie Game Foundry — From student game to Steam. Our publishing arm, Cohort 0 on Steam now." crumbs={[{ label: "Foundry" }]} schema={foundrySchema}>
   <section class="page-hero">
     <div class="wrap split">
       <div>
@@ -17,8 +25,8 @@ import { foundryGames } from "../data/foundry";
         </div>
       </div>
       <div class="foundry-logos">
-        <img src="/brand/indie-game-foundry-logo.png" alt="Indie Game Foundry logo" width="270" height="291" />
-        <img src="/brand/iga-crest-256.png" alt="Indie Game Academy crest" width="270" height="270" />
+        <img src="/brand/indie-game-foundry-logo.png" alt="Indie Game Foundry logo" width="270" height="291" decoding="async" />
+        <img src="/brand/iga-crest-256.png" alt="Indie Game Academy crest" width="270" height="270" decoding="async" />
       </div>
     </div>
   </section>

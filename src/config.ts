@@ -90,7 +90,8 @@ export const programs = {
     schedule: "Tuesdays and Thursdays, 6:30-8:30 PM EST",
     next: "", // e.g. "Cohort 10 starts Tuesday, March 2, 2027"
     earlyBird: "", // e.g. "Early bird ($200 off) closes Friday, January 15"
-    cta: { label: "Be notified", href: "mailto:team@indiegameacademy.com" },
+    // No open cohort: waitlist, not an application. When `next` is set, point this at the application form.
+    cta: { label: "Join the waitlist", href: links.newsletter },
   },
 };
 

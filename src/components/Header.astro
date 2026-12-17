@@ -1,5 +1,10 @@
 ---
-import { nav, programs, gauntlet } from "../config";
+import { nav, programs, gauntlet, campaign } from "../config";
+// Header CTA follows the campaign module: while a cohort is on sale it points
+// there; with no campaign open it falls back to the institutional programs page
+// (never "apply" to a program with no open cohort). data-until/data-after are
+// swapped in the browser by the dated-content script in PromoBar.astro.
+const campaignOn = campaign ? new Date(`${campaign.endsOn}T23:59:59-05:00`).getTime() > Date.now() : false;
 const path = Astro.url.pathname;
 const items = gauntlet.public
   ? [...nav.slice(0, 5), { label: "Gauntlet", href: gauntlet.url, external: true }, ...nav.slice(5)]
@@ -9,8 +14,8 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Indie Game Academy home">
-      <img src="/brand/iga-crest-256.png" alt="Indie Game Academy crest" width="64" height="64" />
-      <span>Indie Game<br />Academy</span>
+      <img src="/brand/iga-crest-256.png" alt="Indie Game Academy crest" width="48" height="48" decoding="async" />
+      <span>Indie Game Academy</span>
     </a>
     <nav class="menu" id="site-menu" aria-label="Main">
       <ul>
@@ -33,17 +38,30 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
       </ul>
     </nav>
     <div class="actions">
-      <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/level-3/">Apply to Level 3</a>
+      {campaignOn ? (
+        <>
+          <a class="iga-btn iga-btn--primary iga-btn--small" href={campaign!.href} data-until={campaign!.endsOn} data-cta="header-campaign">Join Level 2</a>
+          <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/" data-after={campaign!.endsOn} hidden>Explore programs</a>
+        </>
+      ) : (
+        <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/">Explore programs</a>
+      )}
       <button class="burger" type="button" aria-controls="site-menu" aria-expanded="false"><span class="visually-hidden">Menu</span><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: var(--night-navy); border-bottom: 1px solid rgba(226, 220, 248, 0.12); }
-  .bar { display: flex; align-items: center; gap: var(--space-4); min-height: 76px; }
+  .site-header { position: sticky; top: 10px; z-index: 50; padding: 0 var(--space-3); }
+  .site-header .bar {
+    background: rgba(26, 24, 64, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+    border: 1px solid rgba(226, 220, 248, 0.16); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+  }
+  .bar { display: flex; align-items: center; gap: var(--space-4); min-height: 62px; padding-inline: var(--space-4); }
   .brand { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--ink); font-family: var(--font-display); font-size: 14px; line-height: 1.05; flex-shrink: 0; }
-  .brand img { width: 64px; height: 64px; }
+  .brand img { width: 44px; height: 44px; }
   .menu { margin-left: auto; }
   .menu > ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
   .top { font: 600 15px/1 var(--font-body); color: var(--ink); background: none; border: 0; padding: var(--space-3); border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; display: block; white-space: nowrap; }
@@ -59,7 +77,7 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
   .burger i { display: block; height: 3px; background: var(--ink); border-radius: 2px; }
   @media (max-width: 1080px) {
     .burger { display: flex; }
-    .menu { display: none; position: fixed; inset: 76px 0 0 0; background: var(--night-navy); overflow-y: auto; padding: var(--space-4); margin: 0; }
+    .menu { display: none; position: fixed; inset: 84px 12px 12px 12px; border-radius: 18px; border: 1px solid rgba(226,220,248,.16); background: rgba(26,24,64,.97); overflow-y: auto; padding: var(--space-4); margin: 0; }
     .menu.open { display: block; }
     .menu > ul { flex-direction: column; gap: 0; }
     .top { font-size: 19px; padding: var(--space-4) var(--space-2); width: 100%; text-align: left; }
@@ -67,6 +85,7 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
     .has-sub > .top::after { content: ""; }
     .actions { margin-left: auto; }
   }
+  @media (max-width: 640px) { .brand span { display: none; } }
   @media (max-width: 420px) {
     .brand span { display: none; }
     .actions .iga-btn { font-size: 12px; padding: var(--space-2) var(--space-3); }
