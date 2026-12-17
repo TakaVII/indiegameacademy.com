@@ -83,11 +83,12 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="section section--card">
+  <section class="section section--card section--after-stats">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">From our graduates</span>
-        <h2>Don't just take our word for it</h2>
+      <div class="section-head section-head--split">
+        <div><span class="kicker">From our graduates</span>
+        <h2>Don't just take our word for it</h2></div>
+        <p>Reviews from graduates, plus our 4.97/5 average on Course Report. Read them before you take our word for anything.</p>
       </div>
       <div class="grid grid--3">
         {testimonials.map((t) => (
@@ -97,7 +98,7 @@ const websiteSchema = {
           </figure>
         ))}
       </div>
-      <p class="lead" style="margin-top:var(--space-6)">Rated 4.97/5 by graduates on Course Report:</p>
+      <p class="lead" style="margin-top:var(--space-6)">More reviews on Course Report:</p>
       <CourseReportReviews />
     </div>
   </section>
@@ -106,9 +107,9 @@ const websiteSchema = {
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">The Age of Indie</span>
-        <h2>Don't wait to be hired. Build your own <span class="accent">studio</span>.</h2>
+      <div class="section-head section-head--split">
+        <div><span class="kicker">The Age of Indie</span>
+        <h2>Don't wait to be hired. Build your own <span class="accent">studio</span>.</h2></div>
         <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. Indie studios keep rising anyway, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
       </div>
       <div class="grid grid--4">
@@ -122,9 +123,9 @@ const websiteSchema = {
 
   <section class="section section--banners">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker" style="color:var(--white)">Your path</span>
-        <h2 style="text-shadow:0 3px 0 var(--night-navy)">Start where you are. Level up when you're ready.</h2>
+      <div class="section-head section-head--split">
+        <div><span class="kicker" style="color:var(--white)">Your path</span>
+        <h2 style="text-shadow:0 3px 0 var(--night-navy)">Start where you are. Level up when you're ready.</h2></div>
         <p>Every program ends with something real in your hands: a game, a team, a pitch. Take them in order or jump in where you are.</p>
       </div>
       <Path />
@@ -134,9 +135,9 @@ const websiteSchema = {
 
   <section class="section section--card">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">Made at IGA</span>
-        <h2>Play our graduates' <span class="accent">games</span></h2>
+      <div class="section-head section-head--split">
+        <div><span class="kicker">Made at IGA</span>
+        <h2>Play our graduates' <span class="accent">games</span></h2></div>
         <p>These games were built by student teams in our programs. Credit goes to them: we just made sure they launched a dang game.</p>
       </div>
       <div class="grid grid--3">
@@ -147,14 +148,14 @@ const websiteSchema = {
   </section>
 
   <section class="section">
-    <div class="wrap split">
+    <div class="wrap split foundry-home">
       <div>
         <img src="/brand/indie-game-foundry-logo.png" alt="Indie Game Foundry logo" width="300" height="324" loading="lazy" decoding="async" style="max-width:260px;margin:0 auto" />
       </div>
       <div>
-        <span class="kicker">After Level 3</span>
+        <span class="kicker">Publishing</span>
         <h2>The Indie Game Foundry</h2>
-        <p class="lead">Our publishing arm. The Foundry helps the IGA games we invite to keep going reach players on Steam.</p>
+        <p class="lead">Our publishing arm. The Foundry helps the IGA games we invite to keep going reach players on Steam. Level 3 is a suggested route in, never a requirement.</p>
         <ul class="foundry-strip" role="list">
           {foundryGames.map((g) => <li><a href={g.steam} target="_blank" rel="noopener" data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" decoding="async" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
         </ul>
@@ -229,9 +230,9 @@ const websiteSchema = {
 
 <style>
   .hero { position: relative; overflow: hidden; background: radial-gradient(900px circle at 85% -10%, rgba(102,87,234,.45), transparent 60%), linear-gradient(180deg, var(--night-navy) 0%, #201d52 100%); padding: var(--space-16) 0; }
-  @media (min-width: 900px) { .hero { padding: 64px 0 72px; } .hero__copy { max-width: 640px; } }
+  @media (min-width: 900px) { .hero { padding: 52px 0 60px; } .hero__copy { max-width: 620px; } .hero__art { align-self: center; } }
   .hero__inner { position: relative; z-index: 1; display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: 56px; } }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1fr 1fr; gap: 48px; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-3); }
   .hero__rating { margin: var(--space-4) 0 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
@@ -246,4 +247,13 @@ const websiteSchema = {
   .foundry-strip span { display: block; font-size: .85rem; margin-top: var(--space-2); }
   .foundry-strip a:hover span { text-decoration: underline; }
   @media (max-width: 899px) { .hero { padding: var(--space-12) 0; } .hero__art { max-width: 520px; } }
+  /* Desktop proportion fixes (2026-12-17 night): stats and testimonials are
+     one continuous band, the Foundry logo stops floating in a half-empty
+     column, and its three game cards share one row at equal height. */
+  @media (min-width: 900px) {
+    .section--after-stats { padding-top: 28px; }
+    .foundry-home { grid-template-columns: 0.55fr 1.45fr; }
+    .foundry-strip { grid-template-columns: repeat(3, 1fr); }
+    .foundry-strip span { min-height: 44px; }
+  }
 </style>

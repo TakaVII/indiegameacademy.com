@@ -4,19 +4,44 @@
 // already in the repo at public/games-steam/, data in src/data/foundry.ts).
 // Shown on mobile too, under the hero copy. No invented games or numbers:
 // the caption says exactly what these are and links to Steam.
+//
+// Order rotates on every load so no game is always the big one: the server
+// renders all three (SEO and no-JS keep the full set, in data order), then
+// the inline script below shuffles the cards synchronously while the page
+// is still parsing, before first paint. Every slot has a fixed aspect
+// ratio and a fixed-height title bar, so the shuffle cannot shift layout.
 import { foundryGames } from "../data/foundry";
 ---
 <figure class="hero-art">
-  <div class="hero-art__stack">
+  <div class="hero-art__stack" data-hero-art>
     {foundryGames.map((g, i) => (
       <a class:list={["hero-art__card", `hero-art__card--${i}`]} href={g.steam} target="_blank" rel="noopener" data-cta={`hero-wishlist-${g.title}`} aria-label={`${g.title} by ${g.studio} on Steam`}>
-        <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+        <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading="eager" decoding="async" />
         <span>{g.title} · {g.studio}</span>
       </a>
     ))}
   </div>
   <figcaption>From IGA to Steam: the Indie Game Foundry's first games. Wishlist them on Steam.</figcaption>
 </figure>
+<script is:inline>
+  // Shuffle hero key art on each load: a different game gets the big slot,
+  // and the two smaller cards rotate too. Runs during parsing, before the
+  // hero paints, so there is no visible swap and no layout shift.
+  (function () {
+    var stack = document.querySelector("[data-hero-art]");
+    if (!stack) return;
+    var cards = Array.prototype.slice.call(stack.children);
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+    }
+    cards.forEach(function (card, i) {
+      card.classList.remove("hero-art__card--0", "hero-art__card--1", "hero-art__card--2");
+      card.classList.add("hero-art__card--" + i);
+      stack.appendChild(card);
+    });
+  })();
+</script>
 
 <style>
   .hero-art { margin: 0; }
@@ -29,13 +54,20 @@ import { foundryGames } from "../data/foundry";
     transition: transform .25s ease, border-color .25s ease;
   }
   .hero-art__card img { width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; display: block; }
-  .hero-art__card span { display: block; padding: var(--space-2) var(--space-4); font-size: 14px; font-weight: 600; }
+  /* Fixed-height title bar: whichever game lands in a slot, the card height
+     is identical, so rotating the order never moves anything. */
+  .hero-art__card span {
+    display: flex; align-items: center; min-height: 56px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 14px; font-weight: 600; line-height: 1.35;
+  }
   .hero-art__card:hover, .hero-art__card:focus-visible { transform: translateY(-3px); border-color: rgba(243, 215, 62, 0.6); }
   @media (min-width: 900px) {
-    /* 2x2 key art: first game spans both columns, the other two sit side by
-       side. Edges align with the container; no alternating offsets. */
+    /* 2x2 key art: the first card in the shuffled order spans both columns,
+       the other two sit side by side. Edges align with the container. */
     .hero-art__stack { grid-template-columns: 1fr 1fr; }
     .hero-art__card--0 { grid-column: 1 / -1; }
+    .hero-art figcaption { text-align: left; }
   }
   .hero-art figcaption { margin-top: var(--space-3); font-size: 13px; color: var(--ink-muted); }
   @media (prefers-reduced-motion: reduce) {

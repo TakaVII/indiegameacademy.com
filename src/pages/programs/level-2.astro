@@ -42,13 +42,13 @@ const faqs = [
   { q: "When are the classes, and what if I miss one?",
     a: "Level 2 starts Tuesday, January 19, 2027 and runs for 4 weeks: eight live classes, Tuesdays and Thursdays, 6:30–8:30pm EST, in our Discord. Every class is recorded, so enrolled students can rewatch any session they miss." },
   { q: "Who teaches Level 2?",
-    a: "Willem Delventhal, our headmaster, teaches in the cohort, and another professor leads the technical side. The technical instructor and the final week-by-week syllabus are still being confirmed, so we are not naming either yet. We will share both once they are set." },
+    a: "You get two professors. Willem Delventhal, our headmaster, teaches live classes in Level 2, and a second professor runs the technical side of the course. We are still confirming the technical instructor and the final week-by-week syllabus, so we are not naming either yet. We will share both once they are set." },
   { q: "What level do I need to join Level 2?",
     a: "There are no specific prerequisites. Level 2 suits Level 1 graduates who want to keep going, devs who want real Unreal Engine experience, and anyone who wants a finished game before joining a team in Level 3. You build with Blueprints and light code, live with your professors, so you are never stuck alone with a tutorial." },
   { q: "How much time outside class does it take?",
     a: "Hours outside class are not included in the schedule. The live classes are the commitment: twice a week for 4 weeks. Any homework or extra building between classes is at your own convenience, and every class is recorded if you want to revisit it." },
   { q: "How big is the cohort?",
-    a: "There is no hard cap. Cohorts normally run at 40 students at most, and past cohorts have ranged from 7 to 50 people." },
+    a: "Small enough to get help in class. There is no fixed cap on seats, and cohorts normally run at about 40 students at most, so you can ask questions, share your screen and get unstuck live." },
   { q: "How much does Level 2 cost, and how does the $99 work?",
     a: `Level 2 is ${l2.price}, with a Christmas Discount of ${l2.salePrice} until December 31. You do not pay it all now: ${l2.deposit} holds your spot in the January cohort, then you register, and the remaining balance is due after signup. We contact you to settle it.` },
   { q: "How do scholarships work?",
@@ -69,7 +69,7 @@ const faqSchema = {
       <div>
         <span class="kicker" style="color:var(--white)">Level 2: Explore · {l2.next}</span>
         <h1>Build a 3D platformer in Unreal in four weeks</h1>
-        <p class="lead">Two live classes a week inside Unreal Engine, with Blueprints and light code. Willem Delventhal teaches in the cohort, and another professor leads the technical side. You finish with a 3D platformer you made.</p>
+        <p class="lead">Two live classes a week inside Unreal Engine, with Blueprints and light code. Willem Delventhal, our headmaster, teaches live classes in Level 2, and a second professor runs the technical side. You finish with a 3D platformer you made.</p>
         <p class="price-line">
           {saleOn && <span data-until={l2.saleEnds}><b>{l2.salePrice}</b> {l2.saleLabel.toLowerCase()} until {l2.saleEndsText} <s>{l2.price}</s> · </span>}
           {saleOn ? <span data-after={l2.saleEnds} hidden><b>{l2.price}</b> · </span> : <span><b>{l2.price}</b> · </span>}
@@ -172,14 +172,15 @@ const faqSchema = {
           <p class="l2-price__label">Level 2 · January 2027</p>
           {saleOn && <p data-until={l2.saleEnds}><s>{l2.price}</s> <b>{l2.salePrice}</b> <span>{l2.saleLabel.toLowerCase()} until {l2.saleEndsText}</span></p>}
           {saleOn ? <p data-after={l2.saleEnds} hidden><b>{l2.price}</b></p> : <p><b>{l2.price}</b></p>}
+          <img class="l2-price__art" src="/brand/level2-price-art.jpg" alt="Level 2: Explore. A wizard jumping across floating 3D platforms toward a finish flag. Build your 3D platformer." width="1000" height="750" loading="lazy" decoding="async" />
         </div>
         <ul class="l2-price__list" role="list">
           <li><b>{l2.deposit}</b> today holds your spot; the remaining balance is due after signup</li>
           <li>8 live classes, Tue + Thu 6:30–8:30pm EST, and every class is recorded</li>
-          <li>Willem Delventhal teaches in the cohort, with another professor leading the technical side</li>
+          <li>Live classes with Willem Delventhal, our headmaster, plus a second professor running the technical side</li>
           <li><b>{l2.scholarshipPrice}</b> with a scholarship. Ask in the registration form: it is a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are not drawn, you pay the full price</li>
           <li>Withdraw before the first class for a full refund. After the first class starts, refunds are not guaranteed</li>
-          <li>No hard cap on cohort size. Cohorts normally run at 40 students at most (past cohorts: 7 to 50)</li>
+          <li>A cohort sized for live help: no fixed cap on seats, normally about 40 students at most</li>
           <li>Hours outside class are not included. Homework between classes is at your own convenience</li>
           <li>No specific prerequisites, and you can buy it for yourself or as a gift</li>
         </ul>
@@ -272,7 +273,11 @@ const faqSchema = {
   .l2-cal__d { color: #fff; opacity: .8; }
   .l2-cal__date { font-family: var(--font-display); color: #fff; font-size: 22px; }
   .l2-price { display: grid; gap: var(--space-6); align-items: center; margin-bottom: var(--space-12); padding: var(--space-8); border-radius: var(--radius-md); background: linear-gradient(135deg, #6657EA 0%, #25225A 100%); color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
-  @media (min-width: 800px) { .l2-price { grid-template-columns: 1fr 1.2fr; } }
+  @media (min-width: 800px) { .l2-price { grid-template-columns: 0.95fr 1.05fr; align-items: stretch; } }
+  .l2-price__main { display: flex; flex-direction: column; }
+  .l2-price__art { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-top: var(--space-6); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  @media (min-width: 800px) { .l2-price__art { margin-top: auto; padding-top: 0; } .l2-price__main > p:last-of-type { margin-bottom: var(--space-6); } .l2-price__list { align-content: center; } }
+  @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { height: 100%; padding: var(--space-6); } }
   .l2-price p { margin: 0; }
   .l2-price__label { font-weight: 700; opacity: .9; margin-bottom: var(--space-2) !important; }
   .l2-price__main b { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 72px); color: var(--golden-yellow); line-height: 1; }
