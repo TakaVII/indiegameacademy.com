@@ -1,0 +1,217 @@
+---
+// Pixel Pong hero title, adapted from the 21st.dev "Animated Hero Section"
+// reference (@uniquesonu): the headline is drawn as pixel letters on a
+// canvas while a ball bounces around it, dimming the pixels it touches,
+// with four auto-playing paddles on the edges. Adaptations for this site:
+// vanilla JS (no React), canvas contained in the hero copy column over the
+// flow-field background (never fixed/fullscreen), transparent background,
+// brand colors, hit pixels fade back after a few seconds so the title is
+// never lost, pointer-events none, and the real h1 stays in the DOM for
+// SEO and screen readers. Pauses off-screen / on hidden tabs, caps DPR,
+// honors reduced motion with a single static frame.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<h1 class="visually-hidden">{text}</h1>
+<div class="pong-hero" data-pong-hero>
+  <canvas class="pong-hero__canvas" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .pong-hero {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 64 / 21;
+    margin: 0 0 var(--space-4);
+  }
+  .pong-hero__canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-pong-hero]");
+  const canvas = root?.querySelector<HTMLCanvasElement>("canvas");
+  if (root && canvas) {
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const css = getComputedStyle(document.documentElement);
+    const token = (name: string, fallback: string) =>
+      css.getPropertyValue(name).trim() || fallback;
+    const PIXEL_COLOR = token("--headline", "#f3d73e");
+    const BALL_COLOR = token("--accent", "#f6517c");
+    const PADDLE_COLOR = token("--link", "#6ab4e8");
+
+    // 5-row pixel letters. Base set from the reference component;
+    // C, F, H and "." added in the same style for our headline.
+    const PIXEL_MAP: Record<string, number[][]> = {
+      A: [[0,1,1,0],[1,0,0,1],[1,1,1,1],[1,0,0,1],[1,0,0,1]],
+      C: [[0,1,1,1],[1,0,0,0],[1,0,0,0],[1,0,0,0],[0,1,1,1]],
+      D: [[1,1,1,0],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]],
+      E: [[1,1,1,1],[1,0,0,0],[1,1,1,0],[1,0,0,0],[1,1,1,1]],
+      F: [[1,1,1,1],[1,0,0,0],[1,1,1,0],[1,0,0,0],[1,0,0,0]],
+      G: [[1,1,1,1,1],[1,0,0,0,0],[1,0,1,1,1],[1,0,0,0,1],[1,1,1,1,1]],
+      H: [[1,0,0,1],[1,0,0,1],[1,1,1,1],[1,0,0,1],[1,0,0,1]],
+      I: [[1,1,1],[0,1,0],[0,1,0],[0,1,0],[1,1,1]],
+      L: [[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,1,1,1]],
+      M: [[1,0,0,0,1],[1,1,0,1,1],[1,0,1,0,1],[1,0,0,0,1],[1,0,0,0,1]],
+      N: [[1,0,0,0,1],[1,1,0,0,1],[1,0,1,0,1],[1,0,0,1,1],[1,0,0,0,1]],
+      O: [[1,1,1,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,1,1,1]],
+      S: [[1,1,1,1],[1,0,0,0],[1,1,1,1],[0,0,0,1],[1,1,1,1]],
+      T: [[1,1,1,1,1],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0]],
+      U: [[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,1,1,1]],
+      ".": [[0],[0],[0],[0],[1]],
+    };
+    const LINES = ["LAUNCH A GAME.", "FOUND A STUDIO"];
+    const LETTER_SPACING = 1;
+    const WORD_SPACING = 3;
+    const LINE_GAP = 3;
+    const RESTORE_MS = 2600;
+
+    type Pixel = { x: number; y: number; hitAt: number };
+    type Paddle = { x: number; y: number; w: number; h: number; vertical: boolean };
+
+    let w = 0, h = 0, unit = 0, raf = 0, running = false, last = 0;
+    let pixels: Pixel[] = [];
+    let paddles: Paddle[] = [];
+    const ball = { x: 0, y: 0, dx: 0, dy: 0, r: 0 };
+
+    const lineWidth = (line: string) =>
+      line.split(" ").reduce((sum, word, i) =>
+        sum + (i > 0 ? WORD_SPACING : 0) +
+        word.split("").reduce((s, ch) => s + PIXEL_MAP[ch][0].length + LETTER_SPACING, -LETTER_SPACING), 0);
+
+    function layout() {
+      const unitsWide = Math.max(...LINES.map(lineWidth));
+      const unitsTall = 5 + LINE_GAP + 5;
+      unit = Math.min(w / unitsWide, h / (unitsTall + 8));
+      pixels = [];
+      let startY = (h - unitsTall * unit) / 2;
+      for (const line of LINES) {
+        let startX = (w - lineWidth(line) * unit) / 2;
+        for (const word of line.split(" ")) {
+          for (const ch of word) {
+            const map = PIXEL_MAP[ch];
+            map.forEach((row, i) => row.forEach((on, j) => {
+              if (on) pixels.push({ x: startX + j * unit, y: startY + i * unit, hitAt: -Infinity });
+            }));
+            startX += (map[0].length + LETTER_SPACING) * unit;
+          }
+          startX += WORD_SPACING * unit;
+        }
+        startY += (5 + LINE_GAP) * unit;
+      }
+      const thick = Math.max(3, unit * 0.8);
+      const vLen = unit * 9, hLen = unit * 13;
+      paddles = [
+        { x: 0, y: h / 2 - vLen / 2, w: thick, h: vLen, vertical: true },
+        { x: w - thick, y: h / 2 - vLen / 2, w: thick, h: vLen, vertical: true },
+        { x: w / 2 - hLen / 2, y: 0, w: hLen, h: thick, vertical: false },
+        { x: w / 2 - hLen / 2, y: h - thick, w: hLen, h: thick, vertical: false },
+      ];
+      const speed = Math.max(90, unit * 15);
+      ball.r = Math.max(3, unit * 0.55);
+      ball.x = w * 0.92; ball.y = h * 0.12;
+      ball.dx = -speed * 0.8; ball.dy = speed * 0.6;
+    }
+
+    function resize() {
+      const rect = root!.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = rect.width; h = rect.height;
+      canvas!.width = Math.round(w * dpr);
+      canvas!.height = Math.round(h * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layout();
+      if (reduced) draw(performance.now(), true);
+    }
+
+    function step(dt: number, now: number) {
+      ball.x += ball.dx * dt;
+      ball.y += ball.dy * dt;
+      if (ball.y - ball.r < 0) { ball.y = ball.r; ball.dy = Math.abs(ball.dy); }
+      if (ball.y + ball.r > h) { ball.y = h - ball.r; ball.dy = -Math.abs(ball.dy); }
+      if (ball.x - ball.r < 0) { ball.x = ball.r; ball.dx = Math.abs(ball.dx); }
+      if (ball.x + ball.r > w) { ball.x = w - ball.r; ball.dx = -Math.abs(ball.dx); }
+
+      for (const p of paddles) {
+        const overlap =
+          ball.x + ball.r > p.x && ball.x - ball.r < p.x + p.w &&
+          ball.y + ball.r > p.y && ball.y - ball.r < p.y + p.h;
+        if (overlap) {
+          if (p.vertical) ball.dx = (p.x === 0 ? 1 : -1) * Math.abs(ball.dx);
+          else ball.dy = (p.y === 0 ? 1 : -1) * Math.abs(ball.dy);
+        }
+        const ease = Math.min(1, dt * 6);
+        if (p.vertical) {
+          const target = Math.max(0, Math.min(h - p.h, ball.y - p.h / 2));
+          p.y += (target - p.y) * ease;
+        } else {
+          const target = Math.max(0, Math.min(w - p.w, ball.x - p.w / 2));
+          p.x += (target - p.x) * ease;
+        }
+      }
+
+      for (const px of pixels) {
+        if (now - px.hitAt < RESTORE_MS * 0.6) continue;
+        if (
+          ball.x + ball.r > px.x && ball.x - ball.r < px.x + unit &&
+          ball.y + ball.r > px.y && ball.y - ball.r < px.y + unit
+        ) {
+          px.hitAt = now;
+          const cx = px.x + unit / 2, cy = px.y + unit / 2;
+          if (Math.abs(ball.x - cx) > Math.abs(ball.y - cy)) ball.dx = -ball.dx;
+          else ball.dy = -ball.dy;
+        }
+      }
+    }
+
+    function draw(now: number, still = false) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+      const gap = Math.max(1, unit * 0.14);
+      ctx.fillStyle = PIXEL_COLOR;
+      for (const px of pixels) {
+        const age = now - px.hitAt;
+        // Dim on hit, then fade back so the title is never lost.
+        ctx.globalAlpha = age >= RESTORE_MS ? 1 : 0.22 + 0.78 * (age / RESTORE_MS);
+        ctx.fillRect(px.x + gap / 2, px.y + gap / 2, unit - gap, unit - gap);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = PADDLE_COLOR;
+      for (const p of paddles) ctx.fillRect(p.x, p.y, p.w, p.h);
+      if (!still) {
+        ctx.fillStyle = BALL_COLOR;
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function frame(now: number) {
+      const dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+      last = now;
+      step(dt, now);
+      draw(now);
+      raf = requestAnimationFrame(frame);
+    }
+    function setRunning(on: boolean) {
+      if (reduced || on === running) return;
+      running = on;
+      if (on) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      else cancelAnimationFrame(raf);
+    }
+
+    resize();
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 200);
+    });
+    new IntersectionObserver(([e]) => setRunning(e.isIntersecting)).observe(root);
+    document.addEventListener("visibilitychange", () => setRunning(!document.hidden));
+  }
+</script>
