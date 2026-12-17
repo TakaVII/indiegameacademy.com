@@ -1,5 +1,5 @@
 // Site-wide settings. Change dates, prices and links here, not in the pages.
-// Every number shown on the site must also be in the proof points of .agents/product-marketing.md (IGA notes).
+// Every number shown on the site must also be in the IGA proof points (internal notes).
 
 export const site = {
   name: "Indie Game Academy",
@@ -12,12 +12,17 @@ export const site = {
   gtm: "GTM-5HWHDT7",
 };
 
-// The Gauntlet stays internal until the formal announcement (January 2027).
-// On announcement day: set public to true and confirm the url. That adds the nav item,
-// the homepage band, the Foundry link and the /gauntlet/ redirect.
-export const gauntlet = {
+// Upcoming program switch. Keep public false until it is announced; on
+// announcement day fill in label, name, tagline, cta and url, then set
+// public to true. That adds the nav item, the homepage band, the Foundry
+// link and the path step.
+export const upcoming = {
   public: false,
-  url: "https://gauntlet.indiegameacademy.com",
+  label: "",
+  name: "",
+  tagline: "",
+  cta: "",
+  url: "",
 };
 
 export const links = {
@@ -25,8 +30,7 @@ export const links = {
   newsletter: "https://mailchi.mp/a607b7639271/iga-email-signup",
   // Mailchimp embedded form action (same audience as the signup page). Leave empty to link to the signup page instead.
   newsletterAction: "",
-  level3Apply: "https://form.jotform.com/261977870970676",
-  // Level 3 waitlist (Google Form, Drive: Work / Indie Game Academy). Used while no cohort is open.
+  // Level 3 waitlist form. Used while no cohort is open.
   level3Waitlist: "https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform",
   // Level 2 (January 2027 cohort). Stripe payment link for the $99 deposit, and the Jotform registration form.
   // While both are empty, Level 2 buttons go to the consultation call so they never break.
@@ -55,7 +59,6 @@ export const programs = {
   level1: {
     name: "Level 1: Embark",
     short: "Level 1",
-    // Level 1 will likely become paid (2026-12-11): no "free" wording anywhere until the price is set.
     price: "Price with next date",
     length: "One weekend",
     next: "", // e.g. "Saturday, December 6, 2026"
@@ -120,7 +123,7 @@ export const campaign: {
   endsOn: "2026-12-31",
 };
 
-// Public proof points (sources in the IGA notes: .agents/product-marketing.md).
+// Public proof points (sources in the internal IGA notes).
 export const stats = [
   { value: "4.97/5", label: "average rating on Course Report" },
   { value: "1,000+", label: "core-program graduates" },
