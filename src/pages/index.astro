@@ -5,9 +5,10 @@ import Path from "../components/Path.astro";
 import FlowField from "../components/FlowField.astro";
 import PongHeroTitle from "../components/PongHeroTitle.astro";
 import LogoOrb from "../components/LogoOrb.astro";
+import CampaignPill from "../components/CampaignPill.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Partners from "../components/Partners.astro";
-import { programs, stats, links, gauntlet } from "../config";
+import { programs, stats, links, gauntlet, campaign, site } from "../config";
 import games from "../data/games.json";
 import { testimonials } from "../data/testimonials";
 import { foundryGames } from "../data/foundry";
@@ -16,20 +17,55 @@ const featured = ["mecha-marauders", "rose-to-revolution", "fig-broccoli", "mete
   .map((s) => games.find((g) => g.slug === s))
   .filter(Boolean) as typeof games;
 const l3 = programs.level3;
+// Hero campaign module: while active the hero sells the open cohort (Level 2);
+// after campaign.endsOn it falls back to the institutional CTAs, at build time
+// and in the browser (data-until / data-after, script in PromoBar.astro).
+const campaignOn = campaign
+  ? new Date(`${campaign.endsOn}T23:59:59-05:00`).getTime() > Date.now()
+  : false;
+const websiteSchema = {
+  "@context": "https://schema.org", "@type": "WebSite",
+  name: site.name, url: site.url,
+  publisher: { "@type": "EducationalOrganization", name: site.name, url: site.url },
+};
 ---
-<Base title="Indie Game Academy" description="Live, online game development school. Build and launch a game with a team in 8 weeks, pitch it to publishers, and learn to run an indie studio.">
+<Base title="Indie Game Academy" description="Live online game development school, rated 4.97/5 on Course Report. Build a 3D platformer in Unreal in Level 2, launch a team game in Level 3, and found your indie studio." schema={websiteSchema}>
   <section class="hero">
     <FlowField />
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <span class="kicker">Welcome, wizard</span>
+        <CampaignPill />
+        {campaignOn
+          ? <span class="kicker" data-after={campaign!.endsOn} hidden>Welcome, wizard</span>
+          : <span class="kicker">Welcome, wizard</span>}
         <PongHeroTitle text="Launch a game. Found a studio." />
         <p class="lead">Indie Game Academy is a live, online game dev school. Learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
-        <div class="row">
-          <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
-          <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
-        </div>
-        <p class="caption hero__note">{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
+        {campaignOn ? (
+          <>
+            <div class="row" data-until={campaign!.endsOn}>
+              <a class="iga-btn iga-btn--primary" href={campaign!.href} data-cta="hero-campaign">{campaign!.cta} →</a>
+              <a class="iga-btn iga-btn--ghost" href="/programs/">Explore programs</a>
+            </div>
+            <div class="row" data-after={campaign!.endsOn} hidden>
+              <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
+              <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
+            </div>
+          </>
+        ) : (
+          <div class="row">
+            <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
+            <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
+          </div>
+        )}
+        <p class="hero__rating"><span aria-hidden="true">★</span> <a href={links.courseReport} rel="noopener" data-cta="hero-course-report">4.97/5 on Course Report</a> · 1,000+ graduates · 48 of 50 games launched</p>
+        {campaignOn ? (
+          <>
+            <p class="caption hero__note" data-until={campaign!.endsOn}>{campaign!.note}</p>
+            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
+          </>
+        ) : (
+          <p class="caption hero__note">{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
+        )}
       </div>
       <div class="hero__art">
         <LogoOrb />
@@ -192,7 +228,11 @@ const l3 = programs.level3;
   .hero__inner { position: relative; z-index: 1; display: grid; gap: var(--space-8); align-items: center; }
   @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.3fr 0.7fr; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
-  .hero__note { margin-top: var(--space-4); }
+  .hero__note { margin-top: var(--space-3); }
+  .hero__rating { margin: var(--space-4) 0 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
+  .hero__rating span { color: var(--golden-yellow); }
+  .hero__rating a { color: var(--white); }
+  .hero .row[hidden], .hero__note[hidden], .hero .kicker[hidden] { display: none; }
   .foundry-strip { list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-6); display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .foundry-strip a { display: block; color: inherit; text-decoration: none; }
   .foundry-strip img { width: 100%; height: auto; border-radius: 10px; display: block; transition: transform .35s ease, box-shadow .35s ease; }

@@ -1,0 +1,32 @@
+---
+// Announcement pill above the homepage hero headline, driven by `campaign`
+// in src/config.ts. Renders nothing once the campaign has ended at build
+// time; on pages built before endsOn, the dated-content script in
+// PromoBar.astro hides it in the browser after that day (data-until).
+import { campaign } from "../config";
+const active = campaign
+  ? new Date(`${campaign.endsOn}T23:59:59-05:00`).getTime() > Date.now()
+  : false;
+---
+{campaign && active && (
+  <a class="campaign-pill" href={campaign.href} data-until={campaign.endsOn} data-cta="hero-campaign-pill">
+    <span class="campaign-pill__dot" aria-hidden="true"></span>
+    {campaign.pill}
+    <span aria-hidden="true">→</span>
+  </a>
+)}
+<style>
+  .campaign-pill {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    margin: 0 0 var(--space-4); padding: 7px 16px;
+    border: 1px solid rgba(243, 215, 62, .55); border-radius: var(--radius-pill);
+    background: rgba(26, 24, 64, .72); color: var(--white);
+    font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none;
+  }
+  .campaign-pill:hover { border-color: var(--golden-yellow); text-decoration: none; filter: brightness(1.12); }
+  .campaign-pill__dot {
+    flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--golden-yellow);
+  }
+  .campaign-pill[hidden] { display: none; }
+</style>
