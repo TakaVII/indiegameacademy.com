@@ -28,14 +28,15 @@ export const links = {
   level3Apply: "https://form.jotform.com/261977870970676",
   // Level 2 (January 2027 cohort). Stripe payment link for the $99 deposit, and the Jotform registration form.
   // While both are empty, Level 2 buttons go to the consultation call so they never break.
-  level2Deposit: "",
+  level2Deposit: "https://buy.stripe.com/6oU14o5Tt9sV65C1bx0gw09",
   level2Register: "https://form.jotform.com/260064398621357",
   // Set to the Eventbrite page of the next Level 1 weekend. Until then Level 1 sends people to the newsletter.
   level1Tickets: "",
-  consultation: "https://calendly.com/if-you-willem/iga-career-consultation",
+  consultation: "https://calendly.com/if-you-willem",
   readyDevStart: "https://readydevstart.indiegameacademy.com",
   rdsGdd: "https://readydevstart.indiegameacademy.com/blueprints/",
   youtube: "https://www.youtube.com/channel/UCbdYhWH4Sh71tqeAMNfzlVQ",
+  podcast: "https://www.spreaker.com/podcast/indie-game-guildhall--5279646",
   linkedin: "https://www.linkedin.com/company/indie-game-academy",
   instagram: "https://instagram.com/indiegameacademy",
   tiktok: "https://www.tiktok.com/@indiegameacademy",
@@ -70,33 +71,33 @@ export const programs = {
     deposit: "$99",
     scholarshipPrice: "$299",
     length: "4 weeks",
-    schedule: "Tuesdays and Thursdays, 6:30-8:30 PM EST",
+    schedule: "Tuesdays and Thursdays, 6-8 PM EST",
     project: "a 3D platformer in Unreal Engine",
     next: "Starts Tuesday, January 19, 2027",
     nextShort: "Jan 19",
     cta: links.level2Deposit
-      ? { label: "Hold my spot for $99", href: links.level2Deposit }
+      ? { label: "Reserve your seat - $99", href: links.level2Deposit }
       : links.level2Register
-        ? { label: "Register for Level 2", href: links.level2Register }
+        ? { label: "Reserve your seat - $99", href: links.level2Register }
         : { label: "Book a chat to join", href: links.consultation },
   },
   level3: {
     name: "Level 3: Publish",
     short: "Level 3",
-    price: "$999",
+    price: "$1,199",
     scholarshipPrice: "$399",
     length: "8 weeks",
     schedule: "Tuesdays and Thursdays, 6:30-8:30 PM EST",
     next: "", // e.g. "Cohort 10 starts Tuesday, March 2, 2027"
     earlyBird: "", // e.g. "Early bird ($200 off) closes Friday, January 15"
-    cta: { label: "Apply now", href: links.level3Apply },
+    cta: { label: "Be notified", href: "mailto:team@indiegameacademy.com" },
   },
 };
 
 // Site-wide promo bar above the header. Hidden automatically after endsOn (end of day, EST). Set to null for none.
 export const promo: { id: string; text: string; cta: string; href: string; endsOn: string } | null = {
   id: "l2-jan-2027",
-  text: "Level 2 starts January 19: build a 3D platformer in Unreal. Holiday price $449 until December 31.",
+  text: "Level 2 starts January 19: solo-develop a full game in-engine. Holiday price $449 until December 31.",
   cta: "See Level 2",
   href: "/programs/level-2/",
   endsOn: "2027-01-19",
@@ -106,7 +107,7 @@ export const promo: { id: string; text: string; cta: string; href: string; endsO
 export const stats = [
   { value: "4.97/5", label: "average rating on Course Report" },
   { value: "1,000+", label: "core-program graduates" },
-  { value: "40 of 42", label: "Level 3 games launched" },
+  { value: "95%", label: "Level 3 launch rate: 48 of 50 games launched" },
   { value: "50K", label: "followers across our channels" },
 ];
 
@@ -140,6 +141,7 @@ export const nav = [
     href: "/about/",
     children: [
       { label: "About IGA", href: "/about/" },
+      { label: "Our values", href: "/about/#values" },
       { label: "FAQ", href: "/faq/" },
       { label: "Press kit", href: "/press/" },
     ],

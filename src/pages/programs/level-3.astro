@@ -14,7 +14,7 @@ const faqs = [
   { q: "Do I need a team?", a: "No. Bring your own team of any size, come solo, or let us form a team for you at the Sorting Ceremony in week one. Teams run from 1 to 7 people." },
   { q: "What level do I need to be?", a: "You should have finished a few small projects or game jams in any discipline: programming, art, design, writing, audio, production or marketing. If you're brand new, start with Level 1." },
   { q: "How much time does it take?", a: "Two 2-hour live classes a week, plus the time your team spends building." },
-  { q: "How do scholarships work?", a: `Scholarships are a lottery: apply, and if you're drawn you pay ${l3.scholarshipPrice} (60% off) instead of ${l3.price}.` },
+  { q: "How do scholarships work?", a: `Scholarships are a lottery: apply, and if you're drawn you pay ${l3.scholarshipPrice} (67% off) instead of ${l3.price}.` },
   { q: "Will Level 3 get me a job?", a: "We don't promise jobs or placements. We help you ship a game, build a team and learn to run a studio. Graduates have gone on to found studios and earn game credits." },
   { q: "What happens after Level 3?", a: "Your game is out on itch.io and you've pitched it to publishers at Pitch Night. The most promising games can continue with the Indie Game Foundry, our publishing arm." },
   { q: "What tools and engine do we use?", a: "Any engine your team knows: the curriculum is engine-agnostic. Classes cover design, production, business, marketing and pitching, not one tool." },
@@ -30,7 +30,7 @@ const courseSchema = {
   name: "Level 3: Publish",
   description: "An 8-week live online game development bootcamp: build and launch an original game with a team and pitch it to publishers.",
   provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" },
-  offers: { "@type": "Offer", price: "999", priceCurrency: "USD", category: "Paid" },
+  offers: { "@type": "Offer", price: "1199", priceCurrency: "USD", category: "Paid" },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT4H/week" },
 };
 const sessions = [
@@ -39,15 +39,15 @@ const sessions = [
   "Founding and funding", "How to pitch your game", "Live service planning", "Final pitch",
 ];
 ---
-<Base title="Level 3: Publish — launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $999, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 3: Publish — launch a game with a team in 8 weeks" description="Live, online game dev bootcamp: in 8 weeks build an original game with a team, launch it on itch.io and pitch it to publishers at Pitch Night. $1,199, scholarships available." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 3: Publish" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap">
       <span class="kicker" style="color:var(--white)">Level 3: Publish</span>
       <h1>Launch an original game with a team in 8 weeks</h1>
-      <p class="lead">Spend two months live with a squad of veteran professors. Ideate, build and launch a game on itch.io, then pitch it to publishers at Pitch Night. Of the 42 games made in past Level 3 cohorts, 40 launched.</p>
+      <p class="lead">Spend two months live with a squad of veteran professors. Ideate, build and launch a game on itch.io, then pitch it to publishers at Pitch Night. Of the 50 games made in past Level 3 cohorts, 48 launched.</p>
       <div class="row">
         <a class="iga-btn iga-btn--primary" href={l3.cta.href}>{l3.cta.label}</a>
-        <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a free 30-minute chat</a>
+        <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
       </div>
       {l3.earlyBird && <p class="caption" style="color:var(--white);margin-top:var(--space-4)">{l3.earlyBird}</p>}
       <dl class="facts">
@@ -183,7 +183,7 @@ const sessions = [
     </div>
   </section>
 
-  <CtaBand title="Launch a dang game." text={`Level 3 is ${l3.price} for 8 weeks, with scholarships at ${l3.scholarshipPrice}. ${l3.next || "Apply now and we'll confirm the next start date."}`} primary={{ label: "Apply to Level 3", href: l3.cta.href }} secondary={{ label: "Book a free chat", href: links.consultation }} />
+  <CtaBand title="Launch a dang game." text={`Level 3 is ${l3.price} for 8 weeks, with scholarships at ${l3.scholarshipPrice}. ${l3.next || "Be notified when the next cohort opens."}`} primary={{ label: "Be notified", href: l3.cta.href }} secondary={{ label: "Book a Call with our Headmaster", href: links.consultation }} />
 </Base>
 
 <style>
