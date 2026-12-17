@@ -16,7 +16,7 @@ import { foundryGames } from "../data/foundry";
   <div class="hero-art__stack" data-hero-art>
     {foundryGames.map((g, i) => (
       <a class:list={["hero-art__card", `hero-art__card--${i}`]} href={g.steam} target="_blank" rel="noopener" data-cta={`hero-wishlist-${g.title}`} aria-label={`${g.title} by ${g.studio} on Steam`}>
-        <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading="eager" decoding="async" />
+        <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading="eager" decoding="async" fetchpriority={i === 0 ? "high" : "auto"} />
         <span>{g.title} · {g.studio}</span>
       </a>
     ))}

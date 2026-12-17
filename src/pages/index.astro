@@ -27,11 +27,12 @@ const campaignOn = campaign
   : false;
 const websiteSchema = {
   "@context": "https://schema.org", "@type": "WebSite",
-  name: site.name, url: site.url,
-  publisher: { "@type": "EducationalOrganization", name: site.name, url: site.url },
+  "@id": `${site.url}/#website`,
+  name: site.name, alternateName: "IGA", url: site.url, inLanguage: "en",
+  publisher: { "@type": "EducationalOrganization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
 };
 ---
-<Base title="Indie Game Academy" description="Live online game development school, rated 4.97/5 on Course Report. Build a 3D platformer in Unreal in Level 2, launch a team game in Level 3, and found your indie studio." schema={websiteSchema}>
+<Base title="Indie Game Academy" description="Live online game development school, rated 4.97/5 on Course Report. Build a 3D platformer in Unreal, launch a team game, and found your indie studio." schema={websiteSchema}>
   <section class="hero">
     <FlowField />
     <div class="wrap hero__inner">

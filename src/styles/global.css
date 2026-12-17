@@ -135,6 +135,9 @@ p { margin: 0 0 var(--space-4); }
   display: flex; flex-direction: column; gap: var(--space-3);
 }
 .card h3 { color: var(--white); margin: 0; }
+/* Card titles that sit directly under the page H1 are H2 for hierarchy;
+   they keep the card-title look. */
+.card h2 { font-size: 22px; line-height: 1.2; color: var(--white); margin: 0; }
 .card p { margin: 0; }
 .card .card__foot { margin-top: auto; padding-top: var(--space-3); }
 .section--alt .card, .section--banners .card { background: var(--night-navy); }

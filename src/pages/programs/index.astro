@@ -10,7 +10,7 @@ const programsSchema = {
   itemListElement: [l1, l2, l3].map((p, i) => ({
     "@type": "ListItem", position: i + 1,
     item: { "@type": "Course", name: p.name, url: `https://indiegameacademy.com/programs/level-${i + 1}/`,
-      provider: { "@type": "Organization", name: "Indie Game Academy", sameAs: "https://indiegameacademy.com" } },
+      provider: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", url: "https://indiegameacademy.com" } },
   })),
 };
 const cards = [
@@ -19,7 +19,7 @@ const cards = [
   { p: l3, href: "/programs/level-3/", gradient: "gold", badge: "Flagship program", for: "Devs with a few small projects or jams who want to found a studio.", get: "An original game launched with a team, a pitch, Pitch Night with publishers, a certificate.", format: "8 weeks, Tue + Thu, 6:30-8:30 PM EST" },
 ];
 ---
-<Base title="Game development programs: Level 1, 2 and 3" description="Three live, online game dev programs: Level 1 Embark (weekend for beginners), Level 2 Explore (3D platformer in Unreal, 4 weeks, starts January 19) and Level 3 Publish ($1,199, 8 weeks with a team and Pitch Night)." image="/brand/og-programs.png" imageAlt="Indie Game Academy programs: One path from first game to first studio. Level 1, Level 2 and Level 3, live online." crumbs={[{ label: "Programs" }]} schema={programsSchema}>
+<Base title="Game development programs: Level 1, 2 and 3" description="Three live, online game dev programs: Level 1 Embark (weekend), Level 2 Explore (Unreal, starts January 19) and Level 3 Publish ($1,199, 8 weeks)." image="/brand/og-programs.png" imageAlt="Indie Game Academy programs: One path from first game to first studio. Level 1, Level 2 and Level 3, live online." crumbs={[{ label: "Programs" }]} schema={programsSchema}>
   <section class="page-hero">
     <div class="wrap">
       <span class="kicker">Programs</span>
@@ -35,7 +35,7 @@ const cards = [
           <article class:list={["card", "gradient-card", `gradient-card--${c.gradient}`]}>
             <span class="gradient-card__badge">{c.badge}</span>
             <span class="kicker">{c.p.length}</span>
-            <h3>{c.p.name}</h3>
+            <h2>{c.p.name}</h2>
             <p class="gradient-card__price">{c.p.price}</p>
             <p><b>For:</b> {c.for}</p>
             <p><b>You leave with:</b> {c.get}</p>

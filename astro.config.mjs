@@ -7,6 +7,7 @@ import fs from "node:fs";
 // Old URLs come from the WordPress sitemap (read 2026-11-13). Blog post URLs did not change.
 const games = JSON.parse(fs.readFileSync(new URL("./src/data/games.json", import.meta.url), "utf8"));
 const professors = JSON.parse(fs.readFileSync(new URL("./src/data/professors.json", import.meta.url), "utf8"));
+const posts = JSON.parse(fs.readFileSync(new URL("./src/data/posts.json", import.meta.url), "utf8"));
 
 const redirects = {
   // Programs
@@ -73,6 +74,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !/\/404\/?$/.test(page) && !Object.keys(redirects).some((r) => page.replace(/\/$/, "").endsWith(r)),
+      // Real lastmod for blog posts, from the WordPress modified dates.
+      serialize: (item) => {
+        const post = posts.find((p) => item.url === `https://indiegameacademy.com/${p.slug}/`);
+        if (post?.modified) item.lastmod = new Date(post.modified).toISOString();
+        return item;
+      },
     }),
   ],
   server: { host: "0.0.0.0", port: 3001 },
