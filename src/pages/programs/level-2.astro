@@ -12,7 +12,7 @@ const l2 = programs.level2;
 const saleOn = new Date(`${l2.saleEnds}T23:59:59-05:00`).getTime() > Date.now();
 // 3D platformers made by IGA students (genres from the games archive).
 const platformers = ["super-shallot-gals", "my-grave-adventure", "animal-attacker"].map((s) => games.find((g) => g.slug === s)).filter(Boolean) as typeof games;
-// The eight live classes of the January 2027 cohort (Tue + Thu, 6:30-8:30 PM EST).
+// The eight live classes of the January 2027 cohort (Tue + Thu, 6-8 PM EST).
 const classDates = [["Tue", "Jan 19"], ["Thu", "Jan 21"], ["Tue", "Jan 26"], ["Thu", "Jan 28"], ["Tue", "Feb 2"], ["Thu", "Feb 4"], ["Tue", "Feb 9"], ["Thu", "Feb 11"]];
 const usingFallback = !links.level2Deposit && !links.level2Register;
 const courseSchema = {
@@ -23,13 +23,13 @@ const courseSchema = {
     ...(saleOn ? [{ "@type": "Offer", price: "449", priceCurrency: "USD", category: "Paid", priceValidUntil: l2.saleEnds }] : []),
     { "@type": "Offer", price: "599", priceCurrency: "USD", category: "Paid" },
   ],
-  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", startDate: "2027-01-19", endDate: "2027-02-11", courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: ["Tuesday", "Thursday"], startTime: "18:30", endTime: "20:30", scheduleTimezone: "America/New_York", startDate: "2027-01-19", endDate: "2027-02-11" } },
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", startDate: "2027-01-19", endDate: "2027-02-11", courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: ["Tuesday", "Thursday"], startTime: "18:00", endTime: "20:00", scheduleTimezone: "America/New_York", startDate: "2027-01-19", endDate: "2027-02-11" } },
 };
-// Until the Stripe deposit link exists, registration comes first and we send the deposit link by email.
+// Deposit first (Stripe), then registration, then the balance.
 const steps = links.level2Deposit ? [
-  { t: `Hold your spot with ${l2.deposit}`, d: "A small deposit saves your seat in the January cohort." },
-  { t: "Register", d: "Fill in the Level 2 registration form." },
-  { t: "Pay the rest with us", d: `We contact you to settle the balance. The ${l2.saleLabel.toLowerCase()} of ${l2.salePrice} holds until ${l2.saleEndsText}.` },
+  { t: `Reserve your seat with ${l2.deposit}`, d: "Pay just $99 today to reserve your seat in the January cohort." },
+  { t: "Register", d: "Then register: fill in the Level 2 registration form. We'll email you the details." },
+  { t: "Pay the rest with us", d: `The remaining $350 is due after signup. We contact you to settle the balance. The ${l2.saleLabel.toLowerCase()} of ${l2.salePrice} holds until ${l2.saleEndsText}.` },
   { t: "Want a scholarship?", d: `Scholarship applications open after you sign up. With a scholarship, Level 2 costs ${l2.scholarshipPrice}.` },
 ] : [
   { t: "Register", d: "Fill in the Level 2 registration form. It takes a few minutes." },
@@ -38,7 +38,7 @@ const steps = links.level2Deposit ? [
   { t: "Want a scholarship?", d: `Scholarship applications open after you sign up. With a scholarship, Level 2 costs ${l2.scholarshipPrice}.` },
 ];
 ---
-<Base title="Level 2: Explore — build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30-8:30 PM EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={courseSchema}>
+<Base title="Level 2: Explore — build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6-8 PM EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={courseSchema}>
   <section class="page-hero page-hero--banners">
     <div class="wrap split">
       <div>
@@ -54,8 +54,9 @@ const steps = links.level2Deposit ? [
           <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-hero">{l2.cta.label}</a>
           {links.level2Deposit && links.level2Register
             ? <a class="iga-btn iga-btn--ghost" href={links.level2Register} data-cta="l2-hero-register">Register</a>
-            : !usingFallback && <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a free chat</a>}
+            : !usingFallback && <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>}
         </div>
+        <p class="caption" style="margin-top:var(--space-4)">Reserve your seat - $99. Pay just $99 today, with the remaining $350 due after signup.</p>
       </div>
       <img class="badge-img" src="/brand/level-2-badge.png" alt="Level 2 badge: IGA Complete" width="360" height="301" />
     </div>
@@ -113,7 +114,7 @@ const steps = links.level2Deposit ? [
     <div class="wrap">
       <div class="section-head">
         <h2 style="text-shadow:0 3px 0 var(--night-navy)">Eight live classes, two a week</h2>
-        <p>Every Tuesday and Thursday, 6:30-8:30 PM EST, live in our Discord. Four weeks, from an empty project to your own game.</p>
+        <p>Every Tuesday and Thursday, 6-8 PM EST, live in our Discord. Four weeks, from an empty project to your own game.</p>
       </div>
       <ol class="l2-cal" role="list">
         {classDates.map(([d, date], i) => (
@@ -142,7 +143,7 @@ const steps = links.level2Deposit ? [
           {saleOn ? <p data-after={l2.saleEnds} hidden><b>{l2.price}</b></p> : <p><b>{l2.price}</b></p>}
         </div>
         <ul class="l2-price__list" role="list">
-          <li><b>{l2.deposit}</b> holds your spot today</li>
+          <li><b>{l2.deposit}</b> today reserves your seat; remaining $350 due after signup</li>
           <li><b>{l2.scholarshipPrice}</b> with a scholarship (apply after you sign up)</li>
           <li>8 live classes and your own 3D platformer</li>
           <li>Buy it for yourself or as a gift for a friend</li>

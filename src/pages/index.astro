@@ -20,12 +20,12 @@ const l3 = programs.level3;
       <div class="hero__copy">
         <span class="kicker">Welcome, wizard</span>
         <h1>Launch a game. Found a studio.</h1>
-        <p class="lead">Indie Game Academy is a live, online game dev school. You learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
+        <p class="lead">Indie Game Academy is a live, online game dev school. Learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
         <div class="row">
           <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
           <a class="iga-btn iga-btn--ghost" href="/programs/level-1/">New to game dev? Start with Level 1</a>
         </div>
-        <p class="caption hero__note">{l3.next ? l3.next : "Level 3: 8 weeks, live, $999 (scholarships available)."}</p>
+        <p class="caption hero__note">{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
       </div>
       <div class="hero__art">
         <img src="/brand/iga-crest.png" alt="Indie Game Academy crest" width="420" height="420" fetchpriority="high" />
@@ -46,12 +46,12 @@ const l3 = programs.level3;
       <div class="section-head">
         <span class="kicker">The Age of Indie</span>
         <h2>Don't wait to be hired. Build your own studio.</h2>
-        <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. That said, indie studios are rising, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
+        <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. But in the dark there is a beam of light. Indie studios are rising, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
       </div>
       <div class="grid grid--4">
         <div class="card"><h3>Learn live</h3><p>Two live classes a week with veteran professors, in our Discord. No pre-recorded course to fall behind on.</p></div>
         <div class="card"><h3>Build with a team</h3><p>Programmers, artists, designers, writers and marketers, sorted into Houses. Solo devs welcome too.</p></div>
-        <div class="card"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 42 games made in Level 3, 40 launched.</p></div>
+        <div class="card"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 50 games made in Level 3, 48 launched: a 95% launch rate.</p></div>
         <div class="card"><h3>Pitch to publishers</h3><p>Finish at Pitch Night in front of publishers and industry judges. The best can publish with our own Foundry.</p></div>
       </div>
     </div>
@@ -83,7 +83,7 @@ const l3 = programs.level3;
         </ul>
         <div class="row">
           <a class="iga-btn iga-btn--primary" href="/programs/level-3/">See Level 3</a>
-          <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a free 30-minute chat</a>
+          <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
         </div>
       </div>
       <ol class="timeline" style="grid-template-columns:1fr 1fr">
