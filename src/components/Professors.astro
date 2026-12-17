@@ -1,0 +1,41 @@
+---
+// Who teaches. Professors rotate every cohort, so this block names only the
+// one constant, headmaster Willem Delventhal, and describes the rest in
+// general, honest terms. Do not add specific professors here: a name that
+// is not teaching the current cohort would mislead applicants.
+// Photo: Headmaster-WillemDelventhal.jpg from IGA's Drive presentations,
+// served via src/pages/brand/willem-delventhal.jpg.ts (base64 endpoint,
+// same pattern as the Fase 1 brand images).
+import { links } from "../config";
+---
+<section class="section">
+  <div class="wrap split professors">
+    <div class="professors__person">
+      <img src="/brand/willem-delventhal.jpg" alt="Willem Delventhal, headmaster of Indie Game Academy" width="400" height="400" loading="lazy" decoding="async" />
+      <p class="professors__name">Willem Delventhal</p>
+      <p class="caption">Headmaster · 10+ years in games (Paradox, Meta, IMVU)</p>
+    </div>
+    <div>
+      <span class="kicker">Who teaches</span>
+      <h2>Live classes with <span class="accent">working pros</span></h2>
+      <p class="lead">Every cohort is taught live by working pros from the industry. Professors rotate by cohort and specialty, so you learn each topic from someone shipping games right now, not from a fixed faculty page.</p>
+      <p class="muted">The constant is our headmaster, Willem Delventhal, who leads the academy and is there across programs, from your first class to Pitch Night. Classes are live in our Discord: ask questions, share your screen, get unstuck the same day.</p>
+      <div class="row">
+        <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
+        <a class="iga-btn iga-btn--ghost" href="/about/">Meet the founding team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .professors__person { text-align: center; }
+  .professors__person img {
+    width: min(280px, 70vw); height: auto; aspect-ratio: 1; object-fit: cover;
+    border-radius: 50%; margin: 0 auto var(--space-4);
+    border: 3px solid rgba(243, 215, 62, 0.55);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  }
+  .professors__name { font-family: var(--font-display); font-size: 22px; color: var(--white); margin: 0 0 var(--space-1); }
+  @media (min-width: 900px) { .professors { grid-template-columns: 0.8fr 1.2fr; } }
+</style>

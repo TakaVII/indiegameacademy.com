@@ -1,0 +1,43 @@
+---
+// Hero visual: real key art instead of the decorative logo orb.
+// The three Indie Game Foundry Cohort 0 games (Steam header capsules,
+// already in the repo at public/games-steam/, data in src/data/foundry.ts).
+// Shown on mobile too, under the hero copy. No invented games or numbers:
+// the caption says exactly what these are and links to Steam.
+import { foundryGames } from "../data/foundry";
+---
+<figure class="hero-art">
+  <div class="hero-art__stack">
+    {foundryGames.map((g, i) => (
+      <a class:list={["hero-art__card", `hero-art__card--${i}`]} href={g.steam} data-cta={`hero-wishlist-${g.title}`} aria-label={`${g.title} by ${g.studio} on Steam`}>
+        <img src={g.image} alt={`${g.title} key art`} width="460" height="215" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+        <span>{g.title} · {g.studio}</span>
+      </a>
+    ))}
+  </div>
+  <figcaption>From IGA to Steam: the Indie Game Foundry's first games. Wishlist them on Steam.</figcaption>
+</figure>
+
+<style>
+  .hero-art { margin: 0; }
+  .hero-art__stack { display: grid; gap: var(--space-3); }
+  .hero-art__card {
+    display: block; text-decoration: none; color: var(--white);
+    border: 1px solid rgba(226, 220, 248, 0.22); border-radius: var(--radius-md);
+    overflow: hidden; background: var(--card-navy);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .hero-art__card img { width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; display: block; }
+  .hero-art__card span { display: block; padding: var(--space-2) var(--space-4); font-size: 14px; font-weight: 600; }
+  .hero-art__card:hover, .hero-art__card:focus-visible { transform: translateY(-3px); border-color: rgba(243, 215, 62, 0.6); }
+  @media (min-width: 900px) {
+    .hero-art__card--1 { margin-left: var(--space-8); }
+    .hero-art__card--2 { margin-right: var(--space-8); }
+  }
+  .hero-art figcaption { margin-top: var(--space-3); font-size: 13px; color: var(--ink-muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-art__card { transition: none; }
+    .hero-art__card:hover { transform: none; }
+  }
+</style>

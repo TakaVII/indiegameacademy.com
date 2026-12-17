@@ -6,7 +6,7 @@ import games from "../../data/games.json";
 const sorted = [...games].sort((a, b) => (a.image ? 0 : 1) - (b.image ? 0 : 1) || b.date.localeCompare(a.date));
 const genres = [...new Set(games.flatMap((g) => g.genres))].filter((g) => games.filter((x) => x.genres.includes(g)).length >= 2).sort();
 ---
-<Base title="Student games: play what our graduates built" description="Games built and launched by Indie Game Academy student teams: platformers, strategy, adventure, puzzle and more." crumbs={[{ label: "Student games" }]}>
+<Base title="Student games: play what our graduates built" description="Games built and launched by Indie Game Academy student teams: platformers, strategy, adventure, puzzle and more." image="/brand/og-games.png" imageAlt="Student games — Play what our graduates built. 48 of 50 Level 3 games launched." crumbs={[{ label: "Student games" }]}>
   <section class="page-hero">
     <div class="wrap">
       <span class="kicker">Made at IGA</span>
