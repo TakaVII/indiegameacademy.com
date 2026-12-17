@@ -15,7 +15,6 @@ const saleOn = new Date(`${l2.saleEnds}T23:59:59-05:00`).getTime() > Date.now();
 const platformers = ["super-shallot-gals", "my-grave-adventure", "animal-attacker"].map((s) => games.find((g) => g.slug === s)).filter(Boolean) as typeof games;
 // The eight live classes of the January 2027 cohort (Tue + Thu, 6:30–8:30pm EST).
 const classDates = [["Tue", "Jan 19"], ["Thu", "Jan 21"], ["Tue", "Jan 26"], ["Thu", "Jan 28"], ["Tue", "Feb 2"], ["Thu", "Feb 4"], ["Tue", "Feb 9"], ["Thu", "Feb 11"]];
-const usingFallback = !links.level2Deposit && !links.level2Register;
 const courseSchema = {
   "@context": "https://schema.org", "@type": "Course", name: "Level 2: Explore",
   description: "A four-week live online game development course: build a 3D platformer in Unreal Engine, with light code and Blueprints, in two live classes a week.",
@@ -29,58 +28,61 @@ const courseSchema = {
 // Deposit first (Stripe), then registration, then the balance.
 const steps = links.level2Deposit ? [
   { t: `Reserve your seat with ${l2.deposit}`, d: "Pay just $99 today to reserve your seat in the January cohort." },
-  { t: "Register", d: "Then register: fill in the Level 2 registration form. We'll email you the details." },
+  { t: "Register", d: "Then register in the Level 2 registration form (it opens in a new tab, below). We will email you the details." },
   { t: "Pay the rest with us", d: `The remaining balance is due after signup. We contact you to settle it. The ${l2.saleLabel} of ${l2.salePrice} holds until ${l2.saleEndsText}; after that, Level 2 is ${l2.price}.` },
-  { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5): if you are drawn, Level 2 costs ${l2.scholarshipPrice}.` },
+  { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price, or withdraw before the first class for a full refund.` },
 ] : [
   { t: "Register", d: "Fill in the Level 2 registration form. It takes a few minutes." },
   { t: `Hold your spot with ${l2.deposit}`, d: "We email you a secure link to pay the deposit that saves your seat." },
   { t: "Pay the rest with us", d: `We contact you to settle the balance. The ${l2.saleLabel} of ${l2.salePrice} holds until ${l2.saleEndsText}; after that, Level 2 is ${l2.price}.` },
-  { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5): if you are drawn, Level 2 costs ${l2.scholarshipPrice}.` },
+  { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price, or withdraw before the first class for a full refund.` },
 ];
 // Visible FAQ (also emitted as FAQPage schema; keep the two in sync).
 const faqs = [
   { q: "When are the classes, and what if I miss one?",
-    a: "Level 2 starts Tuesday, January 19, 2027 and runs for 4 weeks: eight live classes, Tuesdays and Thursdays, 6:30–8:30pm EST, in our Discord. Classes are live, not pre-recorded, and enrolled students can rewatch sessions they miss." },
+    a: "Level 2 starts Tuesday, January 19, 2027 and runs for 4 weeks: eight live classes, Tuesdays and Thursdays, 6:30–8:30pm EST, in our Discord. Every class is recorded, so enrolled students can rewatch any session they miss." },
+  { q: "Who teaches Level 2?",
+    a: "Willem Delventhal, our headmaster, teaches in the cohort, and another professor leads the technical side. The technical instructor and the final week-by-week syllabus are still being confirmed, so we are not naming either yet. We will share both once they are set." },
   { q: "What level do I need to join Level 2?",
-    a: "Level 2 is for Level 1 graduates who want to keep going, devs who want real Unreal Engine experience, and anyone who wants a finished game before joining a team in Level 3. You build with Blueprints and light code, live with a professor, so you are never stuck alone with a tutorial." },
+    a: "There are no specific prerequisites. Level 2 suits Level 1 graduates who want to keep going, devs who want real Unreal Engine experience, and anyone who wants a finished game before joining a team in Level 3. You build with Blueprints and light code, live with your professors, so you are never stuck alone with a tutorial." },
+  { q: "How much time outside class does it take?",
+    a: "Hours outside class are not included in the schedule. The live classes are the commitment: twice a week for 4 weeks. Any homework or extra building between classes is at your own convenience, and every class is recorded if you want to revisit it." },
+  { q: "How big is the cohort?",
+    a: "There is no hard cap. Cohorts normally run at 40 students at most, and past cohorts have ranged from 7 to 50 people." },
   { q: "How much does Level 2 cost, and how does the $99 work?",
-    a: `Level 2 is ${l2.price}, with a Christmas Discount of ${l2.salePrice} until December 31. You do not pay it all now: ${l2.deposit} holds your spot in the January cohort, you register, and the remaining balance is due after signup. We contact you to settle it.` },
+    a: `Level 2 is ${l2.price}, with a Christmas Discount of ${l2.salePrice} until December 31. You do not pay it all now: ${l2.deposit} holds your spot in the January cohort, then you register, and the remaining balance is due after signup. We contact you to settle it.` },
   { q: "How do scholarships work?",
-    a: `Ask for a scholarship in the registration form when you sign up. Scholarships are a lottery: 1 in 5 applicants is drawn, and if you are drawn Level 2 costs ${l2.scholarshipPrice} instead of ${l2.price}.` },
+    a: `Ask for a scholarship in the registration form when you sign up. Scholarships are a lottery: 1 in 5 applicants is drawn, 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price. You can also withdraw before the first class for a full refund.` },
   { q: "Can I buy Level 2 as a gift?",
     a: `Yes. Reserve the spot, then write to ${site.email} and we will put it in their name.` },
   { q: "What if I need to drop out or ask for a refund?",
-    a: `Write to ${site.email} before the cohort starts and we will go over your options with you.` },
+    a: `Withdraw before the first class and you get a full refund. Once the first class has started, refunds are not guaranteed. Write to ${site.email} and we will talk it through.` },
 ];
 const faqSchema = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 ---
-<Base title="Level 2: Explore — build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-level2.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 2: Explore: build a 3D platformer in Unreal in 4 weeks" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-level2.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap split">
       <div>
         <span class="kicker" style="color:var(--white)">Level 2: Explore · {l2.next}</span>
         <h1>Build a 3D platformer in Unreal in four weeks</h1>
-        <p class="lead">Two live classes a week with an industry veteran. You spend the month inside Unreal Engine, with light code and Blueprints, and finish with a 3D platformer you made.</p>
+        <p class="lead">Two live classes a week inside Unreal Engine, with Blueprints and light code. Willem Delventhal teaches in the cohort, and another professor leads the technical side. You finish with a 3D platformer you made.</p>
         <p class="price-line">
           {saleOn && <span data-until={l2.saleEnds}><b>{l2.salePrice}</b> {l2.saleLabel.toLowerCase()} until {l2.saleEndsText} <s>{l2.price}</s> · </span>}
           {saleOn ? <span data-after={l2.saleEnds} hidden><b>{l2.price}</b> · </span> : <span><b>{l2.price}</b> · </span>}
           <span>hold your spot with {l2.deposit}</span>
         </p>
         <div class="row">
-          <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-hero">{l2.cta.label}</a>
-          {links.level2Deposit && links.level2Register
-            ? <a class="iga-btn iga-btn--ghost" href={links.level2Register} data-cta="l2-hero-register">Register</a>
-            : !usingFallback && <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>}
+          <a class="iga-btn iga-btn--primary" href={l2.cta.href} target="_blank" rel="noopener" data-cta="l2-hero">{l2.cta.label}</a>
         </div>
-        <p class="caption" style="margin-top:var(--space-4)">Reserve your seat with {l2.deposit} today; the remaining balance is due after signup.</p>
+        <p class="caption" style="margin-top:var(--space-4)">{l2.deposit} holds your spot in the January cohort. Then you register, and we email you the balance details. Withdraw before the first class for a full refund.</p>
       </div>
       {saleOn ? (
         <>
-          <img class="l2-hero-art" src="/brand/level2-christmas-wide.jpg" alt="Level 2 is here — Christmas Discount $449 instead of $599. Make a 3D platformer in Unreal Engine, hold your spot for $99. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." width="1200" height="675" fetchpriority="high" data-until={l2.saleEnds} />
+          <img class="l2-hero-art" src="/brand/level2-christmas-wide.jpg" alt="Level 2 is here. Christmas Discount $449 instead of $599. Make a 3D platformer in Unreal Engine, hold your spot for $99. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." width="1200" height="675" fetchpriority="high" data-until={l2.saleEnds} />
           <img class="badge-img" src="/brand/level-2-badge.png" alt="Level 2 badge: IGA Complete" width="360" height="301" loading="lazy" data-after={l2.saleEnds} hidden />
         </>
       ) : (
@@ -120,18 +122,20 @@ const faqSchema = {
       <div>
         <h2>What you'll do</h2>
         <ul class="checks">
-          <li>Make a 3D platformer from start to finish in live classes</li>
-          <li>Get a lot of hands-on time in Unreal Engine</li>
-          <li>Use Blueprints and light code to make your game play the way you want</li>
-          <li>Ask questions live, twice a week, instead of pausing a video and guessing</li>
+          <li>Start from a playable base and add features week by week, so your platformer works from early on</li>
+          <li>Get hands-on time in Unreal Engine, with Blueprints and light code</li>
+          <li>Touch the main disciplines as you build: design, art, narrative, engineering and audio</li>
+          <li>Lean into the part of game dev that excites you most, with live help twice a week</li>
+          <li>Finish with a playable 3D platformer you can share and put in your portfolio</li>
         </ul>
       </div>
       <div>
-        <h2>Perfect for</h2>
+        <h2>Who it's for</h2>
         <ul class="checks">
           <li>Level 1 graduates who want to keep going</li>
           <li>Devs who want real Unreal Engine experience</li>
           <li>Anyone who wants a finished game before joining a team in Level 3</li>
+          <li>No specific prerequisites: bring curiosity and show up live</li>
         </ul>
       </div>
     </div>
@@ -170,10 +174,14 @@ const faqSchema = {
           {saleOn ? <p data-after={l2.saleEnds} hidden><b>{l2.price}</b></p> : <p><b>{l2.price}</b></p>}
         </div>
         <ul class="l2-price__list" role="list">
-          <li><b>{l2.deposit}</b> today reserves your seat; the remaining balance is due after signup</li>
-          <li><b>{l2.scholarshipPrice}</b> with a scholarship (lottery, 1 in 5 — ask in the registration form)</li>
-          <li>8 live classes and your own 3D platformer</li>
-          <li>Buy it for yourself or as a gift for a friend</li>
+          <li><b>{l2.deposit}</b> today holds your spot; the remaining balance is due after signup</li>
+          <li>8 live classes, Tue + Thu 6:30–8:30pm EST, and every class is recorded</li>
+          <li>Willem Delventhal teaches in the cohort, with another professor leading the technical side</li>
+          <li><b>{l2.scholarshipPrice}</b> with a scholarship. Ask in the registration form: it is a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are not drawn, you pay the full price</li>
+          <li>Withdraw before the first class for a full refund. After the first class starts, refunds are not guaranteed</li>
+          <li>No hard cap on cohort size. Cohorts normally run at 40 students at most (past cohorts: 7 to 50)</li>
+          <li>Hours outside class are not included. Homework between classes is at your own convenience</li>
+          <li>No specific prerequisites, and you can buy it for yourself or as a gift</li>
         </ul>
       </div>
       <h2>How to join</h2>
@@ -181,8 +189,10 @@ const faqSchema = {
         {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
       </ol>
       <div class="row" style="margin-top:var(--space-6)">
-        <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-steps">{l2.cta.label}</a>
+        <a class="iga-btn iga-btn--primary" href={l2.cta.href} target="_blank" rel="noopener" data-cta="l2-steps">{l2.cta.label}</a>
+        {links.level2Register && <a class="iga-btn iga-btn--ghost" href={links.level2Register} target="_blank" rel="noopener" data-cta="l2-register">Register</a>}
       </div>
+      <p class="caption" style="margin-top:var(--space-3)">Registration opens in a new tab. Reserve first, then register, and we email you the balance details.</p>
       <p class="muted" style="margin-top:var(--space-4)">Buying Level 2 for a friend? Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we'll put the spot in their name.</p>
     </div>
   </section>
@@ -194,7 +204,7 @@ const faqSchema = {
         <div>
           <h2>Give it, or grab it before December 31</h2>
           <p class="lead">The Christmas Discount ends December 31; after that Level 2 is {l2.price}. {l2.deposit} holds a spot in the January 19 cohort, for you or as a gift for a friend.</p>
-          <a class="iga-btn iga-btn--primary" href={l2.cta.href} data-cta="l2-square-art">{l2.cta.label}</a>
+          <a class="iga-btn iga-btn--primary" href={l2.cta.href} target="_blank" rel="noopener" data-cta="l2-square-art">{l2.cta.label}</a>
         </div>
       </div>
     </section>
@@ -205,7 +215,7 @@ const faqSchema = {
       <div class="section-head">
         <span class="kicker">From our graduates</span>
         <h2>Rated 4.97/5 on Course Report</h2>
-        <p>Real reviews from Indie Game Academy graduates, via Course Report.</p>
+        <p>Reviews from Indie Game Academy graduates, via Course Report.</p>
       </div>
       <CourseReportReviews />
     </div>
@@ -219,6 +229,19 @@ const faqSchema = {
       </div>
       <div class="faq">
         {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split">
+      <div>
+        <h2>Not this cohort?</h2>
+        <p class="lead">Get one email when the next Level 2 cohort, a free class or Pitch Night is coming. No spam.</p>
+      </div>
+      <div class="row">
+        <a class="iga-btn iga-btn--primary" href={links.newsletter} target="_blank" rel="noopener" data-cta="l2-not-this-cohort">Get next cohort dates</a>
+        <a class="iga-btn iga-btn--ghost" href="/free-class/">Try a free class first</a>
       </div>
     </div>
   </section>

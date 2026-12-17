@@ -41,7 +41,7 @@ const websiteSchema = {
           ? <span class="kicker" data-after={campaign!.endsOn} hidden>Welcome, wizard</span>
           : <span class="kicker">Welcome, wizard</span>}
         <PongHeroTitle text="Launch a game. Found a studio." />
-        <p class="lead">Indie Game Academy is a live, online game dev school. Learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
+        <p class="lead">Indie Game Academy is a live, online game dev school. You build a game with a team, launch it, and pitch it at Pitch Night. Classes are live twice a week, taught by devs who ship games.</p>
         {campaignOn ? (
           <>
             <div class="row" data-until={campaign!.endsOn}>
@@ -50,23 +50,23 @@ const websiteSchema = {
             </div>
             <div class="row" data-after={campaign!.endsOn} hidden>
               <a class="iga-btn iga-btn--primary" href="/programs/">Explore programs</a>
-              <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
+              <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
             </div>
           </>
         ) : (
           <div class="row">
             <a class="iga-btn iga-btn--primary" href="/programs/">Explore programs</a>
-            <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
+            <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
           </div>
         )}
-        <p class="hero__rating"><span aria-hidden="true">★</span> <a href={links.courseReport} rel="noopener" data-cta="hero-course-report">4.97/5 on Course Report</a> · 1,000+ graduates · 48 of 50 games launched</p>
+        <p class="hero__rating"><span aria-hidden="true">★</span> <a href={links.courseReport} target="_blank" rel="noopener" data-cta="hero-course-report">4.97/5 on Course Report</a> · 1,000+ graduates · 48 of 50 games launched</p>
         {campaignOn ? (
           <>
             <p class="caption hero__note" data-until={campaign!.endsOn}>{campaign!.note}</p>
-            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart}>Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url}>the Indie Game Gauntlet</a></>}, or join the waitlist for the next class.</p>
+            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url} target="_blank" rel="noopener">the Indie Game Gauntlet</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
           </>
         ) : (
-          <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart}>Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url}>the Indie Game Gauntlet</a></>}, or join the waitlist for the next class.</p>
+          <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url} target="_blank" rel="noopener">the Indie Game Gauntlet</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
         )}
       </div>
       <div class="hero__art">
@@ -97,7 +97,7 @@ const websiteSchema = {
           </figure>
         ))}
       </div>
-      <p class="lead" style="margin-top:var(--space-8)">Rated 4.97/5 by graduates on Course Report:</p>
+      <p class="lead" style="margin-top:var(--space-6)">Rated 4.97/5 by graduates on Course Report:</p>
       <CourseReportReviews />
     </div>
   </section>
@@ -109,13 +109,13 @@ const websiteSchema = {
       <div class="section-head">
         <span class="kicker">The Age of Indie</span>
         <h2>Don't wait to be hired. Build your own <span class="accent">studio</span>.</h2>
-        <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. But in the dark there is a beam of light. Indie studios are rising, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
+        <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. Indie studios keep rising anyway, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
       </div>
       <div class="grid grid--4">
-        <div class="card gradient-card gradient-card--blue"><h3>Learn live</h3><p>Two live classes a week with veteran professors, in our Discord. No pre-recorded course to fall behind on.</p></div>
+        <div class="card gradient-card gradient-card--blue"><h3>Learn live</h3><p>Two live classes a week in our Discord, taught by people who ship games. Ask questions, share your screen, get unstuck the same day.</p></div>
         <div class="card gradient-card gradient-card--purple"><h3>Build with a team</h3><p>Programmers, artists, designers, writers and marketers, sorted into Houses. Solo devs welcome too.</p></div>
-        <div class="card gradient-card gradient-card--pink"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 50 games made in Level 3, 48 launched: a 95% launch rate.</p></div>
-        <div class="card gradient-card gradient-card--gold"><h3>Pitch to publishers</h3><p>Finish at Pitch Night in front of publishers and industry judges. The best can publish with our own Foundry.</p></div>
+        <div class="card gradient-card gradient-card--pink"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 50 games made in Level 3, 48 launched: a 96% launch rate.</p></div>
+        <div class="card gradient-card gradient-card--gold"><h3>Pitch to publishers</h3><p>Finish at Pitch Night, pitching live to publishers and industry judges. Games we invite to keep going can publish with our own Foundry.</p></div>
       </div>
     </div>
   </section>
@@ -131,32 +131,6 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <span class="kicker">Our flagship program</span>
-        <h2>Level 3: Publish</h2>
-        <p class="lead">Eight weeks to ideate, build and launch an original game with a team, guided by a squad of veteran professors. Then you pitch it live.</p>
-        <ul class="iga-pills">
-          <li class="iga-pill"><strong>8 weeks</strong> live, Tuesdays and Thursdays</li>
-          <li class="iga-pill">Prototype, alpha, beta, launch</li>
-          <li class="iga-pill">Your game released on itch.io</li>
-          <li class="iga-pill">Pitch Night with publishers</li>
-          <li class="iga-pill"><strong>{l3.price}</strong> · scholarships available</li>
-        </ul>
-        <div class="row">
-          <a class="iga-btn iga-btn--primary" href="/programs/level-3/">See Level 3</a>
-          <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
-        </div>
-      </div>
-      <ol class="timeline" style="grid-template-columns:1fr 1fr">
-        <li><span class="weeks">Weeks 1-2</span><h3>Pre-production</h3><p>Sorting into Houses, team up, playable prototype.</p></li>
-        <li><span class="weeks">Weeks 3-4</span><h3>Alpha</h3><p>Core loop in, first playtests.</p></li>
-        <li><span class="weeks">Weeks 5-6</span><h3>Beta</h3><p>Content and polish, plus your go-to-market plan.</p></li>
-        <li><span class="weeks">Weeks 7-8</span><h3>Launch</h3><p>Release on itch.io, then Pitch Night.</p></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="section section--card">
     <div class="wrap">
@@ -180,12 +154,40 @@ const websiteSchema = {
       <div>
         <span class="kicker">After Level 3</span>
         <h2>The Indie Game Foundry</h2>
-        <p class="lead">Our publishing arm. The Foundry helps the most promising IGA games reach players on Steam.</p>
+        <p class="lead">Our publishing arm. The Foundry helps the IGA games we invite to keep going reach players on Steam.</p>
         <ul class="foundry-strip" role="list">
-          {foundryGames.map((g) => <li><a href={g.steam} data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" decoding="async" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
+          {foundryGames.map((g) => <li><a href={g.steam} target="_blank" rel="noopener" data-cta={`home-wishlist-${g.title}`}><img src={g.image} alt={`${g.title} on Steam`} width="460" height="215" loading="lazy" decoding="async" /><span><b>{g.title}</b> · Wishlist on Steam</span></a></li>)}
         </ul>
         <a class="iga-btn iga-btn--secondary" href="/foundry/">Meet the Foundry</a>
       </div>
+    </div>
+  </section>
+
+<section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">After Level 2</span>
+        <h2>Level 3: Publish</h2>
+        <p class="lead">Eight weeks to ideate, build and launch an original game with a team, guided live by professors who ship games. Then you pitch it at Pitch Night. Level 3 has no open cohort right now, so the waitlist is how you hear first when the next one opens.</p>
+        <ul class="iga-pills">
+          <li class="iga-pill"><strong>8 weeks</strong> live, Tuesdays and Thursdays</li>
+          <li class="iga-pill">Prototype, alpha, beta, launch</li>
+          <li class="iga-pill">Your game released on itch.io</li>
+          <li class="iga-pill">Pitch Night with publishers</li>
+          <li class="iga-pill"><strong>{l3.price}</strong> · scholarships available</li>
+        </ul>
+        <div class="row">
+          <a class="iga-btn iga-btn--primary" href={links.level3Waitlist} target="_blank" rel="noopener">Join the Level 3 waitlist</a>
+          <a class="iga-btn iga-btn--ghost" href="/programs/level-3/">See Level 3</a>
+          <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
+        </div>
+      </div>
+      <ol class="timeline" style="grid-template-columns:1fr 1fr">
+        <li><span class="weeks">Weeks 1-2</span><h3>Pre-production</h3><p>Sorting into Houses, team up, playable prototype.</p></li>
+        <li><span class="weeks">Weeks 3-4</span><h3>Alpha</h3><p>Core loop in, first playtests.</p></li>
+        <li><span class="weeks">Weeks 5-6</span><h3>Beta</h3><p>Content and polish, plus your go-to-market plan.</p></li>
+        <li><span class="weeks">Weeks 7-8</span><h3>Launch</h3><p>Release on itch.io, then Pitch Night.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -197,7 +199,7 @@ const websiteSchema = {
           <h2>The Indie Game Gauntlet</h2>
           <p>Get discovered and funded, live. Teams with a vertical slice compete on stream for publishing deals.</p>
         </div>
-        <a class="iga-btn iga-btn--primary" href={gauntlet.url}>Enter the Gauntlet</a>
+        <a class="iga-btn iga-btn--primary" href={gauntlet.url} target="_blank" rel="noopener">Enter the Gauntlet</a>
       </div>
     </section>
   )}
@@ -212,12 +214,12 @@ const websiteSchema = {
         <p class="lead">Free live classes, the Indie Game Lunch Hour every Wednesday, Pitch Nights and jams in our Discord, plus the Ready Dev Start wiki with templates and career guides.</p>
         <div class="row">
           <a class="iga-btn iga-btn--primary" href="/free-class/">Get the free class</a>
-          <a class="iga-btn iga-btn--secondary" href={links.discord}>Join the Discord</a>
+          <a class="iga-btn iga-btn--secondary" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
         </div>
       </div>
       <div class="grid">
         <a class="card card--link" href="/free-game-design-document-template-how-to-guide/"><span class="kicker">Template</span><h3>Free game design document template</h3><p class="muted">Our most-read guide: a game design document template and how to fill it in.</p></a>
-        <a class="card card--link" href={links.readyDevStart}><span class="kicker">Wiki</span><h3>Ready Dev Start</h3><p class="muted">Quest logs, tools, studio blueprints and career guides by discipline.</p></a>
+        <a class="card card--link" href={links.readyDevStart} target="_blank" rel="noopener"><span class="kicker">Wiki</span><h3>Ready Dev Start</h3><p class="muted">Quest logs, tools, studio blueprints and career guides by discipline.</p></a>
       </div>
     </div>
   </section>
@@ -227,9 +229,9 @@ const websiteSchema = {
 
 <style>
   .hero { position: relative; overflow: hidden; background: radial-gradient(900px circle at 85% -10%, rgba(102,87,234,.45), transparent 60%), linear-gradient(180deg, var(--night-navy) 0%, #201d52 100%); padding: var(--space-16) 0; }
-  @media (min-width: 900px) { .hero { padding: var(--space-24) 0; } }
+  @media (min-width: 900px) { .hero { padding: 64px 0 72px; } .hero__copy { max-width: 640px; } }
   .hero__inner { position: relative; z-index: 1; display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-12); } }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: 56px; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-3); }
   .hero__rating { margin: var(--space-4) 0 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }

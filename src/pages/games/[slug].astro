@@ -16,14 +16,14 @@ const schema = {
   publisher: { "@type": "Organization", name: "Indie Game Academy student team" },
 };
 ---
-<Base title={`${game.title} — student game`} description={game.summary || `${game.title}, a game made by Indie Game Academy students.`} image={game.image ?? undefined} crumbs={[{ label: "Student games", href: "/games/" }, { label: game.title }]} schema={schema}>
+<Base title={`${game.title}: student game`} description={game.summary || `${game.title}, a game made by Indie Game Academy students.`} image={game.image ?? undefined} crumbs={[{ label: "Student games", href: "/games/" }, { label: game.title }]} schema={schema}>
   <section class="page-hero">
     <div class="wrap split" style="align-items:start">
       <div>
         <span class="kicker">{game.genres.join(" · ") || "Student game"}</span>
         <h1>{game.title}</h1>
         <div class="prose" set:html={game.html} />
-        {game.play && <p><a class="iga-btn iga-btn--primary" href={game.play}>Play it</a></p>}
+        {game.play && <p><a class="iga-btn iga-btn--primary" href={game.play} target="_blank" rel="noopener">Play it</a></p>}
       </div>
       {game.image && <img src={game.image} alt={`${game.title} key art`} style="border-radius:var(--radius-md)" />}
     </div>

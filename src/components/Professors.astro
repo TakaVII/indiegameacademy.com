@@ -13,15 +13,16 @@ import { links } from "../config";
     <div class="professors__person">
       <img src="/brand/willem-delventhal.jpg" alt="Willem Delventhal, headmaster of Indie Game Academy" width="400" height="400" loading="lazy" decoding="async" />
       <p class="professors__name">Willem Delventhal</p>
-      <p class="caption">Headmaster · 10+ years in games (Paradox, Meta, IMVU)</p>
+      <p class="caption">Headmaster · 10+ years in games: Paradox, Meta, IMVU, Lumosity</p>
     </div>
     <div>
       <span class="kicker">Who teaches</span>
-      <h2>Live classes with <span class="accent">working pros</span></h2>
-      <p class="lead">Every cohort is taught live by working pros from the industry. Professors rotate by cohort and specialty, so you learn each topic from someone shipping games right now, not from a fixed faculty page.</p>
-      <p class="muted">The constant is our headmaster, Willem Delventhal, who leads the academy and is there across programs, from your first class to Pitch Night. Classes are live in our Discord: ask questions, share your screen, get unstuck the same day.</p>
+      <h2>Live classes with <span class="accent">people who ship games</span></h2>
+      <p class="lead">Professors rotate by cohort and specialty. Each topic is taught live by someone shipping games in that area right now. Ask questions in class, share your screen, get unstuck the same day.</p>
+      <p class="muted">Willem Delventhal founded Indie Game Academy, and he still teaches in our cohorts. In Level 2 another professor leads the technical side and Willem teaches in the cohort too. In Level 3 he teaches most sessions himself. Before IGA he designed at Paradox Tectonic (Life by You), worked on Meta Horizon Worlds and IMVU, and built Mew and Me, a game for cats that was nominated for Mobile Game of the Year and turned into a GDC talk on empathic design.</p>
+      <p class="muted">Willem has taught 10,000+ developers across his career, counting one-off classes and workshops. That is a wider number than our 1,000+ core-program graduates, so we keep the two separate. Around here he is the Wizard of Games. You will see him in class, in the Discord, and at Pitch Night.</p>
       <div class="row">
-        <a class="iga-btn iga-btn--ghost" href={links.consultation}>Book a Call with our Headmaster</a>
+        <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
         <a class="iga-btn iga-btn--ghost" href="/about/">Meet the founding team</a>
       </div>
     </div>
@@ -37,5 +38,5 @@ import { links } from "../config";
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
   }
   .professors__name { font-family: var(--font-display); font-size: 22px; color: var(--white); margin: 0 0 var(--space-1); }
-  @media (min-width: 900px) { .professors { grid-template-columns: 0.8fr 1.2fr; } }
+  @media (min-width: 900px) { .professors { grid-template-columns: 0.7fr 1.3fr; } .professors__person img { width: 320px; } }
 </style>

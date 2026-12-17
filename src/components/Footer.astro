@@ -27,8 +27,8 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/free-class/">Free class</a></li>
             <li><a href="/blog/">Blog</a></li>
-            <li><a href={links.readyDevStart}>Ready Dev Start wiki</a></li>
-            <li><a href={links.youtube}>YouTube</a></li>
+            <li><a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start wiki</a></li>
+            <li><a href={links.youtube} target="_blank" rel="noopener">YouTube</a></li>
             <li><a href="/events/">Events</a></li>
           </ul>
         </div>
@@ -45,19 +45,19 @@ const year = new Date().getFullYear();
         <div>
           <h2>Community</h2>
           <ul>
-            <li><a href={links.discord}>Discord</a></li>
-            <li><a href={links.linkedin}>LinkedIn</a></li>
-            <li><a href={links.instagram}>Instagram</a></li>
-            <li><a href={links.tiktok}>TikTok</a></li>
-            <li><a href={links.x}>X</a></li>
-            <li><a href={links.facebook}>Facebook</a></li>
+            <li><a href={links.discord} target="_blank" rel="noopener">Discord</a></li>
+            <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href={links.instagram} target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href={links.tiktok} target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href={links.x} target="_blank" rel="noopener">X</a></li>
+            <li><a href={links.facebook} target="_blank" rel="noopener">Facebook</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="bottom">
       <p>© {year} Indie Game Academy · <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <p><a href={links.privacy}>Privacy policy</a> · <a href="/about/#values">Our values</a></p>
+      <p><a href={links.privacy} target="_blank" rel="noopener">Privacy policy</a> · <a href="/about/#values">Our values</a></p>
     </div>
   </div>
 </footer>
@@ -68,6 +68,7 @@ const year = new Date().getFullYear();
   @media (min-width: 960px) { .top { grid-template-columns: 1fr 1.6fr; } }
   .intro img { width: 96px; height: 96px; margin-bottom: var(--space-4); }
   .cols { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  @media (min-width: 960px) { .cols { grid-template-columns: repeat(4, 1fr); gap: var(--space-6); } }
   .cols h2 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-3); }
   .cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
   .cols a { color: var(--ink); text-decoration: none; font-size: 15px; }

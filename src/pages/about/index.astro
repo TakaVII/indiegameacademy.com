@@ -3,19 +3,19 @@ import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { stats, links } from "../../config";
 const team = [
-  { name: "Willem Delventhal", title: "Headmaster", bio: "10+ years in games (Paradox, Meta, IMVU). Teaches most Level 3 sessions. On the Guildhall podcast he's the Wizard of Games." },
-  { name: "Jessica Rowley", title: "Chief of Operations", bio: "Former Events and Program Director at Global Game Jam." },
-  { name: "Ulises Rubino", title: "Chief of Marketing", bio: "Built one of Venezuela's top game dev blogs and led marketing at 4Geeks Academy." },
+  { name: "Willem Delventhal", title: "Headmaster", img: "/brand/willem-delventhal.jpg", bio: "Founded IGA after designing at Paradox Tectonic, Meta and IMVU. He teaches in Level 2, teaches most Level 3 sessions, and hosts the Indie Game Guildhall podcast as the Wizard of Games. His cat game, Mew and Me, was nominated for Mobile Game of the Year. He has taught 10,000+ developers counting one-off classes and workshops, separate from our 1,000+ core-program graduates." },
+  { name: "Jessica Rowley", title: "Chief Wizard of Operations", img: "/brand/jessica-rowley.jpg", bio: "Former Events and Program Director at Global Game Jam. She built our Discord community from a few hundred people to a few thousand, and she is a national Buck Hunt champion." },
+  { name: "Ulises Rubino", title: "Chief of Marketing", img: "/brand/ulises-rubino.jpg", bio: "Built one of Venezuela's biggest game dev blogs and led marketing at 4Geeks Academy. He grew IGA's LinkedIn from almost nothing to 10K+ followers, and writes narrative RPGs on the side." },
 ];
 const values = [
   { t: "Games are for everyone", d: "We're pro LGBTQ+ and non-binary people, pro diversity and inclusion, and pro women's rights. The game industry hasn't been equal for all, and we actively work to change that." },
   { t: "No hate, no harm", d: "Zero tolerance for hate speech. Against violence that encourages harm in real life, and against predatory or manipulative monetization." },
-  { t: "AI with consent", d: "AI will be a common game dev tool, so we teach its thoughtful use. It should augment people, not replace them. Training data must be given with consent, and creators who consent should be paid fairly. AI use should be disclosed when hiring creative talent and in public releases." },
+  { t: "AI with consent", d: "AI will be a common game dev tool, so we teach its thoughtful use. We teach it as a tool that augments people. Consent and disclosure come with it. Training data must be given with consent, and creators who consent should be paid fairly. AI use should be disclosed when hiring creative talent and in public releases." },
   { t: "Kindness in conflict", d: "We welcome different opinions, handle conflict with patience, directly and quickly, and believe in restorative justice before punishment." },
   { t: "Safety first", d: "Our community's safety comes before anything. If you ever feel unsafe, write to team@indiegameacademy.com." },
 ];
 ---
-<Base title="About Indie Game Academy" description="Indie Game Academy started in 2020 as an online school for game developers. Today we help devs found indie studios: live classes, team games, Pitch Night and our own publishing arm." image="/brand/og-about.png" imageAlt="About Indie Game Academy — We help game devs become indie founders. Live game dev school since 2020." crumbs={[{ label: "About" }]}>
+<Base title="About Indie Game Academy" description="Indie Game Academy started in 2020 as an online school for game developers. Today we help devs found indie studios: live classes, team games, Pitch Night and our own publishing arm." image="/brand/og-about.png" imageAlt="About Indie Game Academy: We help game devs become indie founders. Live game dev school since 2020." crumbs={[{ label: "About" }]}>
   <section class="page-hero">
     <div class="wrap split">
       <div>
@@ -45,8 +45,8 @@ const values = [
 
   <section class="section section--card">
     <div class="wrap">
-      <div class="section-head"><h2>The founding team</h2></div>
-      <div class="grid grid--3">{team.map((m) => <div class="card"><span class="kicker">{m.title}</span><h3>{m.name}</h3><p class="muted">{m.bio}</p></div>)}</div>
+      <div class="section-head"><h2>Meet the founding team</h2></div>
+      <div class="grid grid--3">{team.map((m) => <div class="card founder"><img src={m.img} alt={`${m.name}, ${m.title} at Indie Game Academy`} width="444" height="444" loading="lazy" decoding="async" /><span class="kicker">{m.title}</span><h3>{m.name}</h3><p class="muted">{m.bio}</p></div>)}</div>
     </div>
   </section>
 
@@ -59,3 +59,14 @@ const values = [
 
   <CtaBand title="Come build with us" text="Start with the free class and the Discord, or explore the programs." />
 </Base>
+
+<style>
+  .founder img {
+    width: 160px; height: 160px; object-fit: cover; border-radius: 50%;
+    margin: 0 auto var(--space-2);
+    border: 3px solid rgba(243, 215, 62, 0.55);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  }
+  .founder { text-align: center; }
+  .founder .muted { text-align: left; }
+</style>
