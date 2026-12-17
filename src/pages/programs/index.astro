@@ -5,9 +5,9 @@ import Path from "../../components/Path.astro";
 import { programs, links } from "../../config";
 const { level1: l1, level2: l2, level3: l3 } = programs;
 const cards = [
-  { p: l1, href: "/programs/level-1/", for: "Total beginners, career changers and hobbyists.", get: "Your first small game and a taste of every part of game development.", format: "A weekend of live lessons" },
-  { p: l2, href: "/programs/level-2/", for: "Level 1 graduates and devs who want Unreal experience.", get: "Your own 3D platformer, built in Unreal Engine with Blueprints and light code.", format: "4 weeks, Tue + Thu, 6-8 PM EST" },
-  { p: l3, href: "/programs/level-3/", for: "Devs with a few small projects or jams who want to found a studio.", get: "An original game launched with a team, a pitch, Pitch Night with publishers, a certificate.", format: "8 weeks, Tue + Thu, 6:30-8:30 PM EST" },
+  { p: l1, href: "/programs/level-1/", gradient: "blue", badge: "Start here", for: "Total beginners, career changers and hobbyists.", get: "Your first small game and a taste of every part of game development.", format: "A weekend of live lessons" },
+  { p: l2, href: "/programs/level-2/", gradient: "purple", badge: l2.nextShort ? `Starts ${l2.nextShort}` : "Open for applications", for: "Level 1 graduates and devs who want Unreal experience.", get: "Your own 3D platformer, built in Unreal Engine with Blueprints and light code.", format: "4 weeks, Tue + Thu, 6-8 PM EST" },
+  { p: l3, href: "/programs/level-3/", gradient: "gold", badge: "Flagship program", for: "Devs with a few small projects or jams who want to found a studio.", get: "An original game launched with a team, a pitch, Pitch Night with publishers, a certificate.", format: "8 weeks, Tue + Thu, 6:30-8:30 PM EST" },
 ];
 ---
 <Base title="Game development programs: Level 1, 2 and 3" description="Three live, online game dev programs: Level 1 Embark (weekend for beginners), Level 2 Explore (3D platformer in Unreal, 4 weeks, starts January 19) and Level 3 Publish ($1,199, 8 weeks with a team and Pitch Night)." crumbs={[{ label: "Programs" }]}>
@@ -23,10 +23,11 @@ const cards = [
     <div class="wrap">
       <div class="grid grid--3">
         {cards.map((c) => (
-          <article class="card">
+          <article class:list={["card", "gradient-card", `gradient-card--${c.gradient}`]}>
+            <span class="gradient-card__badge">{c.badge}</span>
             <span class="kicker">{c.p.length}</span>
             <h3>{c.p.name}</h3>
-            <p style="font-family:var(--font-display);font-size:28px;color:var(--ink)">{c.p.price}</p>
+            <p class="gradient-card__price">{c.p.price}</p>
             <p><b>For:</b> {c.for}</p>
             <p><b>You leave with:</b> {c.get}</p>
             <p class="muted">{c.format}</p>

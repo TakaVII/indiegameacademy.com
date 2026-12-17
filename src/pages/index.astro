@@ -2,6 +2,9 @@
 import Base from "../layouts/Base.astro";
 import GameCard from "../components/GameCard.astro";
 import Path from "../components/Path.astro";
+import FlowField from "../components/FlowField.astro";
+import AnimatedHeroTitle from "../components/AnimatedHeroTitle.astro";
+import LogoOrb from "../components/LogoOrb.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Partners from "../components/Partners.astro";
 import { programs, stats, links, gauntlet } from "../config";
@@ -16,10 +19,11 @@ const l3 = programs.level3;
 ---
 <Base title="Indie Game Academy" description="Live, online game development school. Build and launch a game with a team in 8 weeks, pitch it to publishers, and learn to run an indie studio.">
   <section class="hero">
+    <FlowField />
     <div class="wrap hero__inner">
       <div class="hero__copy">
         <span class="kicker">Welcome, wizard</span>
-        <h1>Launch a game. Found a studio.</h1>
+        <AnimatedHeroTitle text="Launch a game. Found a studio." />
         <p class="lead">Indie Game Academy is a live, online game dev school. Learn from industry veterans twice a week, build an original game with a team, launch it, and pitch it to real publishers. We turn students into game devs and game devs into indie studio founders.</p>
         <div class="row">
           <a class="iga-btn iga-btn--primary" href="/programs/level-3/">Apply to Level 3</a>
@@ -28,7 +32,7 @@ const l3 = programs.level3;
         <p class="caption hero__note">{l3.next ? l3.next : `Level 3: 8 weeks, live, ${l3.price} (scholarships available).`}</p>
       </div>
       <div class="hero__art">
-        <img src="/brand/iga-crest.png" alt="Indie Game Academy crest" width="420" height="420" fetchpriority="high" />
+        <LogoOrb />
       </div>
     </div>
   </section>
@@ -49,10 +53,10 @@ const l3 = programs.level3;
         <p>When we started in 2020, a junior developer had about an 8% chance of being hired within a year. Today it's under 1%. But in the dark there is a beam of light. Indie studios are rising, and the tools to make and sell a game have never been closer to hand. We teach you to ship games and run a studio, with a team, from day one.</p>
       </div>
       <div class="grid grid--4">
-        <div class="card"><h3>Learn live</h3><p>Two live classes a week with veteran professors, in our Discord. No pre-recorded course to fall behind on.</p></div>
-        <div class="card"><h3>Build with a team</h3><p>Programmers, artists, designers, writers and marketers, sorted into Houses. Solo devs welcome too.</p></div>
-        <div class="card"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 50 games made in Level 3, 48 launched: a 95% launch rate.</p></div>
-        <div class="card"><h3>Pitch to publishers</h3><p>Finish at Pitch Night in front of publishers and industry judges. The best can publish with our own Foundry.</p></div>
+        <div class="card gradient-card gradient-card--blue"><h3>Learn live</h3><p>Two live classes a week with veteran professors, in our Discord. No pre-recorded course to fall behind on.</p></div>
+        <div class="card gradient-card gradient-card--purple"><h3>Build with a team</h3><p>Programmers, artists, designers, writers and marketers, sorted into Houses. Solo devs welcome too.</p></div>
+        <div class="card gradient-card gradient-card--pink"><h3>Launch a game</h3><p>Every Level 3 team releases its game on itch.io. Of 50 games made in Level 3, 48 launched: a 95% launch rate.</p></div>
+        <div class="card gradient-card gradient-card--gold"><h3>Pitch to publishers</h3><p>Finish at Pitch Night in front of publishers and industry judges. The best can publish with our own Foundry.</p></div>
       </div>
     </div>
   </section>
@@ -184,19 +188,20 @@ const l3 = programs.level3;
 </Base>
 
 <style>
-  .hero { background: linear-gradient(90deg, var(--night-navy) 0%, rgba(26,24,64,.92) 45%, rgba(26,24,64,.35) 100%), var(--surface-alt) var(--banners) right center / 1116px auto repeat; padding: var(--space-16) 0; }
-  .hero__inner { display: grid; gap: var(--space-8); align-items: center; }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--night-navy) 0%, rgba(26,24,64,.92) 45%, rgba(26,24,64,.35) 100%), var(--surface-alt) var(--banners) right center / 1116px auto repeat; padding: var(--space-16) 0; }
+  .hero__inner { position: relative; z-index: 1; display: grid; gap: var(--space-8); align-items: center; }
   @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.3fr 0.7fr; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-4); }
   .foundry-strip { list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-6); display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .foundry-strip a { display: block; color: inherit; text-decoration: none; }
-  .foundry-strip img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .foundry-strip img { width: 100%; height: auto; border-radius: 10px; display: block; transition: transform .35s ease, box-shadow .35s ease; }
+  .foundry-strip a:hover img { transform: scale(1.03); box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+  @media (prefers-reduced-motion: reduce) { .foundry-strip img { transition: none; } .foundry-strip a:hover img { transform: none; } }
   .foundry-strip span { display: block; font-size: .85rem; margin-top: var(--space-2); }
   .foundry-strip a:hover span { text-decoration: underline; }
   .course-report { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: #fff; border-radius: 14px; color: var(--night-navy); font-weight: 600; text-decoration: none; }
   .course-report:hover span { text-decoration: underline; }
   .course-report img { width: 220px; height: auto; }
-  .hero__art img { width: min(100%, 380px); margin: 0 auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
   @media (max-width: 899px) { .hero__art { display: none; } .hero { padding: var(--space-12) 0; } }
 </style>
