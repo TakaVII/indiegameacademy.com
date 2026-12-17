@@ -1,13 +1,13 @@
 ---
-import { nav, programs, gauntlet, campaign } from "../config";
+import { nav, programs, upcoming, campaign } from "../config";
 // Header CTA follows the campaign module: while a cohort is on sale it points
 // there; with no campaign open it falls back to the institutional programs page
 // (never "apply" to a program with no open cohort). data-until/data-after are
 // swapped in the browser by the dated-content script in PromoBar.astro.
 const campaignOn = campaign ? new Date(`${campaign.endsOn}T23:59:59-05:00`).getTime() > Date.now() : false;
 const path = Astro.url.pathname;
-const items = gauntlet.public
-  ? [...nav.slice(0, 5), { label: "Gauntlet", href: gauntlet.url, external: true }, ...nav.slice(5)]
+const items = upcoming.public
+  ? [...nav.slice(0, 5), { label: upcoming.label, href: upcoming.url, external: true }, ...nav.slice(5)]
   : nav;
 const isActive = (href: string) => href !== "/" && path.startsWith(href);
 ---

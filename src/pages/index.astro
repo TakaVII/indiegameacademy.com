@@ -10,7 +10,7 @@ import CampaignPill from "../components/CampaignPill.astro";
 import CourseReportReviews from "../components/CourseReportReviews.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Partners from "../components/Partners.astro";
-import { programs, stats, links, gauntlet, campaign, site } from "../config";
+import { programs, stats, links, upcoming, campaign, site } from "../config";
 import games from "../data/games.json";
 import { testimonials } from "../data/testimonials";
 import { foundryGames } from "../data/foundry";
@@ -64,10 +64,10 @@ const websiteSchema = {
         {campaignOn ? (
           <>
             <p class="caption hero__note" data-until={campaign!.endsOn}>{campaign!.note}</p>
-            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url} target="_blank" rel="noopener">the Indie Game Gauntlet</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
+            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{upcoming.public && <> and check out <a href={upcoming.url} target="_blank" rel="noopener">{upcoming.name}</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
           </>
         ) : (
-          <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{gauntlet.public && <> and check out <a href={gauntlet.url} target="_blank" rel="noopener">the Indie Game Gauntlet</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
+          <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{upcoming.public && <> and check out <a href={upcoming.url} target="_blank" rel="noopener">{upcoming.name}</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
         )}
       </div>
       <div class="hero__art">
@@ -193,15 +193,15 @@ const websiteSchema = {
     </div>
   </section>
 
-  {gauntlet.public && (
+  {upcoming.public && (
     <section class="section section--alt">
       <div class="wrap">
         <div class="section-head">
-          <span class="kicker" style="color:var(--white)">New for 2027</span>
-          <h2>The Indie Game Gauntlet</h2>
-          <p>Get discovered and funded, live. Teams with a vertical slice compete on stream for publishing deals.</p>
+          <span class="kicker" style="color:var(--white)">New</span>
+          <h2>{upcoming.name}</h2>
+          <p>{upcoming.tagline}</p>
         </div>
-        <a class="iga-btn iga-btn--primary" href={gauntlet.url} target="_blank" rel="noopener">Enter the Gauntlet</a>
+        <a class="iga-btn iga-btn--primary" href={upcoming.url} target="_blank" rel="noopener">{upcoming.cta}</a>
       </div>
     </section>
   )}
