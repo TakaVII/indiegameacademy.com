@@ -6,6 +6,7 @@ import FlowField from "../components/FlowField.astro";
 import PongHeroTitle from "../components/PongHeroTitle.astro";
 import LogoOrb from "../components/LogoOrb.astro";
 import CampaignPill from "../components/CampaignPill.astro";
+import CourseReportReviews from "../components/CourseReportReviews.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Partners from "../components/Partners.astro";
 import { programs, stats, links, gauntlet, campaign, site } from "../config";
@@ -193,10 +194,8 @@ const websiteSchema = {
           </figure>
         ))}
       </div>
-      <a class="course-report" href={links.courseReport} rel="noopener" data-cta="course-report">
-        <img src="/partners/course-report-badge.png" alt="Indie Game Academy on Course Report" width="300" height="80" loading="lazy" />
-        <span>Rated 4.97/5 by graduates. Read the reviews on Course Report →</span>
-      </a>
+      <p class="lead" style="margin-top:var(--space-8)">Rated 4.97/5 by graduates on Course Report:</p>
+      <CourseReportReviews />
     </div>
   </section>
 
@@ -240,8 +239,5 @@ const websiteSchema = {
   @media (prefers-reduced-motion: reduce) { .foundry-strip img { transition: none; } .foundry-strip a:hover img { transform: none; } }
   .foundry-strip span { display: block; font-size: .85rem; margin-top: var(--space-2); }
   .foundry-strip a:hover span { text-decoration: underline; }
-  .course-report { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: #fff; border-radius: 14px; color: var(--night-navy); font-weight: 600; text-decoration: none; }
-  .course-report:hover span { text-decoration: underline; }
-  .course-report img { width: 220px; height: auto; }
   @media (max-width: 899px) { .hero__art { display: none; } .hero { padding: var(--space-12) 0; } }
 </style>

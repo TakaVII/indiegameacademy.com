@@ -4,6 +4,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import GameCard from "../../components/GameCard.astro";
 import VideoClass from "../../components/VideoClass.astro";
 import ProofStrip from "../../components/ProofStrip.astro";
+import CourseReportReviews from "../../components/CourseReportReviews.astro";
 import games from "../../data/games.json";
 import { programs, links, site } from "../../config";
 const l2 = programs.level2;
@@ -198,6 +199,17 @@ const faqSchema = {
       </div>
     </section>
   )}
+
+  <section class="section section--card">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">From our graduates</span>
+        <h2>Rated 4.97/5 on Course Report</h2>
+        <p>Real reviews from Indie Game Academy graduates, via Course Report.</p>
+      </div>
+      <CourseReportReviews />
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap" style="max-width:860px">
