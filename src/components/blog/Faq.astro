@@ -1,0 +1,15 @@
+---
+interface Props { faq: { question: string; answer: string }[] }
+const { faq } = Astro.props;
+---
+{faq.length > 0 && (
+  <section style="max-width:720px;margin-top:var(--space-12)" aria-label="Frequently asked questions">
+    <h2 style="font-size:28px">Questions readers ask</h2>
+    {faq.map((item) => (
+      <div class="faq-item">
+        <h3>{item.question}</h3>
+        <p>{item.answer}</p>
+      </div>
+    ))}
+  </section>
+)}
