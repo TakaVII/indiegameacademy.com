@@ -1,28 +1,105 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getPublishedPosts, fmtDateShort, postUrl } from "../../lib/blog";
-const sorted = await getPublishedPosts();
+import { CATEGORIES, getAuthor, getPublishedPosts } from "../../lib/blog";
+import PostCard from "../../components/blog/PostCard.astro";
+import NewsletterCard from "../../components/blog/NewsletterCard.astro";
+
+const posts = await getPublishedPosts();
+const featured = posts.filter((p) => p.data.featured);
+const authorNames = new Map<string, string>();
+for (const p of posts) authorNames.set(p.id, (await getAuthor(p)).data.name);
+const categories = Object.entries(CATEGORIES).filter(([slug]) =>
+  posts.some((p) => p.data.category === slug),
+);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Game design guides and indie dev stories",
+  url: "https://indiegameacademy.com/blog/",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: featured.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.data.title,
+      url: `https://indiegameacademy.com/${p.id}/`,
+    })),
+  },
+};
 ---
-<Base title="Blog: game design and indie studios" description="Guides and stories from Indie Game Academy: game design documents, prototyping, narrative, marketing your indie game and running an indie studio." crumbs={[{ label: "Learn", href: "/learn/" }, { label: "Blog" }]}>
+<Base
+  title="Game design guides and indie dev stories"
+  description="Guides and stories from Indie Game Academy teachers and students: game design, prototyping, production, marketing and launching your first game."
+  crumbs={[{ label: "Learn", href: "/learn/" }, { label: "Blog" }]}
+  schema={schema}
+  rss
+>
   <section class="page-hero">
     <div class="wrap">
-      <span class="kicker">Blog</span>
-      <h1>Guides for indie devs</h1>
-      <p class="lead">Templates, how-tos and stories from our classes and community. Start with the most-read one: the <a href="/free-game-design-document-template-how-to-guide/">free game design document template</a>.</p>
+      <span class="kicker">The IGA blog</span>
+      <h1>Game design guides, written by people who ship games</h1>
+      <p class="lead">
+        Our teachers and students write here about design, prototyping, production and launching.
+        Templates, blueprints and tools live on <a href="https://readydevstart.indiegameacademy.com" target="_blank" rel="noopener">Ready Dev Start</a>, our free resource library.
+        Start with the guides below, or browse by topic.
+      </p>
+      <p><a href="/rss.xml">Subscribe by RSS</a></p>
     </div>
   </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2>Start here</h2>
+      <div class="grid grid--3">
+        {featured.map((p) => <PostCard post={p} authorName={authorNames.get(p.id)} />)}
+      </div>
+      <NewsletterCard id="email-blog-index" />
+    </div>
+  </section>
+
   <section class="section--tight" style="padding-bottom:var(--space-16)">
-    <div class="wrap grid grid--3">
-      {sorted.map((p) => (
-        <a class="game-card" href={postUrl(p)}>
-          {p.data.heroImage ? <img src={p.data.heroImage} alt={p.data.heroAlt} loading="lazy" width="480" height="270" /> : <img src="/brand/house-banners.jpg" alt="" loading="lazy" width="480" height="270" />}
-          <div class="game-card__body">
-            <span class="game-card__genres">{fmtDateShort(p.data.publishedAt)}</span>
-            <span class="game-card__title">{p.data.title}</span>
-            <span class="muted" style="font-size:14px">{p.data.description}</span>
+    <div class="wrap">
+      <h2>All posts</h2>
+      <div class="blog-filters" role="group" aria-label="Filter posts by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {categories.map(([slug, label]) => (
+          <button type="button" data-filter={slug} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+      {categories.map(([slug, label]) => (
+        <div data-category-group={slug}>
+          <h3 id={slug} style="margin-top:var(--space-8)">{label}</h3>
+          <div class="grid grid--3">
+            {posts
+              .filter((p) => p.data.category === slug)
+              .map((p) => <PostCard post={p} authorName={authorNames.get(p.id)} />)}
           </div>
-        </a>
+        </div>
       ))}
     </div>
   </section>
+  <script is:inline>
+    // Progressive filter: without JS every post stays visible, grouped by
+    // category. With JS the buttons filter in place and honor #category.
+    (function () {
+      var buttons = document.querySelectorAll("[data-filter]");
+      var groups = document.querySelectorAll("[data-category-group]");
+      function apply(filter) {
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+        });
+        groups.forEach(function (g) {
+          g.hidden = filter !== "all" && g.dataset.categoryGroup !== filter;
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          apply(b.dataset.filter);
+          history.replaceState(null, "", b.dataset.filter === "all" ? location.pathname : "#" + b.dataset.filter);
+        });
+      });
+      var initial = location.hash.replace("#", "");
+      if (initial && document.querySelector('[data-filter="' + initial + '"]')) apply(initial);
+    })();
+  </script>
 </Base>

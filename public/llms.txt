@@ -22,7 +22,18 @@ Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ y
 - [Ready Dev Start](https://readydevstart.indiegameacademy.com): IGA's free game development wiki: career guides, studio blueprints, templates and quest logs.
 - [Free class](https://indiegameacademy.com/free-class/): a free live class with IGA professors, plus one email when the next class, cohort or Pitch Night is coming.
 - [Learn](https://indiegameacademy.com/learn/): free resources, blog and templates.
-- [Blog](https://indiegameacademy.com/blog/)
+- [Blog](https://indiegameacademy.com/blog/): game design guides and indie dev stories by IGA teachers and students.
+
+## Blog: guides and stories
+
+- [Free Game Design Document Template and How-To Guide](https://indiegameacademy.com/free-game-design-document-template-how-to-guide/): what a game design document is, the sections it needs, one pager vs full GDD, and free templates to copy. The downloadable template lives on Ready Dev Start.
+- [How to Make a Smooth Movement System for a 2D Platformer in Godot](https://indiegameacademy.com/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot/): 2D platformer movement in Godot with acceleration, coyote time, jump buffering and reusable code.
+- [Building Your Own Indie Game Studio](https://indiegameacademy.com/building-your-own-indie-game-studio/): team, money and scope decisions when starting an indie studio, and the order to make them in.
+- [Six Easy Hacks to Create a Compelling Story for Your Game](https://indiegameacademy.com/six-easy-hacks-to-create-a-compelling-story-for-your-game/): practical story writing for games by Jay Rooney, for developers who do not think of themselves as writers.
+- [Brainstorming? Filter Lists: how to use them + template](https://indiegameacademy.com/brainstorming-filter-lists-how-to-use-them-template/): score game ideas against criteria you choose with the Filter Lists method, template included.
+- [How to Prototype a Game Using Only Your Voice](https://indiegameacademy.com/how-to-prototype-a-game-using-only-your-voice/): run a game's rules out loud with a partner to find the fun and the broken parts before writing code.
+- [How to Design an RPG Progression System](https://indiegameacademy.com/how-to-design-an-rpg-progression-system-that-keeps-players-engaged/): XP curves, unlock pacing and the mistakes that make leveling feel like a chore.
+- [Releasing Your First Indie Game](https://indiegameacademy.com/releasing-your-first-indie-game-a-comprehensive-guide-to-success/): market research, building buzz before launch, choosing platforms and planning post-launch support.
 
 ## About
 
