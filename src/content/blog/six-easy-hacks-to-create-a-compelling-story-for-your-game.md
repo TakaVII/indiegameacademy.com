@@ -1,6 +1,7 @@
 ---
 title: "Six Easy Hacks to Create a Compelling Story for Your Game (Even if You’re a Terrible Writer)"
 description: "Six practical ways to write a compelling story for your game, even if you do not think of yourself as a writer."
+metaDescription: "Six practical ways to write a compelling story for your game, even if you do not think of yourself as a writer. By Jay Rooney of Indie Game Academy."
 author: jay-rooney
 category: game-design
 tags: ["story", "narrative", "writing"]

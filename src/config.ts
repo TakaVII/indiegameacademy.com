@@ -29,7 +29,7 @@ export const links = {
   discord: "https://discord.gg/9FR7g72bxj",
   newsletter: "https://mailchi.mp/a607b7639271/iga-email-signup",
   // Mailchimp embedded form action (same audience as the signup page). Leave empty to link to the signup page instead.
-  newsletterAction: "",
+  newsletterAction: "https://indiegameacademy.us1.list-manage.com/subscribe/post?u=2be4dae947a152d6376f7a23d&id=bb92a78ee9",
   // Level 3 waitlist form. Used while no cohort is open.
   level3Waitlist: "https://docs.google.com/forms/d/e/1FAIpQLSdwaMmcMjXSM_PI-dcP-_cMtGUrUct3XKeDR6qe6yIyNSCRLw/viewform",
   // Level 2 (January 2027 cohort). Stripe payment link for the $99 deposit, and the Jotform registration form.
@@ -40,7 +40,7 @@ export const links = {
   level1Tickets: "",
   consultation: "https://calendly.com/if-you-willem",
   readyDevStart: "https://readydevstart.indiegameacademy.com",
-  rdsGdd: "https://readydevstart.indiegameacademy.com/blueprints/",
+  rdsGdd: "https://readydevstart.indiegameacademy.com/blueprints/game-design-doc/",
   youtube: "https://www.youtube.com/channel/UCbdYhWH4Sh71tqeAMNfzlVQ",
   podcast: "https://www.spreaker.com/podcast/indie-game-guildhall--5279646",
   linkedin: "https://www.linkedin.com/company/indie-game-academy",

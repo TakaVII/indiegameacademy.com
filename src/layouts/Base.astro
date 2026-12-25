@@ -143,6 +143,11 @@ const schemas = [org, crumbSchema, ...(Array.isArray(schema) ? schema : schema ?
       // Sends one dataLayer event per conversion click, so GTM/GA4 can count them as key events.
       (function () {
         var types = [["jotform.com", "apply_or_register"], ["buy.stripe.com", "level2_deposit"], ["checkout.stripe.com", "level2_deposit"], ["calendly.com", "book_chat"], ["discord.gg", "discord_join"], ["mailchi.mp", "email_signup"], ["list-manage.com", "email_signup"], ["eventbrite.", "level1_ticket"]];
+        document.addEventListener("submit", function (e) {
+          var f = e.target.closest && e.target.closest("form[data-signup-form]");
+          if (!f) return;
+          (window.dataLayer = window.dataLayer || []).push({ event: "iga_cta_click", cta_type: "email_signup", cta_id: "newsletter-" + f.dataset.signupForm, link_url: f.action, page_path: location.pathname });
+        });
         document.addEventListener("click", function (e) {
           var a = e.target.closest && e.target.closest("a[href]");
           if (!a) return;

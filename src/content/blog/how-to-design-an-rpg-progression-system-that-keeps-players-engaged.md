@@ -1,6 +1,7 @@
 ---
 title: "How to Design an RPG Progression System that Keeps Players Engaged"
 description: "How to design an RPG progression system that keeps players engaged: XP curves, unlock pacing, and the mistakes that make leveling feel like a chore."
+metaDescription: "How to design an RPG progression system that keeps players engaged: XP curves, unlock pacing, and the mistakes that make leveling feel like a chore."
 author: iga-team
 category: game-design
 tags: ["rpg", "progression", "systems-design"]

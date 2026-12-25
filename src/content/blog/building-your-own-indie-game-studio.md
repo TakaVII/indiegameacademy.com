@@ -1,6 +1,7 @@
 ---
 title: "Building Your Own Indie Game Studio"
 description: "What it takes to start your own indie game studio: team, money, scope, and the order to make those decisions in."
+metaDescription: "How to start your own indie game studio: team, money, scope, and the order to make those decisions in before you commit to a first game."
 author: iga-team
 category: production
 tags: ["studio", "business", "production"]
