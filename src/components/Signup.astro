@@ -1,16 +1,27 @@
 ---
 // Email signup. With links.newsletterAction set, posts straight to Mailchimp's embedded form;
 // otherwise it sends people to the hosted signup page (no data passes through this site).
+// Every instance needs a unique id so labels stay associated when a page
+// carries more than one form (footer plus inline blog capture).
 import { links } from "../config";
-interface Props { compact?: boolean; label?: string }
-const { compact = false, label = "Sign up" } = Astro.props;
+interface Props { compact?: boolean; label?: string; id?: string }
+const { compact = false, label = "Sign up", id } = Astro.props;
+const inputId = id ?? (compact ? "email-footer" : "email-main");
+// Mailchimp honeypot field name is b_<u>_<id>, derived from the form action.
+const actionParams = links.newsletterAction ? new URL(links.newsletterAction).searchParams : null;
+const honeypot = actionParams ? `b_${actionParams.get("u")}_${actionParams.get("id")}` : null;
 ---
 {links.newsletterAction ? (
-  <form class="signup" action={links.newsletterAction} method="post" target="_blank" rel="noopener">
-    <label class="visually-hidden" for={compact ? "email-footer" : "email-main"}>Email address</label>
-    <input type="email" name="EMAIL" id={compact ? "email-footer" : "email-main"} placeholder="you@example.com" required autocomplete="email" />
-    <button class="iga-btn iga-btn--primary" type="submit">{label}</button>
+  <form class="signup" action={links.newsletterAction} method="post" target="_blank" rel="noopener" data-signup-form={inputId}>
+    <label class="visually-hidden" for={inputId}>Email address</label>
+    <input type="email" name="EMAIL" id={inputId} placeholder="you@example.com" required autocomplete="email" />
+    {honeypot && (
+      <div style="position:absolute;left:-5000px" aria-hidden="true">
+        <input type="text" name={honeypot} tabindex="-1" value="" autocomplete="off" />
+      </div>
+    )}
+    <button class="iga-btn iga-btn--primary" type="submit" data-cta={`newsletter-${inputId}`}>{label}</button>
   </form>
 ) : (
-  <div class="row"><a class="iga-btn iga-btn--primary" href={links.newsletter} target="_blank" rel="noopener">{label}</a></div>
+  <div class="row"><a class="iga-btn iga-btn--primary" href={links.newsletter} target="_blank" rel="noopener" data-cta={`newsletter-${inputId}`}>{label}</a></div>
 )}

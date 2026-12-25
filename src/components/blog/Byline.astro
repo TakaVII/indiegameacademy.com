@@ -1,0 +1,15 @@
+---
+import { fmtDate, readingMinutes, type Post, type Author } from "../../lib/blog";
+interface Props { post: Post; author: Author }
+const { post, author } = Astro.props;
+const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+const authorHref = author.data.isOrganization ? "/about/" : `/authors/${author.id}/`;
+const updated = post.data.updatedAt > post.data.publishedAt;
+---
+<div class="byline">
+  <span class="byline__avatar" aria-hidden="true">{initials}</span>
+  <span>By <a href={authorHref}>{author.data.name}</a>, {author.data.role}</span>
+  <time datetime={post.data.publishedAt.toISOString().slice(0, 10)}>{fmtDate(post.data.publishedAt)}</time>
+  {updated && <span>Updated <time datetime={post.data.updatedAt.toISOString().slice(0, 10)}>{fmtDate(post.data.updatedAt)}</time></span>}
+  <span>{readingMinutes(post)} min read</span>
+</div>

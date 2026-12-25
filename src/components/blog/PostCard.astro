@@ -1,0 +1,17 @@
+---
+import { CATEGORIES, LEVEL_LABELS, fmtDateShort, postUrl, type Post } from "../../lib/blog";
+interface Props { post: Post; authorName?: string }
+const { post, authorName } = Astro.props;
+const level = LEVEL_LABELS[post.data.level];
+---
+<a class="game-card" href={postUrl(post)} data-category={post.data.category}>
+  {post.data.heroImage
+    ? <img src={post.data.heroImage} alt={post.data.heroAlt} loading="lazy" width="480" height="270" />
+    : <img src="/brand/house-banners.jpg" alt="" loading="lazy" width="480" height="270" />}
+  <div class="game-card__body">
+    <span class="game-card__genres">{CATEGORIES[post.data.category]} · {fmtDateShort(post.data.publishedAt)}{level ? ` · ${level}` : ""}</span>
+    <span class="game-card__title">{post.data.title}</span>
+    <span class="muted" style="font-size:14px">{post.data.description}</span>
+    {authorName && <span class="muted" style="font-size:13px">By {authorName}</span>}
+  </div>
+</a>
