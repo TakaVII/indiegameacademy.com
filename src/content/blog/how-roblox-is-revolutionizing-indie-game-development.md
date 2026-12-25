@@ -1,6 +1,7 @@
 ---
 title: "How Roblox is Revolutionizing Indie Game Development"
 description: "How Roblox changed who gets to make games, and what indie developers can learn from its creator economy."
+metaDescription: "How Roblox changed who gets to make games, what its creator economy pays, and what indie developers can learn from building on the platform."
 author: iga-team
 category: industry
 tags: ["roblox", "platforms", "industry"]

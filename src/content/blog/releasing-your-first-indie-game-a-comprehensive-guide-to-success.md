@@ -1,6 +1,7 @@
 ---
 title: "Releasing Your First Indie Game: A Comprehensive Guide to Success"
 description: "Releasing your first indie game: market research, building buzz before launch, choosing platforms, and planning post-launch support."
+metaDescription: "Releasing your first indie game: market research, building buzz before launch, choosing platforms, and the post-launch support work to plan for."
 author: iga-team
 category: marketing
 tags: ["launch", "marketing", "publishing"]

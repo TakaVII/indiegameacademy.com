@@ -1,6 +1,8 @@
 ---
 title: "Free Game Design Document Template & How-To Guide"
 description: "What a game design document is, what sections it needs, and how a one pager differs, with free templates you can copy and edit."
+metaTitle: "What Is a Game Design Document? GDD Guide and Templates"
+metaDescription: "What a game design document is, what sections it needs, and how a one pager differs. Includes free GDD and one pager templates you can copy and edit."
 author: iga-team
 category: game-design
 tags: ["game-design-document", "gdd", "template", "one-pager"]

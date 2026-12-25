@@ -1,6 +1,7 @@
 ---
 title: "How I Built a Full Game Prototype Without Writing a Line of Code"
 description: "A full game prototype built without writing a line of code. The tools used, what worked, and where no-code prototyping hits its limits."
+metaDescription: "A full game prototype built without writing a line of code. What tools were used, what worked, and where no-code prototyping hits its limits."
 author: jay-rooney
 category: production
 tags: ["prototyping", "no-code", "getting-started"]
