@@ -423,3 +423,36 @@ a.chip:hover { color: var(--ink); border-color: var(--ink); }
 .blog-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-6) 0; }
 .blog-filters button { min-height: 44px; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); border: 1px solid rgba(226,220,248,.35); background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
 .blog-filters button[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); font-weight: 600; }
+
+/* Blog layout widths (2026-12-25, from Ulises desktop screenshots).
+   Values are the contract in AGENTS.md: index container 1280px, article
+   text column 800px, article aside 320px, gap 48px. Do not narrow the
+   text column below 700px on screens >=1280px without filling the rest. */
+.blog-hero { padding: var(--space-12) 0 var(--space-8); }
+.blog-hero__grid { display: grid; gap: var(--space-8); }
+.blog-hero h1 { max-width: 13em; }
+.blog-hero .lead { max-width: 36em; }
+.blog-hero__topics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.blog-hero__rss { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-6); }
+.blog-hero__rss .caption { margin: 0; }
+.blog-hero .card { margin-top: 0; }
+@media (min-width: 1000px) {
+  .blog-hero { padding: 56px 0 48px; }
+  .blog-hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+}
+.article-layout { display: grid; gap: var(--space-8); }
+.article-main { min-width: 0; }
+.article-main .prose { max-width: 800px; }
+.article-header { max-width: 800px; margin-bottom: var(--space-8); }
+.article-hero { border-radius: var(--radius-md); width: 100%; max-width: 800px; margin-bottom: var(--space-8); }
+.article-notice { max-width: 800px; margin-bottom: var(--space-8); }
+.article-faq { max-width: 800px; margin-top: var(--space-12); }
+.article-author { max-width: 800px; margin-top: var(--space-8); }
+.article-aside { display: grid; gap: var(--space-6); align-content: start; }
+.article-aside .card { margin-top: 0; }
+@media (min-width: 1100px) {
+  .article-layout { grid-template-columns: minmax(0, 800px) 320px; gap: 48px; justify-content: space-between; }
+  .article-aside { position: sticky; top: 96px; }
+  .article-aside .signup { flex-direction: column; }
+  .article-aside .signup input[type="email"] { flex: none; width: 100%; }
+}

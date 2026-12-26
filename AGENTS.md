@@ -1,0 +1,78 @@
+# Rules for agents working in this repo
+
+Read `README.md` first for structure, brand and copy rules. This file adds
+the layout rules. They exist because desktop pages kept shipping with a
+narrow column of content and a large empty area beside it (blog hero and
+article pages, Dec 2026). The values below match `src/styles/global.css`;
+if you change one, change the other in the same PR.
+
+## Layout widths (the contract)
+
+- Page container: `.wrap`, `--max` 1160px, 1280px at viewport >=1200px,
+  1400px at >=1600px. Horizontal padding 40px at >=900px, 16px below.
+  Content width at a 1440px viewport is therefore 1200px.
+- Index and listing pages (blog index, games, programs): use the full
+  container. Card grids are 3 columns at >=1000px, 4 at >=1100px where
+  `.grid--4` applies. No listing page may leave a column of the grid empty.
+- Article pages (blog posts): `.article-layout` is a two-column grid at
+  >=1100px: text column `minmax(0, 800px)`, aside 320px, gap 48px,
+  `justify-content: space-between`. The aside (`.article-aside`, sticky)
+  holds the CTA card and the email capture. Below 1100px everything stacks
+  in one column, aside after the article body.
+- Article text (`.prose`), header, hero image, notices, FAQ and author box
+  share the same 800px measure. Never set a different max-width on one of
+  them; mismatched measures are how the empty-margin bug starts.
+- Landing and program pages: heroes and section heads either span the
+  container or use `.split` / `.section-head--split` (title left, copy or
+  media right). A hero whose content occupies only the left half of the
+  container on desktop is a bug, not a style choice.
+- Blog index hero: `.blog-hero__grid`, two columns at >=1000px
+  (1.15fr text / 0.85fr email capture, gap 56px). The capture lives in the
+  hero, once. Do not add a second copy lower on the page.
+
+## Hard rules
+
+1. On screens >=1280px, no text column narrower than 700px may sit alone
+   in the container. Either widen it to the 800px article measure or put a
+   real element beside it (aside, capture, media, stats). Empty space is
+   not an element.
+2. No hero may leave more than 40% of the container width empty on
+   desktop. If the headline and lead only fill the left half, add the
+   second column (capture, media, key facts) or widen the measure.
+3. No inline `max-width` styles in page or component markup for layout.
+   Widths live in `src/styles/global.css` as named classes, so the next
+   person can find and change them in one place.
+4. Every image declares `width` and `height` (or an aspect-ratio in CSS)
+   so layout does not shift while it loads. Card images are 480x270.
+5. One primary CTA per page section. Sidebars and heroes do not get a
+   second competing button.
+
+## Verification before merging any layout change
+
+Check the built site (`npm run build`, then serve `dist/`) at these
+viewport widths: 390, 768, 1280, 1440 and 1920. At each width confirm:
+
+- No horizontal scroll, no overlapping text, tap targets at least 44px.
+- At 1280 and above: content uses the container per the widths above,
+  with no empty band wider than the aside column (320px) beside text.
+- At 390: single column, hero and article read top to bottom, forms fit.
+- Images keep their aspect ratio and do not stretch.
+
+If you cannot render the page (no browser in your environment), say so in
+the PR and verify the arithmetic instead: container width minus padding,
+column widths and gaps, at 1280 and 1440. Do not claim a visual check you
+did not do.
+
+## Content and copy
+
+- Prices, dates, links and public numbers come from `src/config.ts`,
+  never typed into a page or post.
+- Blog posts keep their WordPress URLs (`/{slug}/`). No public URL
+  changes without a redirect entry and a note in the PR.
+- Copy is sober and plain: no em dashes, no unprovable claims, students
+  are never "customers", live classes are never "self-paced". Only
+  Willem Delventhal is named as a fixed teacher.
+- The RSS feed (`/rss.xml`) keeps its XSLT presentation layer
+  (`public/rss.xsl`) so opening it in a browser explains how to
+  subscribe instead of showing raw XML. Feed readers ignore the
+  stylesheet; do not remove the `xml-stylesheet` line.
