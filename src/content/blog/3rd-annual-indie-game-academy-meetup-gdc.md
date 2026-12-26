@@ -25,7 +25,5 @@ You could have so much fun, you might burst! Let’s support each other and netw
     
 -   **Where:** Yerba Buena Gardens (Look for the bubbles!)
     
--   **RSVP:** [Grab your free ticket on Eventbrite here](https://www.eventbrite.com/e/3rd-annual-indie-game-academy-meetup-tickets-1984141402346)
     
 
-**P.S.** Still need a GDC pass? Use code **IGA10** at checkout to save 10% on your ticket. [Get your tickets here.](https://bit.ly/4b3Xaoi)

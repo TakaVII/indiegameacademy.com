@@ -1,16 +1,18 @@
 ---
 title: "Unveiling the Power of Game Design One Pagers: A Comprehensive Guide"
 description: "A game design one pager sums up your whole game on a single page. What goes on it, what to cut, and when it beats a full document."
+metaTitle: "Game Design One Pager: What Goes on the Page"
+metaDescription: "A game design one pager sums up your whole game on a single page. What goes on it, what to cut, and when a one pager beats a full design document."
 author: iga-team
 category: game-design
 tags: ["one-pager", "game-design-document", "pitch"]
 level: beginner
 publishedAt: 2023-11-10
 updatedAt: 2023-11-10
-heroImage: "/wp-content/uploads/2023/11/which-game-engine-should-you-use.png"
-heroAlt: "A one-page game design document with pitch, mechanics and art direction sections"
-heroWidth: 365
-heroHeight: 365
+heroImage: "/blog/game-design-one-pager.png"
+heroAlt: "Title card for the game design one pager guide from Indie Game Academy"
+heroWidth: 1200
+heroHeight: 630
 cta: level-1
 rdsResource:
   label: "Get the free one pager template on Ready Dev Start"

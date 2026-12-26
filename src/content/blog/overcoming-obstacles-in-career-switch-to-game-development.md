@@ -7,6 +7,10 @@ tags: ["career", "career-switch", "getting-started"]
 level: beginner
 publishedAt: 2023-04-06
 updatedAt: 2023-04-06
+heroImage: "/blog/career-switch-game-development.png"
+heroAlt: "Title card for the career switch into game development article from Indie Game Academy"
+heroWidth: 1200
+heroHeight: 630
 cta: free-class
 ---
 <figure><img decoding="async" src="/wp-content/uploads/2023/04/6-Skills-You-need-to-thrive-as-a-Game-Developer-1024x575.jpeg" alt=""></figure>

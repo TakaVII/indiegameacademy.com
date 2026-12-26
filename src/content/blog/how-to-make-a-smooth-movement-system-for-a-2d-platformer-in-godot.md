@@ -1,16 +1,17 @@
 ---
 title: "How to Make a Smooth Movement System for a 2D Platformer in Godot"
 description: "Build a smooth 2D platformer movement system in Godot, with acceleration, coyote time, jump buffering and code you can reuse."
+metaDescription: "Build a smooth 2D platformer movement system in Godot: acceleration, coyote time and jump buffering, with code you can drop into your project."
 author: iga-team
 category: production
 tags: ["godot", "2d-platformer", "movement", "tutorial"]
 level: intermediate
 publishedAt: 2025-05-15
 updatedAt: 2025-05-16
-heroImage: "/wp-content/uploads/2025/05/Free-Game-Design-Document-GDD-Template-How-To-Guide-1.png"
-heroAlt: "A 2D platformer character mid-jump in a Godot test level"
+heroImage: "/blog/godot-2d-movement.png"
+heroAlt: "Title card for the Godot 2D platformer movement guide from Indie Game Academy"
 heroWidth: 1200
-heroHeight: 628
+heroHeight: 630
 featured: true
 cta: free-class
 ---

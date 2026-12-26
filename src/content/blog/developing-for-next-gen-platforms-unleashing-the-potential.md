@@ -7,6 +7,10 @@ tags: ["platforms", "consoles", "industry"]
 level: all
 publishedAt: 2023-09-18
 updatedAt: 2023-09-18
+heroImage: "/blog/next-gen-platforms.png"
+heroAlt: "Title card for the next-gen platforms article from Indie Game Academy"
+heroWidth: 1200
+heroHeight: 630
 cta: free-class
 ---
 The gaming industry is amid an exciting transformation with the advent of next-generation platforms like the PlayStation 5, Xbox Series X, and gaming PCs equipped with powerful GPUs. As senior game designers, it’s crucial to grasp these platforms’ unique opportunities and challenges. In this comprehensive guide, we’ll explore key considerations for developing games on next-gen platforms, providing clear examples.

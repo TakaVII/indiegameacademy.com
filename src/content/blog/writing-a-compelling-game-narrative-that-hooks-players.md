@@ -1,6 +1,7 @@
 ---
 title: "Writing a Compelling Game Narrative that Hooks Players"
 description: "Practical ways to write a game narrative players follow: a clear hook, character goals, and story delivered through play."
+metaDescription: "Practical ways to write a game narrative players follow: hook, character goals, and delivering story through play instead of long cutscenes."
 author: iga-team
 category: game-design
 tags: ["narrative", "writing", "story"]

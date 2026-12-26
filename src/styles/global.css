@@ -405,3 +405,21 @@ thead th.us { color: var(--headline); }
   /* Wide monitors: the container grows instead of leaving void margins. */
   :root { --max: 1400px; }
 }
+
+/* Blog (Fase 1 cimientos) */
+.byline { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; color: var(--ink-muted); font-size: 14px; margin-top: var(--space-4); }
+.byline a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.byline a:hover { text-decoration: underline; }
+.byline__avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--academy-purple); color: var(--white); display: grid; place-items: center; font-family: var(--font-display); font-size: 15px; flex: none; }
+.post-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.chip { display: inline-block; padding: 2px 10px; border: 1px solid rgba(226,220,248,.35); border-radius: var(--radius-pill); font-size: 12px; color: var(--ink-muted); text-decoration: none; }
+a.chip:hover { color: var(--ink); border-color: var(--ink); }
+.author-box { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-4); align-items: start; }
+.author-box .byline__avatar { width: 64px; height: 64px; font-size: 22px; }
+.author-box h2, .author-box h3 { margin: 0 0 var(--space-1); }
+.faq-item { border-top: 1px solid rgba(226,220,248,.18); padding: var(--space-4) 0; }
+.faq-item h3 { margin: 0 0 var(--space-2); font-size: 19px; }
+.faq-item p { margin: 0; color: var(--ink-muted); }
+.blog-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-6) 0; }
+.blog-filters button { min-height: 44px; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); border: 1px solid rgba(226,220,248,.35); background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.blog-filters button[aria-pressed="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); font-weight: 600; }

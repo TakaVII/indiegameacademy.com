@@ -1,0 +1,52 @@
+---
+// One primary CTA per post, chosen in frontmatter. Dates and prices always
+// come from src/config.ts so they cannot go stale inside a post.
+import { links, programs } from "../../config";
+import type { Post } from "../../lib/blog";
+interface Props { post: Post }
+const { post } = Astro.props;
+const kind = post.data.cta;
+const ctas: Record<string, { head: string; text: string; label: string; href: string }> = {
+  "level-1": {
+    head: "Try this with a team, in one weekend",
+    text: "Level 1: Embark is a live weekend where you pitch a game idea, form a team and build a first prototype with our professors in the room.",
+    label: "See Level 1", href: "/programs/level-1/",
+  },
+  "level-2": {
+    head: "Build a 3D platformer, live",
+    text: `Level 2: Explore runs ${programs.level2.length}, ${programs.level2.schedule}. You build your own 3D platformer in Unreal Engine with a professor reviewing your work each class. ${programs.level2.next}.`,
+    label: programs.level2.cta.label, href: programs.level2.cta.href,
+  },
+  "level-3": {
+    head: "Launch a game with a team",
+    text: `Level 3: Publish is ${programs.level3.length} of building and launching an original game with a team, ending with a pitch to publishers at Pitch Night.`,
+    label: programs.level3.cta.label, href: programs.level3.cta.href,
+  },
+  "free-class": {
+    head: "Learn this live, for free",
+    text: "Join a free class with our professors, ask questions about your game, and meet other devs in our Discord.",
+    label: "Get the free class", href: "/free-class/",
+  },
+  rds: {
+    head: "Get the template",
+    text: "The downloadable version of this lives on Ready Dev Start, our free library of templates and blueprints.",
+    label: "Open Ready Dev Start", href: post.data.rdsResource?.url ?? links.readyDevStart,
+  },
+  discord: {
+    head: "Keep talking in Discord",
+    text: "Our community shares builds, feedback and playtest swaps every week.",
+    label: "Join the Discord", href: links.discord,
+  },
+};
+const cta = ctas[kind];
+---
+{cta && (
+  <aside class="card" style="max-width:720px;margin-top:var(--space-12)">
+    <span class="kicker">Next step</span>
+    <h2>{cta.head}</h2>
+    <p>{cta.text}</p>
+    <div class="card__foot row">
+      <a class="iga-btn iga-btn--primary" data-cta={`blog-${kind}`} href={cta.href}>{cta.label}</a>
+    </div>
+  </aside>
+)}
