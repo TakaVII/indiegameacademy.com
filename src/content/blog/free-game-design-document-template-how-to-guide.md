@@ -4,11 +4,12 @@ description: "What a game design document is, what sections it needs, and how a 
 metaTitle: "What Is a Game Design Document? GDD Guide and Templates"
 metaDescription: "What a game design document is, what sections it needs, and how a one pager differs. Includes free GDD and one pager templates you can copy and edit."
 author: iga-team
+reviewer: ulises-rubino
 category: game-design
 tags: ["game-design-document", "gdd", "template", "one-pager"]
 level: beginner
 publishedAt: 2025-04-29
-updatedAt: 2025-04-29
+updatedAt: 2026-12-25
 heroImage: "/wp-content/uploads/2025/04/Free-Game-Design-Document-GDD-Template-How-To-Guide.png"
 heroAlt: "A game design document template open next to game concept art"
 heroWidth: 1200
@@ -18,7 +19,21 @@ cta: level-1
 rdsResource:
   label: "Get the free GDD template on Ready Dev Start"
   url: "https://readydevstart.indiegameacademy.com/blueprints/game-design-doc/"
+faq:
+  - question: "What is a game design document?"
+    answer: "A game design document (GDD) is the written plan for a game: the concept, how it plays, the story and world, the art direction, and the technical approach, in one place the whole team can check."
+  - question: "What sections should a GDD have?"
+    answer: "At minimum: concept and pitch, gameplay and mechanics, story and world, art and audio direction, technical notes, and a production plan. Small games can cover all of that in a few pages."
+  - question: "What is the difference between a GDD and a one pager?"
+    answer: "A one pager sums up the whole game on a single page for pitching and quick alignment. A GDD is the fuller reference document the team builds from. Many teams start with the one pager and grow it into the GDD."
+  - question: "How long should a game design document be?"
+    answer: "As long as the game needs and no longer. A game jam game may need two pages; a commercial release needs enough detail that a new teammate can answer their own questions from it."
+  - question: "Where can I get a free GDD template?"
+    answer: "Ready Dev Start, our free resource library, has copy-and-edit GDD and one pager templates. The download is open, no email required."
 ---
+
+A game design document (GDD) is the written plan for your game: what it is, how it plays, and how your team will build it. This guide explains what goes in one, how it differs from a one pager, and where to get free templates you can copy and edit.
+
 [_Only need the templates? Grab them here!_](/free-game-design-document-template-how-to-guide#templates)
 
 Have you ever wondered how do you turn that spark that came to you one day about the most incredible game in the world that you absolutely want to create into something tangible, something you and maybe a team can actually use to _build_ that game? That’s where the a **Game Design Document**, or **GDD**, comes in.
@@ -26,6 +41,15 @@ Have you ever wondered how do you turn that spark that came to you one day about
 We will walk you through what a **Game Design Document** is, why it’s a good idea to have one, how to create both the traditional **GDD** and its quicker cousin, the **One Pager Design Document**. Plus, we’ll share tips to make it easier and point you towards finding a useful **GDD template** or **Game Design Document template**.
 
 ### So, What Exactly IS a Game Design Document (GDD)?
+
+| Section | What it answers |
+|---|---|
+| Concept and pitch | What is the game, in two sentences, and who is it for? |
+| Gameplay and mechanics | What does the player do, and what rules govern it? |
+| Story and world | Where does it happen, and who is in it? |
+| Art and audio | What does it look and sound like? |
+| Technical notes | Engine, platforms, and hard constraints |
+| Production plan | Scope, milestones, and who does what |
 
 Imagine a **GDD** as the master plan or the recipe for your game. Simply put, it’s a written document you create to share your vision for the game, describe what’s in it, and map out an implementation plan. Its main job is to get everyone involved in the development process on the same wavelength:
 
@@ -142,3 +166,5 @@ _You can download the file as a PDF or make a copy of them to edit them directly
 Whether you whip up a quick One Pager first or jump into a more detailed **Game Design Document**, taking the time to write down your ideas is a huge step towards making your game real. It’s not just busywork; it’s how you sharpen your vision, get everyone aligned, and build a strong foundation for the actual development work.
 
 Focus on clarity, use a structure that makes sense for _your_ project, keep it readable, and remember it can change and grow. Do that, and your **GDD** will be one of the most valuable tools in your game-making toolkit. Good luck, and happy designing!
+
+If you are still deciding what game to make, start smaller: our [Filter Lists guide](/brainstorming-filter-lists-how-to-use-them-template/) scores ideas before you document one, and the [game design one pager guide](/unveiling-the-power-of-game-design-one-pagers-a-comprehensive-guide/) covers the single-page version. When the design is ready to build, [prototyping without code](/how-i-built-a-full-game-prototype-without-writing-a-line-of-code-strong/) is a fast way to test it, and the downloadable templates live on [Ready Dev Start](https://readydevstart.indiegameacademy.com/blueprints/game-design-doc/).

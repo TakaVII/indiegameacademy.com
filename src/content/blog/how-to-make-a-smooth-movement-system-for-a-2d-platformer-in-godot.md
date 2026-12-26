@@ -3,19 +3,32 @@ title: "How to Make a Smooth Movement System for a 2D Platformer in Godot"
 description: "Build a smooth 2D platformer movement system in Godot, with acceleration, coyote time, jump buffering and code you can reuse."
 metaDescription: "Build a smooth 2D platformer movement system in Godot: acceleration, coyote time and jump buffering, with code you can drop into your project."
 author: iga-team
+reviewer: ulises-rubino
 category: production
 tags: ["godot", "2d-platformer", "movement", "tutorial"]
 level: intermediate
 publishedAt: 2025-05-15
-updatedAt: 2025-05-16
+updatedAt: 2026-12-25
 heroImage: "/blog/godot-2d-movement.png"
 heroAlt: "Title card for the Godot 2D platformer movement guide from Indie Game Academy"
 heroWidth: 1200
 heroHeight: 630
 featured: true
 cta: free-class
+faq:
+  - question: "What makes 2D platformer movement feel smooth in Godot?"
+    answer: "Responsive acceleration and deceleration, a jump with variable height, coyote time, and jump buffering. Together they make the character do what the player intended, even when the input was a few frames early or late."
+  - question: "What is coyote time?"
+    answer: "Coyote time is a short grace window after walking off a ledge during which a jump still works. It removes the most common cause of missed jumps in platformers."
+  - question: "What is jump buffering?"
+    answer: "Jump buffering remembers a jump press made slightly before landing and executes it on touchdown, so early inputs are not eaten."
+  - question: "Which Godot node should I use for a 2D platformer character?"
+    answer: "CharacterBody2D is the standard choice: it gives you move_and_slide collision handling while you control velocity directly, which is what this guide builds on."
 ---
-<img src="https://raw.githubusercontent.com/godotengine/godot-demo-projects/3.2-57baf0a/2d/platformer/screenshots/shoot.png" alt="" loading="lazy" />
+
+Smooth 2D platformer movement in Godot comes from four pieces: acceleration and deceleration instead of instant speed, a variable-height jump, coyote time, and jump buffering. This guide builds each piece on CharacterBody2D, with code you can drop into your project and tune.
+
+<img src="https://raw.githubusercontent.com/godotengine/godot-demo-projects/3.2-57baf0a/2d/platformer/screenshots/shoot.png" alt="Screenshot of the Godot 2D platformer demo project" loading="lazy" />
 
 If you’ve ever lost track of time while leaping between platforms, dodging obstacles, or simply enjoying movement that feels _just right_ in your hands, you know that **the magic of a 2D platformer largely lies in its movement system.**
 
@@ -86,6 +99,13 @@ _Although made for Unity, **[this video from Sasquatch B Studios](https://www.yo
 * * *
 
 ### Implementing Your Movement System in Godot
+
+| Technique | What it fixes | Typical starting value |
+|---|---|---|
+| Acceleration / deceleration | Slippery or twitchy starts and stops | Tune to reach max speed in about 0.1s |
+| Variable jump height | Floaty, one-size jumps | Cut upward velocity when jump is released |
+| Coyote time | Missed jumps at ledge edges | 0.08 to 0.12 seconds |
+| Jump buffering | Eaten inputs before landing | 0.1 to 0.15 seconds |
 
 Don’t worry, we’re not going to write a complete game here, but we’ll give you the building blocks and conceptual logic that you can adapt and expand. I highly recommend you consult Godot’s official documentation on 2D movement and watch the reference videos you mentioned for more detailed and visual code examples.
 
@@ -249,3 +269,5 @@ Remember, the goal is to create a movement system that is not only functional bu
 ### Conclusion
 
 Creating a great movement system is an iterative art. Don’t be discouraged if it doesn’t feel perfect on the first try. Test, tweak, get feedback, and above all, have fun!
+
+Movement is only half of game feel; the other half is design. Our [RPG progression guide](/how-to-design-an-rpg-progression-system-that-keeps-players-engaged/) covers systems that keep players going, and [prototyping a game with only your voice](/how-to-prototype-a-game-using-only-your-voice/) is a fast way to test whether a mechanic is fun before you code it. If you want to build a full platformer with a professor reviewing your work, that is [Level 2: Explore](/programs/level-2/).
