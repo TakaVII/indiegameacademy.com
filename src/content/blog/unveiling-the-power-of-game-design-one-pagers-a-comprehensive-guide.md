@@ -9,7 +9,7 @@ tags: ["one-pager", "game-design-document", "pitch"]
 level: beginner
 publishedAt: 2023-11-10
 updatedAt: 2023-11-10
-heroImage: "/blog/game-design-one-pager.png"
+heroImage: "/og/unveiling-the-power-of-game-design-one-pagers-a-comprehensive-guide.png"
 heroAlt: "Title card for the game design one pager guide from Indie Game Academy"
 heroWidth: 1200
 heroHeight: 630

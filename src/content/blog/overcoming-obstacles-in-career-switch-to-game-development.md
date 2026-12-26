@@ -7,7 +7,7 @@ tags: ["career", "career-switch", "getting-started"]
 level: beginner
 publishedAt: 2023-04-06
 updatedAt: 2026-12-25
-heroImage: "/blog/career-switch-game-development.png"
+heroImage: "/og/overcoming-obstacles-in-career-switch-to-game-development.png"
 heroAlt: "Title card for the career switch into game development article from Indie Game Academy"
 heroWidth: 1200
 heroHeight: 630

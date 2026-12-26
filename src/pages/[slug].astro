@@ -3,6 +3,7 @@
 import Base from "../layouts/Base.astro";
 import { getCollection, getEntry, render } from "astro:content";
 import { CATEGORIES, LEVEL_LABELS, fmtDate, getAuthor, getPublishedPosts, postUrl, relatedPosts, wordCount } from "../lib/blog";
+import { ogImageForPost } from "../lib/og";
 import Byline from "../components/blog/Byline.astro";
 import PostCard from "../components/blog/PostCard.astro";
 import CtaCard from "../components/blog/CtaCard.astro";
@@ -22,6 +23,10 @@ const related = relatedPosts(post, all, 3);
 const authorNames = new Map<string, string>();
 for (const p of related) authorNames.set(p.id, (await getAuthor(p)).data.name);
 const archived = post.data.status === "archived";
+// Social image: explicit ogImage, else a social-ready hero, else the
+// generated card at /og/{slug}.png. Rules in src/lib/og.ts.
+const og = ogImageForPost(post);
+const ogAlt = og.generated ? `Title card: ${post.data.title}. Indie Game Academy.` : post.data.heroAlt ?? post.data.title;
 const published = post.data.publishedAt.toISOString().slice(0, 10);
 const modified = post.data.updatedAt.toISOString().slice(0, 10);
 const level = LEVEL_LABELS[post.data.level];
@@ -48,16 +53,12 @@ const schema: object[] = [
     datePublished: published,
     dateModified: modified,
     mainEntityOfPage: `https://indiegameacademy.com/${post.id}/`,
-    ...(post.data.heroImage
-      ? {
-          image: {
-            "@type": "ImageObject",
-            url: `https://indiegameacademy.com${post.data.ogImage ?? post.data.heroImage}`,
-            ...(post.data.heroWidth ? { width: post.data.heroWidth } : {}),
-            ...(post.data.heroHeight ? { height: post.data.heroHeight } : {}),
-          },
-        }
-      : {}),
+    image: {
+      "@type": "ImageObject",
+      url: `https://indiegameacademy.com${og.src}`,
+      ...(og.width ? { width: og.width } : {}),
+      ...(og.height ? { height: og.height } : {}),
+    },
     author: personSchema(author),
     ...(reviewer ? { reviewedBy: personSchema(reviewer) } : {}),
     publisher: {
@@ -84,10 +85,10 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
 <Base
   title={post.data.metaTitle ?? post.data.title}
   description={post.data.metaDescription ?? post.data.description}
-  image={post.data.ogImage ?? post.data.heroImage ?? undefined}
-  imageAlt={post.data.heroAlt ?? post.data.title}
-  imageWidth={post.data.heroWidth}
-  imageHeight={post.data.heroHeight}
+  image={og.src}
+  imageAlt={ogAlt}
+  imageWidth={og.width}
+  imageHeight={og.height}
   type="article"
   noindex={post.data.noindex}
   publishedTime={published}

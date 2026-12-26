@@ -104,6 +104,21 @@ the PR and verify the arithmetic instead: container width minus padding,
 column widths and gaps, at 1280 and 1440. Do not claim a visual check you
 did not do.
 
+## Blog social cards (OG images)
+
+Every published post gets a generated 1200x630 card at `/og/{slug}.png`
+(Satori + resvg at build time, design and rules in `src/lib/og.ts`).
+A post uses it as `og:image`/`twitter:image` unless it has an explicit
+`ogImage` in frontmatter or a social-ready hero (at least 1200px wide,
+aspect ratio 1.65 to 2.05). Real hero photos are never replaced on the
+article page. Archived posts get no generated card. The old code-made
+title cards under `/blog/*.png` stay as legacy routes so external
+references keep working; do not point new content at them. The section
+cards `/brand/og-*.png` are separate and unchanged. A matching Canva
+master design (1200x630, editable TITLE/CATEGORY/SUBTITLE) exists for
+flagship exceptions: export from Canva, save under `public/`, and set
+`ogImage` in the post frontmatter.
+
 ## Content and copy
 
 - Prices, dates, links and public numbers come from `src/config.ts`,

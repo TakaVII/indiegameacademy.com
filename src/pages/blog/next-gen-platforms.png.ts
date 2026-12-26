@@ -1,5 +1,7 @@
 // Blog title card, 1200x630. Embedded base64: see src/lib/brand-image.ts
 // for why, and how to replace this endpoint with public/blog/next-gen-platforms.png.
+// Still the hero of its archived post: archived posts get no generated
+// /og/ card, so this endpoint stays as-is.
 import { brandImage } from "../../lib/brand-image";
 
 const BASE64 = `
