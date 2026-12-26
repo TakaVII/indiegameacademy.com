@@ -100,7 +100,9 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
 >
   <article class="section--tight">
     <div class="wrap">
-      <header style="max-width:820px;margin-bottom:var(--space-8)">
+     <div class="article-layout">
+      <div class="article-main">
+      <header class="article-header">
         <span class="post-meta">
           <a class="chip" href={`/blog/#${post.data.category}`}>{CATEGORIES[post.data.category]}</a>
           {level && <span class="chip">{level}</span>}
@@ -109,22 +111,20 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
         <Byline post={post} author={author} />
       </header>
       {archived && (
-        <aside class="notice" style="max-width:720px;margin-bottom:var(--space-8)">
+        <aside class="notice article-notice">
           This post is from {fmtDate(post.data.publishedAt)} and is kept as a record. Details like dates, prices and links may be out of date.
         </aside>
       )}
-      {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.heroAlt} width={post.data.heroWidth ?? 960} height={post.data.heroHeight ?? 540} fetchpriority="high" decoding="async" style="border-radius:var(--radius-md);max-width:820px;width:100%;margin-bottom:var(--space-8)" />}
+      {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.heroAlt} width={post.data.heroWidth ?? 960} height={post.data.heroHeight ?? 540} fetchpriority="high" decoding="async" class="article-hero" />}
       {post.data.rdsResource && (
-        <aside class="notice" style="max-width:720px;margin-bottom:var(--space-8)">
+        <aside class="notice article-notice">
           <b>Only need the download?</b> <a href={post.data.rdsResource.url} target="_blank" rel="noopener">{post.data.rdsResource.label}</a>. Ready Dev Start is our free library of templates and blueprints.
         </aside>
       )}
       <div class="prose"><Content /></div>
       <Faq faq={post.data.faq} />
-      {!archived && post.data.cta !== "newsletter" && <CtaCard post={post} />}
-      {!archived && <NewsletterCard id={`email-post-${post.id}`} />}
       {!author.data.isOrganization && (
-        <aside class="card author-box" style="max-width:720px;margin-top:var(--space-8)">
+        <aside class="card author-box article-author">
           <span class="byline__avatar" aria-hidden="true">{initials}</span>
           <div>
             <span class="kicker">About the author</span>
@@ -134,6 +134,14 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
           </div>
         </aside>
       )}
+      </div>
+      {!archived && (
+        <div class="article-aside">
+          {post.data.cta !== "newsletter" && <CtaCard post={post} />}
+          <NewsletterCard id={`email-post-${post.id}`} />
+        </div>
+      )}
+     </div>
       {related.length > 0 && (
         <nav style="margin-top:var(--space-12)" aria-label="More posts">
           <h2 style="font-size:28px">Keep reading</h2>

@@ -41,7 +41,7 @@ const ctas: Record<string, { head: string; text: string; label: string; href: st
 const cta = ctas[kind];
 ---
 {cta && (
-  <aside class="card" style="max-width:720px;margin-top:var(--space-12)">
+  <aside class="card">
     <span class="kicker">Next step</span>
     <h2>{cta.head}</h2>
     <p>{cta.text}</p>
