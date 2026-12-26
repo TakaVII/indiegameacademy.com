@@ -7,20 +7,32 @@ category: game-design
 tags: ["story", "narrative", "writing"]
 level: beginner
 publishedAt: 2022-08-24
-updatedAt: 2022-08-24
+updatedAt: 2026-12-25
 heroImage: "/wp-content/uploads/2022/08/pexels-photo-265152.jpeg"
 heroAlt: "Story notes and character sketches for a game narrative"
 heroWidth: 1880
 heroHeight: 1212
 cta: level-1
+faq:
+  - question: "Does my game need a story if it is not an RPG?"
+    answer: "Yes, in some form. Even a platformer or a multiplayer shooter gives players characters, a place, and a reason to care. Story is how those pieces stick together."
+  - question: "How do I write a game story if I am not a writer?"
+    answer: "Use structure instead of talent: a clear hook, characters with goals, and tools that generate material for you, like tarot decks for characters and story cubes for plot beats. This guide walks through six such hacks."
+  - question: "What tools help with game worldbuilding?"
+    answer: "World Anvil for organizing lore and Inkarnate for maps are the two this guide recommends for keeping a world consistent without a design team."
+  - question: "How can I outline a branching game story?"
+    answer: "Twine is the standard free tool: write passages, link choices between them, and playtest the branches in the browser before building anything in engine."
 ---
+
+Every game tells a story, including platformers and multiplayer shooters: characters, a place, and a reason to care. Jay Rooney shares six practical hacks for writing one, using tools like tarot decks, story cubes, and Twine, no writing background required.
+
 _[By Jay Rooney](https://gameandword.substack.com/)_
 
 So you’ve decided to build a game. You have your genre, gameplay loop, visual theme, and monetization strategy down pat. All you need to do now is sit down and start writing… the story.
 
 Yes, the story. Yes, even if you’re not working on an RPG, visual novel, or point-and-click adventure game. And yes, even if your game’s a simple platformer, or multiplayer FPS.
 
-Story’s more important to a game than you think. It’s easy to look at the often toxic backlash against story-focused video games (especially with so-called “walking simulators”) and conclude that narrative must be a new thing in gaming, and, therefore—by extension—that both are mutually exclusive. Quotes like John Carmack’s infamous quip likening stories in games to stories in porn certainly don’t help, either.
+Story’s more important to a game than you think. It’s easy to look at the often toxic backlash against story-focused video games (especially with so-called “walking simulators”) and conclude that narrative must be a new thing in gaming, and, therefore, by extension, that both are mutually exclusive. Quotes like John Carmack’s infamous quip likening stories in games to stories in porn certainly don’t help, either.
 
 With all due respect to Mr. Carmack (and none to toxic players who can’t fathom the existence of games that don’t cater to their exact tastes), this is totally bogus thinking. Video games and stories are intertwined, and they have been since the medium’s earliest days.
 
@@ -28,7 +40,7 @@ Decades before insecure fanboys started wailing against the developers of “wal
 
 Even before then, text-based adventures like _Zork_ were bestsellers as far back in _1976_. And going back even further, the tabletop games which directly preceded video games were story-centered as well. Even Chess, the grandaddy of modern board games, is an abstraction of a medieval power struggle.
 
-True, a game should primarily be a game—you should never elevate narrative at the expense of the gameplay that makes your game _fun_ to play. It’s also true that several early gaming classics got away with either a basic story or no story at all, yet weren’t any less fun for it (_Super Mario Bros._ Comes to mind).
+True, a game should primarily be a game, you should never elevate narrative at the expense of the gameplay that makes your game _fun_ to play. It’s also true that several early gaming classics got away with either a basic story or no story at all, yet weren’t any less fun for it (_Super Mario Bros._ Comes to mind).
 
 That said, if you lack the AAA-scale budget required to create hyper-realistic, 8K ray-traced, sprawling open worlds, the **easiest** and **most effective** vehicle to immerse your players into your game is its narrative. A good story is also a sure-fire way to ensure players find the experience of playing your game meaningful, and will remember it for years (even decades) afterwards.
 
@@ -46,11 +58,11 @@ These are your 3 Essential Story Elements, 3 Act Structure, and 3 Style Essentia
 
 The 3 Essential Story Elements are Setting, Characters, and Plot.
 
-Setting simply means “world.” The world your story takes place in—whether it’s our current, present-day world, our world in another past or alternate era, or a galaxy far, far away.
+Setting simply means “world.” The world your story takes place in, whether it’s our current, present-day world, our world in another past or alternate era, or a galaxy far, far away.
 
 Characters are the agents which figure into your story. Whether they’re protagonists, antagonists, foils, NPCs, humans, elves, aliens, or whatnot, building believable characters is essential to writing a good story.
 
-Plot is the story itself—the sequence of events that leads to your protagonist (lead character) achieving their goal.
+Plot is the story itself, the sequence of events that leads to your protagonist (lead character) achieving their goal.
 
 The 3 Act Structure is the simplest, most hassle-free way to structure your plot. You divide your story into three acts: Introduction (Act 1), Conflict (Act 2), and Resolution (Act 3). As the story progress, the plot’s main conflict gradually escalates until it reaches the climax at the end of Act 2 / beginning of Act 3 (in a video game, this would be the final boss fight). Once the climax is resolved, use the remainder of Act 3 to quickly wrap up the story.
 
@@ -60,7 +72,7 @@ Voice refers to how different characters talk. Think about it. Some stuffy and p
 
 Tone refers to how a single character speaks in a particular context. I’m going to assume you don’t speak to your grandmother the same way you speak to your friends. You speak to each in a different tone.
 
-Readability is simply remembering to write in a way that sounds true to the character, and accessible to the reader—_not_ to make yourself sound smart. To test this, have a friend read your script. If they have to pull out a dictionary at any point, your writing’s not readable enough.
+Readability is simply remembering to write in a way that sounds true to the character, and accessible to the reader, _not_ to make yourself sound smart. To test this, have a friend read your script. If they have to pull out a dictionary at any point, your writing’s not readable enough.
 
 BONUS HACK: If you’re writing in English and are struggling with writing more simply or concisely, try and use words with Germanic roots instead of Latin roots. To illustrate, we’ll use a popular nursery rhyme:
 
@@ -74,7 +86,7 @@ See the difference? Now, this tip applies to English speakers, because English i
 
 There is no writer worth their clicks that isn’t concerned with setting. And setting is one of those things that sounds really easy, but is actually really hard to do correctly.
 
-Regardless of what setting you’re building—fantastical, realistic, or anywhere in between—you must always ensure that the world you create is internally consistent.
+Regardless of what setting you’re building, fantastical, realistic, or anywhere in between, you must always ensure that the world you create is internally consistent.
 
 As an example: if you’re building a megalopolis in the desert, you’d better be able to explain (at least to yourself) how said city makes sure its population has enough to drink. Do they tap into an aquifer? If it’s a coastal city, does it have rows of desalination plants? Does it import water by the truckload, or pipe it in from elsewhere in the realm? Based on the recommended daily water consumption of 8 cups per day, how much water would it need to sustain a population of 20 million? What ramifications does this have to the city’s economy? What happens when the water exporter experiences a severe drought or political instability, and stops exporting this water? What political and military apparatus is in place to deal with potential unrest? Is there a precedent for such an event in the city’s history?
 
@@ -84,7 +96,7 @@ Still, if the very thought of hashing out these details is giving you a headache
 
 First: Get organized. There are dozens of world building checklists and worksheets that’ll make sure you think of everything you need to think of. World Anvil is my go-to, but if you’re a minimalist, all you TRULY need is a pen and paper (or word processor).
 
-Second: Create a map. Don’t underestimate how useful this is. Actually SEEING your world will give you a visual reference point for all your world building. And as a bonus, you can reuse your map as an asset in your game! Not a cartographer? Sign up for Inkarnate—creating a map has never been easier.
+Second: Create a map. Don’t underestimate how useful this is. Actually SEEING your world will give you a visual reference point for all your world building. And as a bonus, you can reuse your map as an asset in your game! Not a cartographer? Sign up for Inkarnate, creating a map has never been easier.
 
 Third: Play _Civilization_. Pick a random map, random opponents, and random settings. Then, after each turn, write down a historical chronicle of what happened with your fictional civilization. By the time you reach the endgame, you’ll have a full-fledged timeline that can serve as your lore anchor.
 
@@ -117,7 +129,7 @@ Really, as long as you’ve structured your plot properly (say, according to the
 
 But if you don’t know WHAT situations would work, try using story cubes to jog those creative juices. These are dice with cute little pictures on each side. Roll these dice, and try building a plot out of all the pictures you roll.
 
-You may not end up using all (or even most) of them, but this is a great way to get started—or to break out of a rut down the line.
+You may not end up using all (or even most) of them, but this is a great way to get started, or to break out of a rut down the line.
 
 ### 5\. For Outlining, use [Twine](https://twinery.org/)
 
@@ -127,24 +139,26 @@ But for those of us who aren’t that talented and need to plan and outline thei
 
 Twine is a game engine built for narrative-driven, interactive-fiction type games. Think branching narratives, “Choose Your Own Adventure,” that sort of stuff. It’s not the only such engine, and it can be VERY buggy and temperamental. But it does have one feature to rule them all: VISUALIZATION.
 
-Yes, with Twine, you can visualize your sequence of scenes—branches and all—with the click of a button. It’s an incredibly helpful feature, especially if you’re more of a visual person, or the narrative’s getting too complicated to follow through text alone.
+Yes, with Twine, you can visualize your sequence of scenes, branches and all, with the click of a button. It’s an incredibly helpful feature, especially if you’re more of a visual person, or the narrative’s getting too complicated to follow through text alone.
 
 Best of all, it’s free!
 
 ### 6\. To get good at narrative, play a TTRPG
 
-This here is the biggest hack for all you budding interactive storytellers: if you want to learn narrative design—like, REALLY learn it—play a tabletop roleplaying game. Think D&D, Call of Cthulhu, Star Wards, etc.
+This here is the biggest hack for all you budding interactive storytellers: if you want to learn narrative design, like, REALLY learn it, play a tabletop roleplaying game. Think D&D, Call of Cthulhu, Star Wards, etc.
 
 Better yet, become a DM/GM, write a campaign, and execute that campaign from start to finish.
 
 Seriously. It’ll teach you EVERYTHING you need to know about narrative design.
 
-It’ll teach you about world building. And characterization. And story structure. And most importantly, it’ll quickly get you used to the reality that players will almost never do what you expect them to do—and give you the tools to anticipate and adapt to this.
+It’ll teach you about world building. And characterization. And story structure. And most importantly, it’ll quickly get you used to the reality that players will almost never do what you expect them to do, and give you the tools to anticipate and adapt to this.
 
 So if you’re serious about becoming a narrative designer, get thee to a D&D Discord server (or inquire at your friendly neighborhood game store) and start roleplaying!
 
 (Oh, and actually create a narrative-driven game. You can do it with Twine in a matter of hours. There’s no substitute for experience.)
 
-—
+, 
 
-_Want more storytelling tips? I am collaborating with my fellow writers at IGA to host a panel that’ll cover everything writing—characters, setting, plot, actually writing the script and UI, and game-specific narrative trends like environmental storytelling. To stay tuned, be sure to sign up for the IGA mailing list!_
+_Want more storytelling tips? I am collaborating with my fellow writers at IGA to host a panel that’ll cover everything writing, characters, setting, plot, actually writing the script and UI, and game-specific narrative trends like environmental storytelling. To stay tuned, be sure to sign up for the IGA mailing list!_
+
+Story works best when the rest of the design supports it. Our [game narrative guide](/writing-a-compelling-game-narrative-that-hooks-players/) goes deeper on hooks and character goals, and the [game design document guide](/free-game-design-document-template-how-to-guide/) shows where story lives inside your design doc. For character work, see [inclusive character design and accessibility](/importance-of-inclusive-character-design-and-accessibility/).

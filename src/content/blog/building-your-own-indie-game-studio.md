@@ -3,11 +3,12 @@ title: "Building Your Own Indie Game Studio"
 description: "What it takes to start your own indie game studio: team, money, scope, and the order to make those decisions in."
 metaDescription: "How to start your own indie game studio: team, money, scope, and the order to make those decisions in before you commit to a first game."
 author: iga-team
+reviewer: ulises-rubino
 category: production
 tags: ["studio", "business", "production"]
 level: advanced
 publishedAt: 2023-05-29
-updatedAt: 2023-05-29
+updatedAt: 2026-12-25
 heroImage: "/wp-content/uploads/2023/05/How-to-Start-an-Indie-Game-Studio.webp"
 heroAlt: "Founders setting up a small indie game studio office"
 heroWidth: 796
@@ -17,10 +18,22 @@ cta: level-3
 rdsResource:
   label: "Studio blueprints on Ready Dev Start"
   url: "https://readydevstart.indiegameacademy.com/blueprints/"
+faq:
+  - question: "How do I start an indie game studio?"
+    answer: "Start with a small team or a solo scope you can finish, pick tools you already know, register the business entity your country requires, secure enough funding to reach a first release, and plan marketing before launch, not after."
+  - question: "Do I need funding to start an indie studio?"
+    answer: "Not always, but you need a runway: savings, contract work, or a small first game that can earn. Funding sources include savings, grants, crowdfunding, and publishers, each with different strings attached."
+  - question: "Should I start a studio solo or with a team?"
+    answer: "Solo keeps decisions fast and costs low but caps scope. A small team covers more skills and keeps motivation up, at the cost of coordination and shared revenue. Match the team to the game you can actually finish."
+  - question: "When should marketing start for a new studio?"
+    answer: "Before the game is done. A store page, a devlog, and a small community built during development are worth more at launch than ads bought in launch week."
 ---
+
+Starting an indie game studio means deciding, in order: who is on the team, what tools you will use, how the business is registered, where the money comes from, and how players will find your first game. This guide walks through each decision and the challenges that come with it.
+
 Indie game development has become a popular and profitable industry in recent years. With the rise of digital distribution platforms and a growing interest in unique and creative games, more developers are starting their own indie game studios. If you’re interested in doing the same, keep reading to learn the challenges of building your own indie game studio and our pro tips for doing it the right way.
 
-<figure><img decoding="async" src="/wp-content/uploads/2023/05/How-to-Start-an-Indie-Game-Studio.webp" alt=""></figure>
+<figure><img decoding="async" src="/wp-content/uploads/2023/05/How-to-Start-an-Indie-Game-Studio.webp" alt="Founders setting up a small indie game studio office"></figure>
 
 ## Challenges of having your own indie game studio.
 
@@ -31,6 +44,14 @@ Now on, marketing and promotion is another major challenge for indie game studio
 Also keep in mind indie game studios rely on game sales for revenue, which means that they have to create games that are not only fun and engaging, but also commercially viable.
 
 ## How to build your own indie game studio
+
+| Decision | Decide it when | Common mistake |
+|---|---|---|
+| Team | Before the first project | Hiring for a game you have not scoped |
+| Tools | Before production | Switching engines mid-project |
+| Business entity | Before signing or selling anything | Mixing personal and studio money |
+| Funding | Before you quit other income | Planning on launch revenue to survive |
+| Marketing | During development | Starting in launch week |
 
 Before you start your indie game studio, it’s important to have a clear vision of what you want to achieve. What kind of games do you want to create? What’s your target audience? What’s your business model? Answering these questions will help you develop a roadmap for your studio.
 
@@ -59,3 +80,5 @@ Creating a marketing plan is crucial to the success of your indie game studio. Y
 In conclusion, establishing your own indie game studio can be a challenging but rewarding experience. By following these tips, you can increase your chances of success and create unique and engaging games that stand out in a crowded market. Good luck!
 
 Make sure to join our discord community!
+
+Before the studio, there is the game: a [game design document](/free-game-design-document-template-how-to-guide/) keeps the first project scoped, and our guide to [releasing your first indie game](/releasing-your-first-indie-game-a-comprehensive-guide-to-success/) covers the launch side. For the downloadable planning templates, see the [studio blueprints on Ready Dev Start](https://readydevstart.indiegameacademy.com/blueprints/). Teams that want structure while they build can look at [Level 3: Publish](/programs/level-3/).
