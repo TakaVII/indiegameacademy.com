@@ -34,3 +34,5 @@ I often do what I call “Sprint Celebrations” instead. Instead of making it a
 And finally, just remember to enjoy your time working together. This means very different things for different people. My older brother loves an environment where people are kind of jerks to each other, but in fun way. Other people wouldn’t necessarily like that, but it worked for him and his team. So figure out what makes the work environment fun for your team, and then build towards that. Be a little silly where you can, and always stay patient and kind.
 
 That’s all I have to say about celebrating for now! What are your ideas to encourage a culture of celebration?
+
+Motivation sits on top of process: [how to run a remote team](/how-do-i-run-a-remote-team/) covers the operating side, [cultivating a creative studio environment](/cultivating-a-creative-environment-for-your-indie-game-development-studio/) the culture, and [building your own indie game studio](/building-your-own-indie-game-studio/) the founding decisions.

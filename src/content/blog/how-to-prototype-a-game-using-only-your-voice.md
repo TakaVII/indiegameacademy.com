@@ -132,3 +132,5 @@ In the end, my hope for our little Caterpie is that it gets brought out and used
 ### Download our Word Prototype Worksheet here.
 
 \[hubspot portal=”21672849″ id=”af6dbba0-866a-4b28-b91f-817d9306f222″ type=”form”\]
+
+Voice prototyping pairs well with other cheap tests: [building a prototype without code](/how-i-built-a-full-game-prototype-without-writing-a-line-of-code-strong/), choosing the idea with [Filter Lists](/brainstorming-filter-lists-how-to-use-them-template/), and writing down what worked in a [game design document](/free-game-design-document-template-how-to-guide/).

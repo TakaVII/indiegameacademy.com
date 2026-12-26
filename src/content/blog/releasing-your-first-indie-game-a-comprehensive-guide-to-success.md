@@ -66,3 +66,5 @@ Utilize analytics tools to monitor player behavior, engagement metrics, and sale
 ## Conclusion
 
 Releasing your first indie game is an adventure that requires passion, dedication, and strategic planning. By focusing on crafting a compelling game, understanding your audience, and implementing effective marketing strategies, you can build anticipation and buzz around your game. Engage with your community, offer exceptional customer support, and continually update and improve your game based on feedback. Remember, a successful launch is just the beginning; maintain your momentum and keep exploring new avenues for growth. Good luck on your indie game development journey!
+
+Launch day is easier with the pieces in place early: [indie game marketing strategies](/indie-game-marketing-strategies/) for visibility, a [game design document](/free-game-design-document-template-how-to-guide/) that kept scope honest, and [building your own indie game studio](/building-your-own-indie-game-studio/) for what comes after the first release.

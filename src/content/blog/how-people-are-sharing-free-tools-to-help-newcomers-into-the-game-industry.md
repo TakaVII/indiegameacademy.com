@@ -49,3 +49,5 @@ The game industry is known for its competitiveness and creativity, making it a c
 Join our [discord community](https://discord.gg/S3dtwVP8) of like-minded game enthusiasts today!
 
 Listen to our Podcast IGA Lunch Hour every Wednesday at 12pm EST LIVE!
+
+Free tools are a start; free structure helps too. [Ready Dev Start](https://readydevstart.indiegameacademy.com) is our open library of templates and guides, our [free class](/free-class/) runs live with professors, and [three tips to break into the industry](/three-tips-to-help-you-break-into-the-game-industry/) covers what tools alone do not.

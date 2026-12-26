@@ -46,3 +46,5 @@ Moreover, you can convert your Robux into real money through the Developer Excha
 In summary, Roblox is more than just a game; it’s a platform that allows users to create their games and reach a massive audience. With the potential for monetization and a supportive community, joining Roblox can be a game-changer for indie game developer.
 
 You’re welcome to join our [Discord community](https://discord.gg/S3dtwVP8) to learn and meet new people in the indie game dev world!
+
+Creator platforms reward shipping small and often. The same logic applies to your first release anywhere: see [releasing your first indie game](/releasing-your-first-indie-game-a-comprehensive-guide-to-success/), [indie game marketing strategies](/indie-game-marketing-strategies/), and [building your own indie game studio](/building-your-own-indie-game-studio/) when it stops being a hobby.

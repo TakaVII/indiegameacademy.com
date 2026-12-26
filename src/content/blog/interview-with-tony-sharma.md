@@ -178,3 +178,5 @@ So, **if you can’t think of a cooking metaphor for something, you’re not try
 * * *
 
 <figure><blockquote><p><em>Jay Rooney is currently enrolled at Indie Game Academy. He writes about the lesser-known and unexplored aspects of gaming at </em><a href="https://gameandword.substack.com"><em>https://gameandword.substack.com</em></a><em>&nbsp;</em></p></blockquote></figure>
+
+For more on getting into the industry, read [three tips to break into the game industry](/three-tips-to-help-you-break-into-the-game-industry/), browse the [Career Guide on Ready Dev Start](https://readydevstart.indiegameacademy.com/career-guide/), or join a [free class](/free-class/) and ask your questions live.
