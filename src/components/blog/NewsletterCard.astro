@@ -2,8 +2,8 @@
 // Inline email capture. The promise matches what the list actually sends
 // today: free class, cohort and Pitch Night invites, a few emails a month.
 import Signup from "../Signup.astro";
-interface Props { id: string }
-const { id } = Astro.props;
+interface Props { id: string; more?: boolean }
+const { id, more = false } = Astro.props;
 ---
 <aside class="card">
   <span class="kicker">Stay in the loop</span>
@@ -11,4 +11,10 @@ const { id } = Astro.props;
   <p>One email when a free class, a new cohort or Pitch Night is coming. No weekly newsletter, no spam. Unsubscribe anytime.</p>
   <Signup id={id} label="Email me" />
   <p class="caption">We send a few emails a month at most.</p>
+  {more && (
+    <p class="card__more">
+      New here? <a href="/free-class/">Start with a free class</a>, or grab the
+      templates on <a href="https://readydevstart.indiegameacademy.com" target="_blank" rel="noopener">Ready Dev Start</a>.
+    </p>
+  )}
 </aside>

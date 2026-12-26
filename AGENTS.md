@@ -27,8 +27,10 @@ if you change one, change the other in the same PR.
   media right). A hero whose content occupies only the left half of the
   container on desktop is a bug, not a style choice.
 - Blog index hero: `.blog-hero__grid`, two columns at >=1000px
-  (1.15fr text / 0.85fr email capture, gap 56px). The capture lives in the
-  hero, once. Do not add a second copy lower on the page.
+  (1.2fr text / 0.8fr email capture, gap 48px, `align-items: start`).
+  The capture card hugs its content; never stretch or center it to the
+  text column height, that leaves a dead band under the form. The capture
+  lives in the hero, once. Do not add a second copy lower on the page.
 
 ## Hard rules
 
@@ -48,6 +50,21 @@ if you change one, change the other in the same PR.
    second competing button.
 
 ## Verification before merging any layout change
+
+The contract above is executable, not just text: run
+
+```text
+npm run check:layout
+```
+
+It validates the container widths, the article 800+320+48 columns, the
+blog hero balance (align-items: start, card not stretched), no inline
+`max-width` in blog markup, and width/height on blog images, against
+`src/styles/global.css` and the blog source. CI runs it on every PR and
+push to main (`.github/workflows/layout-check.yml`); a red check blocks
+the layout change until the CSS or this contract is fixed in the same PR.
+If you change a contract value, update `scripts/check-layout.mjs` and
+this file together.
 
 Check the built site (`npm run build`, then serve `dist/`) at these
 viewport widths: 390, 768, 1280, 1440 and 1920. At each width confirm:
@@ -72,7 +89,7 @@ did not do.
 - Copy is sober and plain: no em dashes, no unprovable claims, students
   are never "customers", live classes are never "self-paced". Only
   Willem Delventhal is named as a fixed teacher.
-- The RSS feed (`/rss.xml`) keeps its XSLT presentation layer
-  (`public/rss.xsl`) so opening it in a browser explains how to
-  subscribe instead of showing raw XML. Feed readers ignore the
-  stylesheet; do not remove the `xml-stylesheet` line.
+- The RSS feed (`/rss.xml`) is plain XML with no XSLT presentation
+  layer: Chrome dropped XSLT support and showed an error instead
+  (removed 25 Dec 2026, PR #18). The blog hero links it with a subtle
+  RSS button, not a text link.
