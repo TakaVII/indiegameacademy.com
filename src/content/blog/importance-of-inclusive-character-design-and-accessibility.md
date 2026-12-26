@@ -72,3 +72,5 @@ Here are a few tips:
 Inclusive character design and accessibility are essential components of modern video games. By prioritizing these elements, game developers can create games that are more engaging, more immersive, and more inclusive for all players. As the gaming industry continues to grow and evolve, it is important that we all work together to ensure that everyone has the opportunity to enjoy the magic of video games.
 
 Make sure to join our Discord community for more indie game development content and connect with amazing indie developers.
+
+Inclusive design starts at the document stage: the [game design document guide](/free-game-design-document-template-how-to-guide/) is where audience decisions belong. For the characters themselves, see [six hacks for a compelling story](/six-easy-hacks-to-create-a-compelling-story-for-your-game/) and [writing a compelling game narrative](/writing-a-compelling-game-narrative-that-hooks-players/).
