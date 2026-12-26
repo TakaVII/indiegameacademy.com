@@ -48,3 +48,5 @@ By celebrating the successes of your team members and making sure to call out th
 And by the way, be sure to celebrate failures too. “X didn’t work, but we sure learned a lot!”
 
 And that’s all for now
+
+Running the team is half the job; keeping it motivated is the other half, covered in [how to motivate a remote team](/how-to-motivate-a-remote-team/). For the studio around the team, see [cultivating a creative studio environment](/cultivating-a-creative-environment-for-your-indie-game-development-studio/) and [building your own indie game studio](/building-your-own-indie-game-studio/).

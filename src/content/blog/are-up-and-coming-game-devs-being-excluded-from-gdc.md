@@ -44,3 +44,5 @@ In conclusion, GDC is an important event for the gaming industry, but it needs t
 ## **What Do You Think?**
 
 As the gaming industry continues to grow, it’s important to consider the role that events like GDC play in shaping the industry. Do you think GDC is becoming a gatekeeper for up-and-coming game developers? What do you think can be done to make GDC more inclusive and supportive of smaller studios? Share your thoughts in the comments below.
+
+Conferences are only one door into the industry. Our [career tips from Willem Delventhal](/three-tips-to-help-you-break-into-the-game-industry/) cover the others, the [Career Guide on Ready Dev Start](https://readydevstart.indiegameacademy.com/career-guide/) maps the roles themselves, and a [free class](/free-class/) is a low-cost way to meet working devs.

@@ -86,3 +86,5 @@ I am not going to lie, I was not at all sold on the color palettes the artists p
 ## **That’s a wrap!**
 
 As you can see, game jams are amazing, practical, and fun! If you are an aspiring Game Designer, do wait to join a jam, hop on over to Itch and find one and start jamming!
+
+If a jam sounds like your kind of weekend, [Level 1: Embark](/programs/level-1/) runs the same format with professors in the room. Before that, [prototyping without code](/how-i-built-a-full-game-prototype-without-writing-a-line-of-code-strong/) and [Filter Lists](/brainstorming-filter-lists-how-to-use-them-template/) help you pick an idea worth jamming on.

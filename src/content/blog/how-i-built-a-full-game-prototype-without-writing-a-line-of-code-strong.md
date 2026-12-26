@@ -139,3 +139,5 @@ Pat yourself on the back, be kind to yourself, celebrate your wins, take your Ls
 * * *
 
 _Jay Rooney is currently enrolled at Indie Game Academy. He writes about the lesser-known and unexplored aspects of gaming at_ [_https://gameandword.substack.com_](https://gameandword.substack.com/)
+
+A prototype answers one question: is it fun? [Prototyping with only your voice](/how-to-prototype-a-game-using-only-your-voice/) answers it even earlier, [Filter Lists](/brainstorming-filter-lists-how-to-use-them-template/) help choose what to prototype, and the [game design document guide](/free-game-design-document-template-how-to-guide/) documents what survives.

@@ -63,3 +63,5 @@ Just remember to spread where you learned this from. Willem, the Wizard o’ Joy
 [Simple Filter List](https://docs.google.com/spreadsheets/d/1TyURcU3EZBvHwxlPZNw5sE6dwxWIneZOyTVXPNm9Hhk/edit?usp=sharing)
 
 [Advance Filter List](https://www.linkedin.com/posts/ifyouwillem_filter-listing-your-game-concepts-activity-7081301210070192128-bLnV?utm_source=share&utm_medium=member_desktop)
+
+Once an idea survives the filter, document it: the [game design document guide](/free-game-design-document-template-how-to-guide/) and the [one pager guide](/unveiling-the-power-of-game-design-one-pagers-a-comprehensive-guide/) cover both formats, and [prototyping with only your voice](/how-to-prototype-a-game-using-only-your-voice/) tests the idea before you build it.
