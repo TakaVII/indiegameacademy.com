@@ -60,11 +60,35 @@ npm run check:layout
 It validates the container widths, the article 800+320+48 columns, the
 blog hero balance (align-items: start, card not stretched), no inline
 `max-width` in blog markup, and width/height on blog images, against
-`src/styles/global.css` and the blog source. CI runs it on every PR and
-push to main (`.github/workflows/layout-check.yml`); a red check blocks
-the layout change until the CSS or this contract is fixed in the same PR.
-If you change a contract value, update `scripts/check-layout.mjs` and
-this file together.
+`src/styles/global.css` and the blog source. Run it before merging any
+layout change; a red check blocks the change until the CSS or this
+contract is fixed in the same PR. If you change a contract value, update
+`scripts/check-layout.mjs` and this file together.
+
+CI note (25 Dec 2026): the agent integration cannot write
+`.github/workflows/` (403), so the workflow still needs one manual add
+by the repo owner. Create `.github/workflows/layout-check.yml` with:
+
+```yaml
+name: Layout check
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  check-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm run check:layout
+```
+
+Until that file exists, `npm run check:layout` before merge is the gate.
 
 Check the built site (`npm run build`, then serve `dist/`) at these
 viewport widths: 390, 768, 1280, 1440 and 1920. At each width confirm:
