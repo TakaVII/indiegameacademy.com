@@ -434,13 +434,18 @@ a.chip:hover { color: var(--ink); border-color: var(--ink); }
 .blog-hero__grid { display: grid; gap: var(--space-8); }
 .blog-hero h1 { max-width: 13em; }
 .blog-hero .lead { max-width: 36em; }
-.blog-hero__topics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
-.blog-hero__rss { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-6); }
+.blog-hero__topics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.blog-hero__rss { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
 .blog-hero__rss .caption { margin: 0; }
 .blog-hero .card { margin-top: 0; }
+.blog-hero .card__more { border-top: 1px solid rgba(226, 220, 248, 0.14); padding-top: var(--space-3); font-size: 14px; }
 @media (min-width: 1000px) {
-  .blog-hero { padding: 56px 0 48px; }
-  .blog-hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .blog-hero { padding: 48px 0 40px; }
+  /* align-items: start, never stretch/center: the capture card must hug
+     its content instead of stretching to the text column height and
+     leaving a dead band under the form (Ulises screenshot, 25 Dec 2026).
+     scripts/check-layout.mjs enforces this. */
+  .blog-hero__grid { grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: start; }
 }
 .article-layout { display: grid; gap: var(--space-8); }
 .article-main { min-width: 0; }
