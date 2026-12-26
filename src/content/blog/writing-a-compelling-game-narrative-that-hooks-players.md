@@ -65,3 +65,5 @@ Cutscenes are a great way to show important story moments and add a cinematic fe
 ## Final Thoughts
 
 Overall, creating a compelling game narrative takes time, effort, and attention to detail. By following these tips and tricks, you can create a narrative that keeps players engaged and invested in the game world. Remember to start with a strong concept, develop your characters and world, use interactive storytelling, keep the pace moving, and use different storytelling techniques to create a truly captivating game narrative.
+
+For hands-on story tools, [six hacks for a compelling story](/six-easy-hacks-to-create-a-compelling-story-for-your-game/) is the practical companion to this piece. Story decisions belong in your [game design document](/free-game-design-document-template-how-to-guide/), and [inclusive character design](/importance-of-inclusive-character-design-and-accessibility/) covers who gets to be in the story.

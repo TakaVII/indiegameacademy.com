@@ -67,3 +67,5 @@ Participating in game jams is an excellent opportunity to showcase your indie ga
 In conclusion, indie game marketing strategies require careful planning and execution. Building a strong online presence, creating a trailer, attending gaming conventions, offering a demo, leveraging influencers, and participating in game jams can all be effective ways to market an indie game. By using these strategies, indie game developers can generate buzz, attract new customers, and drive sales.
 
 Make sure to comment any other strategies you believe work for new indie games and join our Discord to join a our indie game developers community!
+
+Marketing works best planned alongside the launch itself: [releasing your first indie game](/releasing-your-first-indie-game-a-comprehensive-guide-to-success/) covers the timeline, [why you do not need Twitter](/game-devs-you-dont-need-twitter-for-news-marketing-or-networking/) covers where the conversation moved, and [building your own indie game studio](/building-your-own-indie-game-studio/) covers the business under it.
