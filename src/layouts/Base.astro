@@ -29,9 +29,10 @@ const fullTitle = title === site.name ? `${site.name} | Live game dev school for
 // Canonical form is the apex with a trailing slash, matching the sitemap.
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, site.url).href;
-// Only the /brand/og-*.png endpoints are 1200x630; blog/game images vary, so
-// dimensions are declared only where they are known to be exact.
-const ogDims = image.startsWith("/brand/og-") || Boolean(imageWidth && imageHeight);
+// Only the /brand/og-*.png section cards and the generated /og/*.png post
+// cards are 1200x630; blog/game images vary, so dimensions are declared
+// only where they are known to be exact.
+const ogDims = image.startsWith("/brand/og-") || image.startsWith("/og/") || Boolean(imageWidth && imageHeight);
 const ogWidth = imageWidth ?? 1200;
 const ogHeight = imageHeight ?? 630;
 const ogType = image.endsWith(".png") ? "image/png" : image.endsWith(".webp") ? "image/webp" : "image/jpeg";

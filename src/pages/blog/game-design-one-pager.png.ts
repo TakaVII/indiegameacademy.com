@@ -1,5 +1,8 @@
 // Blog title card, 1200x630. Embedded base64: see src/lib/brand-image.ts
 // for why, and how to replace this endpoint with public/blog/game-design-one-pager.png.
+// Legacy route: the post now uses its generated card at /og/unveiling-the-power-of-game-design-one-pagers-a-comprehensive-guide.png
+// (src/lib/og.ts). This endpoint stays so old external references to
+// this URL keep working; do not point new content at it.
 import { brandImage } from "../../lib/brand-image";
 
 const BASE64 = `

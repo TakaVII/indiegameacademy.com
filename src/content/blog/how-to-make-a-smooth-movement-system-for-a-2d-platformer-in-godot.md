@@ -9,7 +9,7 @@ tags: ["godot", "2d-platformer", "movement", "tutorial"]
 level: intermediate
 publishedAt: 2025-05-15
 updatedAt: 2026-12-25
-heroImage: "/blog/godot-2d-movement.png"
+heroImage: "/og/how-to-make-a-smooth-movement-system-for-a-2d-platformer-in-godot.png"
 heroAlt: "Title card for the Godot 2D platformer movement guide from Indie Game Academy"
 heroWidth: 1200
 heroHeight: 630
