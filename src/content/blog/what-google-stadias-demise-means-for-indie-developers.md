@@ -12,6 +12,8 @@ heroAlt: "A game controller in front of a cloud gaming screen"
 heroWidth: 1080
 heroHeight: 1080
 cta: free-class
+status: archived
+noindex: true
 ---
 _By: [Jay Rooney](https://gameandword.substack.com/)_
 

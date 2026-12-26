@@ -12,6 +12,8 @@ heroAlt: "The Unity editor with AI assistant tools open"
 heroWidth: 1003
 heroHeight: 576
 cta: free-class
+status: archived
+noindex: true
 ---
 Artificial intelligence (AI) has rapidly transformed many industries, and the gaming industry is no exception. AI has had a significant impact on game development, enabling developers to create more immersive and engaging experiences for players. In this article, we will explore the impact of AI on game development industries and some of the key ways in which it is being used.
 

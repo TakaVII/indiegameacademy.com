@@ -6,12 +6,13 @@ category: career
 tags: ["career", "career-switch", "getting-started"]
 level: beginner
 publishedAt: 2023-04-06
-updatedAt: 2023-04-06
+updatedAt: 2026-12-25
 heroImage: "/blog/career-switch-game-development.png"
 heroAlt: "Title card for the career switch into game development article from Indie Game Academy"
 heroWidth: 1200
 heroHeight: 630
 cta: free-class
+related: ["three-tips-to-help-you-break-into-the-game-industry", "going-from-player-to-developer"]
 ---
 <figure><img decoding="async" src="/wp-content/uploads/2023/04/6-Skills-You-need-to-thrive-as-a-Game-Developer-1024x575.jpeg" alt=""></figure>
 
@@ -25,9 +26,9 @@ One of the biggest challenges that most people face when trying to switch career
 
 ### **2\. Financial Instability**
 
-Transitioning to a career in game development can be an expensive journey. Given that most game developers are self-taught, they often have to invest significant amounts of money to learn the necessary skills through courses, books, and software. Furthermore, entering the highly competitive gaming industry can take several months or even years before securing a job, which can result in financial instability. This can be a significant barrier, especially for individuals who have already established their careers.
+Transitioning to a career in game development can be an expensive journey. Learning the necessary skills can mean paying for courses, books, and software, on top of the hours themselves. Furthermore, entering the highly competitive gaming industry can take several months or even years before securing a job, which can result in financial instability. This can be a significant barrier, especially for individuals who have already established their careers.
 
-Keep in mind Game development can be a feast or famine industry, with many projects failing to turn a profit. If you’re working as a freelancer or starting your own game studio, there’s a risk that you may not make enough money to sustain yourself financially.
+Keep in mind that income in game development can be uneven, especially in freelance work or a new studio, where a project that does not sell is a real risk to plan around.
 
 ### **3\. Personal Commitments**
 
@@ -51,3 +52,7 @@ Despite the challenges, there are several ways to pursue your passion for game d
 -   **Patience:** Switching careers to game development is a long-term goal. It takes time and effort to acquire the necessary skills and build a portfolio. Be patient and persistent, and you will eventually achieve your goal.
 
 In conclusion, while switching careers to game development can be challenging, it is also very rewarding. By overcoming obstacles and following the tips outlined in this post, you can pursue your passion and build a successful career in game development.
+
+## Where to go next
+
+The [Ready Dev Start Career Guide](https://readydevstart.indiegameacademy.com/career-guide/) maps the roles you could switch into. [Three Tips to Help You Break Into the Game Industry](/three-tips-to-help-you-break-into-the-game-industry/) covers portfolio, networking, and applying. And if you are coming from playing games rather than making them, [From Player to Creator](/going-from-player-to-developer/) is the mindset side of the same move.
