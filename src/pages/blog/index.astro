@@ -48,7 +48,10 @@ const schema = {
           {categories.map(([slug, label]) => <a class="chip" href={`#${slug}`}>{label}</a>)}
         </div>
         <div class="blog-hero__rss">
-          <a class="iga-btn iga-btn--ghost iga-btn--small" href="/rss.xml">Subscribe by RSS</a>
+          <a class="iga-btn iga-btn--ghost iga-btn--rss" href="/rss.xml" aria-label="Subscribe to the blog RSS feed">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>
+            RSS
+          </a>
           <p class="caption">New guides in your feed reader, no account needed.</p>
         </div>
       </div>
