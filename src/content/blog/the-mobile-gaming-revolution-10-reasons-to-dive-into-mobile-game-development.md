@@ -12,6 +12,8 @@ heroAlt: "A person playing an indie game on a phone"
 heroWidth: 850
 heroHeight: 478
 cta: free-class
+status: archived
+noindex: true
 ---
 <figure><img decoding="async" src="/wp-content/uploads/2023/09/07qRLF2oSF76poDxBjdNvJe-4.webp" alt=""></figure>
 

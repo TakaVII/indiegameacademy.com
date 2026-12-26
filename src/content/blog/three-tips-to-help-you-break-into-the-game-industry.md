@@ -1,31 +1,30 @@
 ---
 title: "Three Tips to help you Break Into the Game Industry"
 description: "Three practical tips for breaking into the game industry, from building proof of work to meeting people who hire."
-author: iga-team
+author: willem-delventhal
 category: career
 tags: ["career", "portfolio", "networking"]
 level: beginner
 publishedAt: 2023-11-18
-updatedAt: 2023-11-18
+updatedAt: 2026-12-25
 heroImage: "/wp-content/uploads/2023/11/1699892587962.jpeg"
 heroAlt: "A new game developer presenting work to industry professionals"
 heroWidth: 752
 heroHeight: 423
 cta: free-class
+related: ["going-from-player-to-developer", "overcoming-obstacles-in-career-switch-to-game-development"]
 ---
 ### How do you break into the video game industry?
 
 Greetings! If you’re reading this article, you are surely wondering how to make your way into the wonderful industry that is games. You also have no doubt seen and heard and perhaps experienced what a challenging place it is to break into.
 
-Well! Never fear! My name is [Willem Delventhal](https://www.linkedin.com/in/ifyouwillem?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAA1Y9EUBrbD1MsfuekvIAT5sRrlB1OhsuHo) and I’m here to help you out. I’m a veteran game developer and designer and I also happen to run the [Indie Game Academy](https://www.linkedin.com/company/indie-game-academy/), a gamified online school for game developers. Through our work there we have now helped over 3,000 students build games, many of them starting their own studios or joining existing ones. In addition, we’ve now interviewed over 100 industry experts on [our podcast](https://www.spreaker.com/show/iga-lunch-hour), including designers, recruiters and hiring managers, and we’ve noticed some trends in the advice they have to give.
+Well! Never fear! My name is [Willem Delventhal](https://www.linkedin.com/in/ifyouwillem?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAA1Y9EUBrbD1MsfuekvIAT5sRrlB1OhsuHo) and I’m here to help you out. I’m a veteran game developer and designer and I also happen to run the [Indie Game Academy](https://www.linkedin.com/company/indie-game-academy/), a gamified online school for game developers. Through our work there we have helped students build games, many of them starting their own studios or joining existing ones. We have also interviewed industry experts on [our podcast](https://www.spreaker.com/show/iga-lunch-hour), including designers, recruiters and hiring managers, and we have noticed some trends in the advice they give.
 
 What are those tips? Well! You’ve probably heard them all before! But we have some fresh perspectives and resources for you. We hope they act as the push you need to pave your own beautiful, gamey path.
 
 So! Let’s begin! Here are the top three tips we have both seen and heard will help you break into the video game industry.
 
 ### Continuously Build Your Portfolio
-
-<figure><img decoding="async" src="https://media.licdn.com/dms/image/D5612AQGxjmCIthsNRQ/article-inline_image-shrink_1500_2232/0/1699886304219?e=1705536000&amp;v=beta&amp;t=TSR7c2dhz6tqxskvDt1sce24A8Sh_7g0SRMxFxQywts" alt=""><figcaption>A simple formula for those who do not yet have a portfolio!</figcaption></figure>
 
 Fun fact! If you want to work in the game industry, you need to make games! (Who would have guessed?) Junior roles now expect you to to have a few released titles to your name, preferably to actual stores for actual dollars, to gain entry level jobs.
 
@@ -37,7 +36,7 @@ This can be a little frustrating and I totally get why. “Entry Level” sure d
 
 Game jams are your friends on this one. Basically anyone can fit a quick game jam into a weekend. But of course the more time you devote, the better. CONSTANTLY work on personal projects. Try to keep them fun, but think of them too as showcases and practice exercises. Find team members you like (which is only done through trial and error) and hold them near and dear.
 
-Once you have these games, put them in an attractive portfolio website that focusses on released titles and outlining how you contributed to them. Portfolios alone are stupid valuable, with [hover.blog](https://hover.blog/online-portfolio-site-importance/) putting 71% of hiring managers defining them as “very important” for a candidate.
+Once you have these games, put them in an attractive portfolio website that focusses on released titles and outlining how you contributed to them. Portfolios alone are stupid valuable. A hiring manager can play your work instead of taking your word for it.
 
 [Here is a student of ours](https://www.games.suryanaren.com/) who has a simple, strong portfolio for you to copy from. Put up your best 3-5 games with a separate page that lists the rest, and continuously build new games and add the best to your portfolio site on a regular basis!
 
@@ -49,11 +48,7 @@ Once you have these games, put them in an attractive portfolio website that focu
 
 ### Network Like Crazy
 
-<figure><img decoding="async" src="https://media.licdn.com/dms/image/D5612AQE9coxsiC57sw/article-inline_image-shrink_1000_1488/0/1699891263096?e=1705536000&amp;v=beta&amp;t=zrWHMvJooK8RycHXsWex3zqkyk1VaNSCSDtMVAiwh7g" alt=""><figcaption>You’d be surprised at how many indie studios get started over coffee</figcaption></figure>
-
-After some frankly depressing math from [Amir Satvat](https://www.linkedin.com/in/amirsatvat?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAAgi3VIBUS_5J6Ha0FBaQkJsByWxljir-2I), the sweetheart of the game industry, it has become clear that you have a less than 1% chance to land a job from a cold application. IE an application through an automated service like the company website or LinkedIn itself where nobody at the company refers you.
-
-Up to 80% of game industry jobs are filled by referral. Basically, somebody who knows somebody who works at the company is vastly more likely to get the job than somebody who doesn’t. Every job I’ve ever had in games has been at least in part thanks to a referral.
+Cold applications, the kind you send through a company website or LinkedIn with nobody inside vouching for you, are the hardest way in. A referral changes the conversation: somebody who knows somebody at the company is far more likely to get a real look. Every job I have ever had in games has been at least in part thanks to a referral.
 
 > Growing and tapping into your network is absolutely PIVOTAL to landing a job in games
 
@@ -70,8 +65,6 @@ Any time you apply for a job, especially one you’re keen for, I want you to co
 [Oh hey, come join IGA!](https://discord.gg/igawizards)
 
 ### Apply Aggressively
-
-<figure><img decoding="async" src="https://media.licdn.com/dms/image/D5612AQEEZvLgw-nhRA/article-inline_image-shrink_1000_1488/0/1699891835853?e=1705536000&amp;v=beta&amp;t=Dy368D6Yg1fkTNzPzUqy9ogG1o5UQZ9AntAIZ3dXumI" alt=""><figcaption>Is it they that applies with no thought of failure that gets the job – Gandalf… probably</figcaption></figure>
 
 And the last step. Assuming you now have a pretty solid looking portfolio and a strong network you can ask for help, I want you to go hard as absolute heck when actually applying for roles.
 
@@ -93,15 +86,11 @@ Oftentimes it is those who are unrelenting that get the job. Here are a few plac
 
 [Remote Game Jobs](https://remotegamejobs.com/)
 
-[Amir Satvat’s Games Jobs Directory](https://www.dropbox.com/s/6icqqopmsp39ool/221119%20-%20Games%20Jobs.xlsx?dl=0)
-
 [LinkedIn Jobs](https://www.linkedin.com/jobs/)
 
 [Tech Jobs on Blind](https://www.teamblind.com/)
 
 ### And there you have it
-
-<figure><img decoding="async" src="https://media.licdn.com/dms/image/D5612AQHbGNBd3wggJQ/article-inline_image-shrink_1000_1488/0/1699893184670?e=1705536000&amp;v=beta&amp;t=A8md29LOH6nh6m3Z0yolRBKf8V3IwBiRHVWrpuZXDzk" alt=""><figcaption>Well done wizard! You get 15 brownie points for making it this far!</figcaption></figure>
 
 There you have it. Three things you can do right this instant to increase your odds of breaking into games, even during these crazy days.
 
@@ -118,3 +107,7 @@ Your forever Gandalf,
 Willem
 
 [](https://www.linkedin.com/in/ifyouwillem/)
+
+### Where to go next
+
+If you want the roles themselves mapped out, start with the [Ready Dev Start Career Guide](https://readydevstart.indiegameacademy.com/career-guide/). If you are still deciding whether making games is for you, read [From Player to Creator](/going-from-player-to-developer/). If you already have a career and are weighing a switch, read [Overcoming Obstacles in Career Switch to Game Development](/overcoming-obstacles-in-career-switch-to-game-development/).

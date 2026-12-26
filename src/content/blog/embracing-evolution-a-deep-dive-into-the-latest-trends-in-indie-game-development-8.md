@@ -12,6 +12,8 @@ heroAlt: "Indie game developers reviewing new tools and trends"
 heroWidth: 311
 heroHeight: 162
 cta: free-class
+status: archived
+noindex: true
 ---
 Indie game development has always been a realm of innovation, where creative minds push the boundaries of what gaming can offer. As we venture further into the 2020s, the landscape is evolving rapidly, driven by technological advancements and changing player expectations. In this article, we’ll explore the latest trends in art styles, mechanics, distribution models, and monetization that are currently shaping the indie game development scene.
 

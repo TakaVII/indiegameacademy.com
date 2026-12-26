@@ -12,6 +12,8 @@ heroAlt: "Willem Delventhal teaching a class of game developers"
 heroWidth: 1000
 heroHeight: 564
 cta: free-class
+status: archived
+noindex: true
 ---
 #### **The top 3 tips to help you break into the video game industry, developed with hundreds of graduates from the Indie Game Academy.**
 

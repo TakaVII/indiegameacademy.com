@@ -6,12 +6,13 @@ category: career
 tags: ["career", "getting-started", "game-design"]
 level: beginner
 publishedAt: 2023-11-30
-updatedAt: 2023-11-30
+updatedAt: 2026-12-25
 heroImage: "/wp-content/uploads/2023/11/Leonardo_Diffusion_XL_A_main_image_for_a_blog_post_with_the_ti_2.jpg"
 heroAlt: "A player picking up a controller and starting to build a game"
 heroWidth: 1024
 heroHeight: 768
 cta: level-1
+related: ["three-tips-to-help-you-break-into-the-game-industry", "overcoming-obstacles-in-career-switch-to-game-development"]
 ---
 _By: Ulises Rubino_
 
@@ -96,3 +97,7 @@ Pick up your tools, sharpen your skills, and create the game you’ve always dre
 You won’t be alone in the process: Like you and me, there’s also a whole lot of people that are right in the middle of it (Like, what is a Scriptable Object supposed to be?). 
 
 Let’s get started, my friend.
+
+## Where to go next
+
+When you are ready to look at roles and paths, the [Ready Dev Start Career Guide](https://readydevstart.indiegameacademy.com/career-guide/) maps them out. For the practical side of getting hired, read [Three Tips to Help You Break Into the Game Industry](/three-tips-to-help-you-break-into-the-game-industry/). If you are switching from another career, [Overcoming Obstacles in Career Switch to Game Development](/overcoming-obstacles-in-career-switch-to-game-development/) covers the money, time, and experience questions.
