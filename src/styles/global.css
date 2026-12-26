@@ -105,6 +105,8 @@ p { margin: 0 0 var(--space-4); }
 .iga-btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .iga-btn:hover { filter: brightness(1.07); text-decoration: none; }
 .iga-btn--small { font-size: 13px; padding: var(--space-2) var(--space-4); min-height: 38px; }
+.iga-btn--rss { font-size: 13px; padding: var(--space-2) var(--space-4); min-height: 44px; border-width: 1px; opacity: 0.85; }
+.iga-btn--rss:hover, .iga-btn--rss:focus-visible { opacity: 1; }
 
 /* Feature pills (design system: FeaturePill) */
 .iga-pills { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; padding: 0; margin: 0 0 var(--space-6); list-style: none; }
