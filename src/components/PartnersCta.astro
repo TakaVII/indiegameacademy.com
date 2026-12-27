@@ -1,0 +1,43 @@
+---
+interface Props {
+  variant?: "home" | "about" | "blog";
+}
+const { variant = "home" } = Astro.props;
+const copy = {
+  home: {
+    kicker: "For organizations",
+    title: "Work with Indie Game Academy",
+    text: "Partnerships, team training, documentation or onboarding review, Spanish educational localization, or sponsored educational content. Tell us what you have in mind and we will reply about scope and timing.",
+  },
+  about: {
+    kicker: "For organizations",
+    title: "Work with us",
+    text: "If your organization is exploring a partnership, team training, a documentation or onboarding review, Spanish educational localization, or sponsored educational content, start with a short inquiry. Sponsored content is always labeled.",
+  },
+  blog: {
+    kicker: "For organizations",
+    title: "Want to work with IGA?",
+    text: "We write and teach in public. If your organization wants to explore a partnership, training, documentation review, Spanish educational localization, or labeled sponsored educational content, send us a short inquiry.",
+  },
+}[variant];
+---
+<section class="section section--card partners-cta" aria-labelledby={`partners-cta-${variant}`}>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">{copy.kicker}</span>
+      <h2 id={`partners-cta-${variant}`}>{copy.title}</h2>
+    </div>
+    <div>
+      <p class="lead">{copy.text}</p>
+      <div class="row">
+        <a class="iga-btn iga-btn--secondary" href="/partners/" data-cta={`partners-${variant}`}>Work with us</a>
+        <a class="iga-btn iga-btn--ghost" href="/es/partners/" data-cta={`partners-es-${variant}`}>Trabaja con nosotros</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners-cta .lead { margin-top: 0; }
+  .partners-cta .row { margin-top: var(--space-4); }
+</style>

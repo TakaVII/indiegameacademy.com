@@ -167,6 +167,8 @@ export const nav = [
       { label: "Our values", href: "/about/#values" },
       { label: "FAQ", href: "/faq/" },
       { label: "Press kit", href: "/press/" },
+      { label: "Work with us", href: "/partners/" },
+      { label: "Trabaja con nosotros", href: "/es/partners/" },
     ],
   },
 ];
