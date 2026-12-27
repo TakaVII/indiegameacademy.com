@@ -204,6 +204,7 @@ const alternates = [
         <p class="lead">{t.formText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         <p>{t.noPromise}</p>
         <p class="caption">{t.formNote} <a href={formUrl} target="_blank" rel="noopener">{t.formOpen}</a></p>
+        <p class="partners-form-proof"><strong>{stats[0].value}</strong> {t.statLabels[0]} · <strong>{stats[1].value}</strong> {t.statLabels[1]}</p>
         <p class="caption">{t.otherLang} <a href={t.otherHref}>{t.otherLangLink}</a></p>
       </div>
       <div class="partners-form" role="region" aria-label={t.iframeTitle}>
@@ -224,20 +225,33 @@ const alternates = [
      titles and paragraphs floating apart with dead bands between
      sections. Compact the rhythm, top-align heads, pull stats and
      cards up against their headings. Form column stays 700px. */
+  /* Gaps pass (27 Dec 2026): global .card{height:100%} stretched the
+     hero card and equalised type cards into half-empty boxes, and
+     .section-head--split bottom-aligns heads. Partners cards hug
+     their content, heads top-align, form copy sticks (overflow-x:
+     clip, since hidden on body breaks position:sticky). */
+  :global(body) { overflow-x: clip; }
   .partners-hero-section { padding: 40px 0 48px; }
   .partners-hero { align-items: start; }
-  .partners-next ol { margin: 0 0 var(--space-4); padding-left: 1.3em; display: grid; gap: var(--space-3); }
-  .partners-nopromise { font-weight: 600; color: var(--white); margin: var(--space-6) 0 0; }
+  .partners-next { height: auto; align-self: start; }
+  .partners-next ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--space-3); }
+  .partners-nopromise { font-weight: 600; color: var(--white); margin: var(--space-4) 0 0; padding-top: var(--space-4); border-top: 1px solid rgba(226,220,248,.16); }
   .partners-section { padding: 40px 0; }
-  .partners-head { margin-bottom: 28px; }
-  .partners-head h2 { margin-bottom: 12px; }
-  .partners-head p { margin: 0; }
+  .partners-head { margin-bottom: 28px; align-items: start; }
+  .partners-head h2 { margin: 0 0 12px; }
+  .partners-head p { margin: 0; padding-bottom: 0; }
   .partners-stats { border-top: 1px solid rgba(226,220,248,.16); padding-top: 24px; }
   .partners-stats .stat { text-align: left; padding: 0; }
-  .partners-types { gap: 20px; }
-  .partners-types .card { justify-content: flex-start; padding: 20px; }
+  .partners-types { gap: 20px; align-items: start; }
+  .partners-types .card { height: auto; justify-content: flex-start; padding: 20px; }
   .partners-how { align-items: start; }
-  .partners-how .checks { margin: 0; }
+  .partners-how .checks {
+    margin: 0; align-self: start; padding: 24px;
+    background: var(--surface-card); border: 1px solid rgba(226,220,248,.14);
+    border-radius: var(--radius-md);
+  }
+  .partners-form-proof { margin: var(--space-4) 0; }
+  .partners-form-proof strong { color: var(--headline); font-family: var(--font-display); }
   .partners-form-split { align-items: start; }
   .partners-form {
     background: #fff; border-radius: var(--radius-md); overflow: hidden;
@@ -252,14 +266,23 @@ const alternates = [
       gap: 48px; align-items: start;
     }
     .partners-head h2 { margin-bottom: 0; }
-    .partners-head p { max-width: 62ch; padding-top: 6px; }
+    .partners-head p { max-width: 62ch; padding-top: 8px; }
     .partners-stats .stat { padding: 0 32px; }
     .partners-stats .stat:first-child { padding-left: 0; }
-    .partners-how .checks { padding-top: 10px; }
+  }
+  @media (min-width: 1000px) {
+    /* Beat the global bottom-aligned split head on this page. */
+    .partners-head { align-items: start; }
+    .partners-head p { padding-bottom: 0; }
   }
   @media (min-width: 1200px) {
-    .partners-form-split { grid-template-columns: minmax(0, 1fr) 700px; gap: 56px; }
-    .partners-form-copy { position: sticky; top: 120px; }
+    .partners-form-split { grid-template-columns: minmax(0, 1fr) 700px; gap: 56px; align-items: start; }
+    .partners-form-copy {
+      position: sticky; top: 120px; align-self: start;
+      padding: 28px; background: rgba(26,24,64,.72);
+      border: 1px solid rgba(226,220,248,.16); border-radius: var(--radius-md);
+    }
+    .partners-form-copy > :last-child { margin-bottom: 0; }
     .partners-form { margin: 0; }
   }
   @media (max-width: 899px) {
