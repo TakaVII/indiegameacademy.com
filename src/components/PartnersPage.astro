@@ -130,7 +130,7 @@ const alternates = [
   alternates={alternates}
   ogLocale={es ? "es_ES" : "en_US"}
 >
-  <section class="page-hero page-hero--banners">
+  <section class="page-hero page-hero--banners partners-hero-section">
     <div class="wrap split partners-hero">
       <div>
         <span class="kicker">{t.kicker}</span>
@@ -153,7 +153,7 @@ const alternates = [
 
   <section class="section partners-section">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="section-head section-head--split partners-head">
         <h2>{t.proofTitle}</h2>
         <p>{t.proof}</p>
       </div>
@@ -168,9 +168,9 @@ const alternates = [
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--alt partners-section partners-types-section">
     <div class="wrap">
-      <div class="section-head section-head--split">
+      <div class="section-head section-head--split partners-head">
         <h2>{t.typesTitle}</h2>
         <p>{t.typesLead}</p>
       </div>
@@ -197,7 +197,7 @@ const alternates = [
     </div>
   </section>
 
-  <section class="section section--banners" id="inquiry">
+  <section class="section section--banners partners-section partners-form-section" id="inquiry">
     <div class="wrap split partners-form-split">
       <div class="partners-form-copy">
         <h2>{t.formTitle}</h2>
@@ -218,18 +218,24 @@ const alternates = [
 </Base>
 
 <style>
-  /* Desktop alignment pass (27 Dec 2026, Ulises screenshots): one section
-     rhythm, tops and bottoms aligned across columns, stats left-aligned
-     with the heads above them, and a form column wide enough for the
-     640px Jotform form so nothing clips on the right. */
-  .partners-hero { align-items: stretch; }
-  .partners-hero > div:first-child { align-self: center; }
-  .partners-next { height: 100%; }
+  /* Density pass (27 Dec 2026, Ulises screenshots + B2B personas):
+     DevRel/university/event readers scan proof and inquiry types fast;
+     the old 96px section rhythm and bottom-aligned split heads left
+     titles and paragraphs floating apart with dead bands between
+     sections. Compact the rhythm, top-align heads, pull stats and
+     cards up against their headings. Form column stays 700px. */
+  .partners-hero-section { padding: 40px 0 48px; }
+  .partners-hero { align-items: start; }
   .partners-next ol { margin: 0 0 var(--space-4); padding-left: 1.3em; display: grid; gap: var(--space-3); }
-  .partners-nopromise { font-weight: 600; color: var(--white); margin-top: auto; }
-  .partners-section { padding: var(--space-16) 0; }
-  .partners-stats .stat { text-align: left; }
-  .partners-types .card { justify-content: flex-start; }
+  .partners-nopromise { font-weight: 600; color: var(--white); margin: var(--space-6) 0 0; }
+  .partners-section { padding: 40px 0; }
+  .partners-head { margin-bottom: 28px; }
+  .partners-head h2 { margin-bottom: 12px; }
+  .partners-head p { margin: 0; }
+  .partners-stats { border-top: 1px solid rgba(226,220,248,.16); padding-top: 24px; }
+  .partners-stats .stat { text-align: left; padding: 0; }
+  .partners-types { gap: 20px; }
+  .partners-types .card { justify-content: flex-start; padding: 20px; }
   .partners-how { align-items: start; }
   .partners-how .checks { margin: 0; }
   .partners-form-split { align-items: start; }
@@ -239,21 +245,24 @@ const alternates = [
   }
   .partners-form :global(iframe) { display: block; width: 100%; max-width: 100%; border: 0; box-sizing: border-box; }
   @media (min-width: 900px) {
-    .partners-section { padding: 64px 0; }
-    .partners-stats .stat { padding: 8px 32px; }
+    .partners-hero-section { padding: 56px 0 52px; }
+    .partners-section { padding: 56px 0; }
+    .partners-head {
+      grid-template-columns: minmax(260px, 400px) minmax(0, 1fr);
+      gap: 48px; align-items: start;
+    }
+    .partners-head h2 { margin-bottom: 0; }
+    .partners-head p { max-width: 62ch; padding-top: 6px; }
+    .partners-stats .stat { padding: 0 32px; }
     .partners-stats .stat:first-child { padding-left: 0; }
     .partners-how .checks { padding-top: 10px; }
   }
   @media (min-width: 1200px) {
-    /* Text left, form right at its full 700px. Below this the form stacks
-       full width instead of squeezing into a column narrower than the
-       form itself, which was the right-edge clipping. */
     .partners-form-split { grid-template-columns: minmax(0, 1fr) 700px; gap: 56px; }
     .partners-form-copy { position: sticky; top: 120px; }
     .partners-form { margin: 0; }
   }
   @media (max-width: 899px) {
-    .partners-hero { align-items: start; }
     .partners-form { min-height: 1180px; max-width: 100%; }
   }
 </style>
