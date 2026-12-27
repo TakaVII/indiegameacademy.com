@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { links, site } from "../config";
+
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const es = lang === "es";
+const t = es
+  ? {
+      title: "Mensaje recibido",
+      description: "Recibimos tu consulta para Indie Game Academy.",
+      kicker: "Partners",
+      h1: "Mensaje recibido",
+      lead: "Gracias por escribir. Tu consulta llegó a nuestro equipo y también te enviamos una confirmación por correo. Respondemos a ese mismo correo para hablar de alcance y tiempos.",
+      back: "Volver a la página de partners",
+      backHref: "/es/partners/",
+      blog: "Leer el blog",
+      rds: "Ver Ready Dev Start",
+      note: "Si no ves la confirmación, revisa la carpeta de spam o escribe a",
+    }
+  : {
+      title: "Message received",
+      description: "We received your inquiry for Indie Game Academy.",
+      kicker: "Partners",
+      h1: "Message received",
+      lead: "Thanks for writing. Your inquiry reached our team and we also sent you a confirmation by email. We will reply to that same address to talk scope and timing.",
+      back: "Back to the partners page",
+      backHref: "/partners/",
+      blog: "Read the blog",
+      rds: "See Ready Dev Start",
+      note: "If you do not see the confirmation, check your spam folder or write to",
+    };
+---
+<Base title={t.title} description={t.description} noindex={true} lang={lang} ogLocale={es ? "es_ES" : "en_US"}>
+  <section class="page-hero page-hero--banners">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">{t.kicker}</span>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="row">
+          <a class="iga-btn iga-btn--primary" href={t.backHref}>{t.back}</a>
+          <a class="iga-btn iga-btn--ghost" href="/blog/">{t.blog}</a>
+        </p>
+        <p class="caption">{t.note} <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={links.readyDevStart} target="_blank" rel="noopener">{t.rds}</a></p>
+      </div>
+      <div class="card">
+        <h2>{es ? "Mientras tanto" : "In the meantime"}</h2>
+        <p>{es
+          ? "Enseñamos desarrollo de videojuegos en clases en vivo y sostenemos una comunidad de desarrolladores indie en inglés y en español."
+          : "We teach game development in live classes and run a community of indie developers in English and Spanish."}</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline define:vars={{ lang }}>
+    // Reached only via the Jotform redirect after a successful submit, so this
+    // is the GA4 conversion event for partner inquiries. No personal data.
+    (window.dataLayer = window.dataLayer || []).push({
+      event: "iga_partner_inquiry_submit",
+      inquiry_language: lang,
+      page_path: location.pathname,
+    });
+  </script>
+</Base>

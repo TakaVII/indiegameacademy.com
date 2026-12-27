@@ -86,6 +86,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !/\/404\/?$/.test(page) &&
+        !/\/(thanks|gracias)\/?$/.test(page) &&
         !Object.keys(redirects).some((r) => page.replace(/\/$/, "").endsWith(r)) &&
         ![...archivedSlugs].some((slug) => page === `https://indiegameacademy.com/${slug}/`),
       // Real lastmod for blog posts, from updatedAt in frontmatter.
