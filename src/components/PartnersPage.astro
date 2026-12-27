@@ -235,9 +235,9 @@ const alternates = [
   .partners-form-split { align-items: start; }
   .partners-form {
     background: #fff; border-radius: var(--radius-md); overflow: hidden;
-    width: 100%; max-width: 700px; margin: 0 auto; min-height: 900px;
+    width: 100%; max-width: 700px; margin: 0 auto; min-height: 1020px; box-sizing: border-box;
   }
-  .partners-form :global(iframe) { display: block; width: 100%; border: 0; }
+  .partners-form :global(iframe) { display: block; width: 100%; max-width: 100%; border: 0; box-sizing: border-box; }
   @media (min-width: 900px) {
     .partners-section { padding: 64px 0; }
     .partners-stats .stat { padding: 8px 32px; }
@@ -254,6 +254,6 @@ const alternates = [
   }
   @media (max-width: 899px) {
     .partners-hero { align-items: start; }
-    .partners-form { min-height: 1050px; }
+    .partners-form { min-height: 1180px; max-width: 100%; }
   }
 </style>
