@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import PartnersCta from "../../components/PartnersCta.astro";
 import { stats, links } from "../../config";
 const team = [
   { name: "Willem Delventhal", title: "Headmaster", img: "/brand/willem-delventhal.jpg", bio: "Founded IGA after designing at Paradox Tectonic, Meta and IMVU. He teaches in Level 2, teaches most Level 3 sessions, and hosts the Indie Game Guildhall podcast as the Wizard of Games. His cat game, Mew and Me, was nominated for Mobile Game of the Year. He has taught 10,000+ developers in one-off classes and workshops, and 1,000+ students have graduated from IGA core programs." },
@@ -56,6 +57,8 @@ const values = [
       <div class="grid grid--2">{values.map((v) => <div class="card"><h3>{v.t}</h3><p class="muted">{v.d}</p></div>)}</div>
     </div>
   </section>
+
+  <PartnersCta variant="about" />
 
   <CtaBand title="Come build with us" text="Start with the free class and the Discord, or explore the programs." />
 </Base>
