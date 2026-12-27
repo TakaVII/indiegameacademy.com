@@ -10,6 +10,7 @@ const es = lang === "es";
 // team@indiegameacademy.com and ulirub@gmail.com, sends an autoresponse in
 // its own language, and redirects to the matching thanks page on submit.
 const formUrl = es ? links.partnersFormEs : links.partnersFormEn;
+const formId = formUrl.split("/").pop();
 
 const t = es
   ? {
@@ -150,13 +151,13 @@ const alternates = [
     </div>
   </section>
 
-  <section class="section--tight">
+  <section class="section partners-section">
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2>{t.proofTitle}</h2>
         <p>{t.proof}</p>
       </div>
-      <div class="stats">
+      <div class="stats partners-stats">
         {stats.map((s, i) => (
           <div class="stat">
             <span class="stat__value">{s.value}</span>
@@ -173,7 +174,7 @@ const alternates = [
         <h2>{t.typesTitle}</h2>
         <p>{t.typesLead}</p>
       </div>
-      <div class="grid grid--3">
+      <div class="grid grid--3 partners-types">
         {t.types.map(([name, text]) => (
           <div class="card">
             <h3>{name}</h3>
@@ -184,8 +185,8 @@ const alternates = [
     </div>
   </section>
 
-  <section class="section--tight">
-    <div class="wrap split">
+  <section class="section partners-section">
+    <div class="wrap split partners-how">
       <div>
         <h2>{t.howTitle}</h2>
         <p class="lead">{t.howText}</p>
@@ -198,34 +199,61 @@ const alternates = [
 
   <section class="section section--banners" id="inquiry">
     <div class="wrap split partners-form-split">
-      <div>
+      <div class="partners-form-copy">
         <h2>{t.formTitle}</h2>
         <p class="lead">{t.formText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         <p>{t.noPromise}</p>
         <p class="caption">{t.formNote} <a href={formUrl} target="_blank" rel="noopener">{t.formOpen}</a></p>
         <p class="caption">{t.otherLang} <a href={t.otherHref}>{t.otherLangLink}</a></p>
       </div>
-      <div class="partners-form">
-        <iframe
-          src={formUrl}
-          title={t.iframeTitle}
-          loading="lazy"
-          allow="geolocation; microphone; camera; fullscreen"
-        ></iframe>
+      <div class="partners-form" role="region" aria-label={t.iframeTitle}>
+        {/* Official Jotform embed: the script sizes the iframe to the form
+            height and full container width. A plain iframe with a fixed
+            height clipped the 640px form inside the old narrow column. */}
+        <script is:inline src={`https://form.jotform.com/jsform/${formId}`}></script>
+        <noscript><p><a href={formUrl} target="_blank" rel="noopener">{t.formOpen}</a></p></noscript>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .partners-hero { align-items: start; }
-  .partners-next { height: auto; }
+  /* Desktop alignment pass (27 Dec 2026, Ulises screenshots): one section
+     rhythm, tops and bottoms aligned across columns, stats left-aligned
+     with the heads above them, and a form column wide enough for the
+     640px Jotform form so nothing clips on the right. */
+  .partners-hero { align-items: stretch; }
+  .partners-hero > div:first-child { align-self: center; }
+  .partners-next { height: 100%; }
   .partners-next ol { margin: 0 0 var(--space-4); padding-left: 1.3em; display: grid; gap: var(--space-3); }
-  .partners-nopromise { font-weight: 600; color: var(--white); }
+  .partners-nopromise { font-weight: 600; color: var(--white); margin-top: auto; }
+  .partners-section { padding: var(--space-16) 0; }
+  .partners-stats .stat { text-align: left; }
+  .partners-types .card { justify-content: flex-start; }
+  .partners-how { align-items: start; }
+  .partners-how .checks { margin: 0; }
   .partners-form-split { align-items: start; }
-  .partners-form { background: #fff; border-radius: var(--radius-md); overflow: hidden; }
-  .partners-form iframe { display: block; width: 100%; height: 1080px; border: 0; }
+  .partners-form {
+    background: #fff; border-radius: var(--radius-md); overflow: hidden;
+    width: 100%; max-width: 700px; margin: 0 auto; min-height: 900px;
+  }
+  .partners-form :global(iframe) { display: block; width: 100%; border: 0; }
+  @media (min-width: 900px) {
+    .partners-section { padding: 64px 0; }
+    .partners-stats .stat { padding: 8px 32px; }
+    .partners-stats .stat:first-child { padding-left: 0; }
+    .partners-how .checks { padding-top: 10px; }
+  }
+  @media (min-width: 1200px) {
+    /* Text left, form right at its full 700px. Below this the form stacks
+       full width instead of squeezing into a column narrower than the
+       form itself, which was the right-edge clipping. */
+    .partners-form-split { grid-template-columns: minmax(0, 1fr) 700px; gap: 56px; }
+    .partners-form-copy { position: sticky; top: 120px; }
+    .partners-form { margin: 0; }
+  }
   @media (max-width: 899px) {
-    .partners-form iframe { height: 1180px; }
+    .partners-hero { align-items: start; }
+    .partners-form { min-height: 1050px; }
   }
 </style>
