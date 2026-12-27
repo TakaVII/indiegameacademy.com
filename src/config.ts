@@ -39,6 +39,10 @@ export const links = {
   // Set to the Eventbrite page of the next Level 1 weekend. Until then Level 1 sends people to the newsletter.
   level1Tickets: "",
   consultation: "https://calendly.com/if-you-willem",
+  // Partner inquiry forms (Jotform). Notify team@ + ulirub@gmail.com, autorespond
+  // in their own language, redirect to /partners/thanks/ or /es/partners/gracias/.
+  partnersFormEn: "https://form.jotform.com/263599007504663",
+  partnersFormEs: "https://form.jotform.com/263598140961667",
   readyDevStart: "https://readydevstart.indiegameacademy.com",
   rdsGdd: "https://readydevstart.indiegameacademy.com/blueprints/game-design-doc/",
   youtube: "https://www.youtube.com/channel/UCbdYhWH4Sh71tqeAMNfzlVQ",

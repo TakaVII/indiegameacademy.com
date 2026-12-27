@@ -1,0 +1,231 @@
+---
+import Base from "../layouts/Base.astro";
+import { links, site, stats } from "../config";
+
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const es = lang === "es";
+
+// Partner inquiry forms (Jotform, IGAteam account). Each form notifies
+// team@indiegameacademy.com and ulirub@gmail.com, sends an autoresponse in
+// its own language, and redirects to the matching thanks page on submit.
+const formUrl = es ? links.partnersFormEs : links.partnersFormEn;
+
+const t = es
+  ? {
+      title: "Trabaja con Indie Game Academy",
+      description:
+        "Contacta a Indie Game Academy sobre alianzas, formación para equipos, revisión de documentación u onboarding, localización educativa al español o contenido educativo patrocinado.",
+      kicker: "Para organizaciones",
+      h1: "Trabaja con Indie Game Academy",
+      lead: "Enseñamos desarrollo de videojuegos y sostenemos una comunidad de desarrolladores indie. Si tu organización explora una alianza, formación para equipos, revisión de documentación u onboarding, localización educativa al español o contenido educativo patrocinado, cuéntanos qué tienes en mente.",
+      cta: "Enviar una consulta",
+      orEmail: "o escribe directo a",
+      nextTitle: "Qué pasa después",
+      next: [
+        "Tu mensaje llega a nuestro equipo por correo, con el tipo de consulta en el asunto.",
+        "Recibes una confirmación automática en tu correo.",
+        "Respondemos a ese mismo correo para hablar de alcance y tiempos. Sin campo de presupuesto: eso se habla en conversación.",
+      ],
+      noPromise:
+        "El contenido patrocinado siempre va etiquetado. No prometemos wishlists, ventas, contratación ni cobertura.",
+      proofTitle: "Quiénes somos",
+      proof:
+        "Indie Game Academy es una escuela en vivo y en línea de desarrollo de videojuegos, con una comunidad de desarrolladores indie en inglés y en español. También apoyamos a los miembros de nuestra comunidad venezolana en torno a gamescom latam.",
+      statLabels: ["promedio en Course Report", "graduados del programa principal", "de juegos lanzados en Level 3: 48 de 50"],
+      typesTitle: "Tipos de consulta",
+      typesLead: "Elige la opción más cercana en el formulario. Si ninguna encaja, usa «Otro» y explícalo en el mensaje.",
+      types: [
+        ["Alianza o partnership", "Colaboraciones con organizaciones, comunidades y eventos del sector."],
+        ["Formación para equipos", "Clases y sesiones de trabajo para equipos que hacen videojuegos o herramientas para quienes los hacen."],
+        ["Documentación u onboarding", "Revisión de documentación y de la experiencia de quien llega nuevo a tu herramienta o plataforma."],
+        ["Localización educativa al español", "Contenido educativo en español con revisión humana, pensado para enseñar, no solo para traducir."],
+        ["Contenido educativo patrocinado", "Piezas educativas con patrocinio declarado y etiquetado desde el inicio."],
+        ["Otro", "Cualquier otra idea que quieras plantearnos."],
+      ],
+      howTitle: "Cómo trabajamos",
+      how: [
+        "Alcance cerrado, entregable y tiempos por escrito antes de empezar.",
+        "Patrocinio siempre etiquetado, sin excepciones.",
+        "Sin promesas de wishlists, ventas, contratación o cobertura.",
+        "Sin datos ni contactos de estudiantes o de la comunidad: eso no se comparte.",
+      ],
+      howText:
+        "Preferimos decir que no a tiempo que aceptar algo que no podemos hacer bien. Si tu idea no encaja con lo que enseñamos o con nuestra comunidad, te lo diremos en la primera respuesta.",
+      formTitle: "Cuéntanos qué tienes en mente",
+      formText:
+        "El formulario es corto: quién eres, tu organización, el tipo de consulta y tu mensaje. Si prefieres correo, escribe a",
+      formNote: "El formulario se abre aquí mismo. También puedes abrirlo en una pestaña nueva:",
+      formOpen: "Abrir el formulario",
+      otherLang: "Prefer English?",
+      otherLangLink: "Read this page in English",
+      otherHref: "/partners/",
+      crumbs: [{ label: "Partners" }],
+      iframeTitle: "Formulario de consulta para organizaciones",
+    }
+  : {
+      title: "Work with Indie Game Academy",
+      description:
+        "Contact Indie Game Academy about partnerships, team training, documentation or onboarding review, Spanish educational localization, or sponsored educational content.",
+      kicker: "For organizations",
+      h1: "Work with Indie Game Academy",
+      lead: "We teach game development and run a community of indie developers. If your organization is exploring a partnership, team training, a documentation or onboarding review, Spanish educational localization, or sponsored educational content, tell us what you have in mind.",
+      cta: "Send an inquiry",
+      orEmail: "or write directly to",
+      nextTitle: "What happens next",
+      next: [
+        "Your message reaches our team by email, with the inquiry type in the subject line.",
+        "You get an automatic confirmation at your email address.",
+        "We reply to that same address to talk scope and timing. There is no budget field: that belongs in a conversation.",
+      ],
+      noPromise:
+        "Sponsored content is always labeled. We do not promise wishlists, sales, hiring outcomes or coverage.",
+      proofTitle: "Who we are",
+      proof:
+        "Indie Game Academy is a live, online game development school with a community of indie developers in English and Spanish. We also support the members of our Venezuelan community around gamescom latam.",
+      statLabels: stats.map((s) => s.label),
+      typesTitle: "Types of inquiry",
+      typesLead: "Pick the closest option in the form. If none of them fit, choose Other and explain it in your message.",
+      types: [
+        ["Partnership", "Working together with organizations, communities and industry events."],
+        ["Team training", "Classes and working sessions for teams that make games, or tools for the people who make them."],
+        ["Documentation or onboarding", "A review of your documentation and of what a new user meets first in your tool or platform."],
+        ["Spanish educational localization", "Educational content in Spanish with human review, written to teach, not only to translate."],
+        ["Sponsored educational content", "Educational pieces with sponsorship declared and labeled from the start."],
+        ["Other", "Anything else you want to put in front of us."],
+      ],
+      howTitle: "How we work",
+      how: [
+        "A closed scope, a defined deliverable and timing in writing before we start.",
+        "Sponsorship always labeled, no exceptions.",
+        "No promises of wishlists, sales, hiring outcomes or coverage.",
+        "No student or community data or contacts: that is never shared.",
+      ],
+      howText:
+        "We would rather say no early than take on something we cannot do well. If your idea does not fit what we teach or our community, we will say so in the first reply.",
+      formTitle: "Tell us what you have in mind",
+      formText:
+        "The form is short: who you are, your organization, the type of inquiry and your message. If you prefer email, write to",
+      formNote: "The form opens right here. You can also open it in a new tab:",
+      formOpen: "Open the form",
+      otherLang: "¿Prefieres español?",
+      otherLangLink: "Lee esta página en español",
+      otherHref: "/es/partners/",
+      crumbs: [{ label: "Partners" }],
+      iframeTitle: "Partner inquiry form",
+    };
+
+const alternates = [
+  { hreflang: "en", href: `${site.url}/partners/` },
+  { hreflang: "es", href: `${site.url}/es/partners/` },
+  { hreflang: "x-default", href: `${site.url}/partners/` },
+];
+---
+<Base
+  title={t.title}
+  description={t.description}
+  crumbs={t.crumbs}
+  lang={lang}
+  alternates={alternates}
+  ogLocale={es ? "es_ES" : "en_US"}
+>
+  <section class="page-hero page-hero--banners">
+    <div class="wrap split partners-hero">
+      <div>
+        <span class="kicker">{t.kicker}</span>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="row">
+          <a class="iga-btn iga-btn--primary" href="#inquiry" data-cta="partners-form">{t.cta}</a>
+        </p>
+        <p class="caption">{t.orEmail} <a href={`mailto:${site.email}`}>{site.email}</a> · {t.otherLang} <a href={t.otherHref}>{t.otherLangLink}</a></p>
+      </div>
+      <div class="card partners-next">
+        <h2>{t.nextTitle}</h2>
+        <ol>
+          {t.next.map((step) => <li>{step}</li>)}
+        </ol>
+        <p class="partners-nopromise">{t.noPromise}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2>{t.proofTitle}</h2>
+        <p>{t.proof}</p>
+      </div>
+      <div class="stats">
+        {stats.map((s, i) => (
+          <div class="stat">
+            <span class="stat__value">{s.value}</span>
+            <span class="stat__label">{t.statLabels[i]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2>{t.typesTitle}</h2>
+        <p>{t.typesLead}</p>
+      </div>
+      <div class="grid grid--3">
+        {t.types.map(([name, text]) => (
+          <div class="card">
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap split">
+      <div>
+        <h2>{t.howTitle}</h2>
+        <p class="lead">{t.howText}</p>
+      </div>
+      <ul class="checks">
+        {t.how.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--banners" id="inquiry">
+    <div class="wrap split partners-form-split">
+      <div>
+        <h2>{t.formTitle}</h2>
+        <p class="lead">{t.formText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p>{t.noPromise}</p>
+        <p class="caption">{t.formNote} <a href={formUrl} target="_blank" rel="noopener">{t.formOpen}</a></p>
+        <p class="caption">{t.otherLang} <a href={t.otherHref}>{t.otherLangLink}</a></p>
+      </div>
+      <div class="partners-form">
+        <iframe
+          src={formUrl}
+          title={t.iframeTitle}
+          loading="lazy"
+          allow="geolocation; microphone; camera; fullscreen"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .partners-hero { align-items: start; }
+  .partners-next { height: auto; }
+  .partners-next ol { margin: 0 0 var(--space-4); padding-left: 1.3em; display: grid; gap: var(--space-3); }
+  .partners-nopromise { font-weight: 600; color: var(--white); }
+  .partners-form-split { align-items: start; }
+  .partners-form { background: #fff; border-radius: var(--radius-md); overflow: hidden; }
+  .partners-form iframe { display: block; width: 100%; height: 1080px; border: 0; }
+  @media (max-width: 899px) {
+    .partners-form iframe { height: 1180px; }
+  }
+</style>
