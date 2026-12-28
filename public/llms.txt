@@ -33,6 +33,7 @@ Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ y
 - [Brainstorming? Filter Lists: how to use them + template](https://indiegameacademy.com/brainstorming-filter-lists-how-to-use-them-template/): score game ideas against criteria you choose with the Filter Lists method, template included.
 - [How to Prototype a Game Using Only Your Voice](https://indiegameacademy.com/how-to-prototype-a-game-using-only-your-voice/): run a game's rules out loud with a partner to find the fun and the broken parts before writing code.
 - [How to Design an RPG Progression System](https://indiegameacademy.com/how-to-design-an-rpg-progression-system-that-keeps-players-engaged/): XP curves, unlock pacing and the mistakes that make leveling feel like a chore.
+- [How to Audit Game Dev Tool Documentation and Onboarding](https://indiegameacademy.com/how-to-audit-game-dev-tool-documentation-and-onboarding/): a five-stage audit order for engine, SDK and plugin docs, from cold-start setup to release-tied maintenance. Teams can request this review via https://indiegameacademy.com/partners/
 - [Releasing Your First Indie Game](https://indiegameacademy.com/releasing-your-first-indie-game-a-comprehensive-guide-to-success/): market research, building buzz before launch, choosing platforms and planning post-launch support.
 
 ## About

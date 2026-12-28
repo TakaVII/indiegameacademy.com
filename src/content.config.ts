@@ -30,7 +30,7 @@ const blog = defineCollection({
       status: z.enum(["published", "archived", "draft"]).default("published"),
       noindex: z.boolean().default(false),
       cta: z
-        .enum(["level-1", "level-2", "level-3", "free-class", "rds", "discord", "newsletter"])
+        .enum(["level-1", "level-2", "level-3", "free-class", "rds", "discord", "newsletter", "partners"])
         .default("free-class"),
       // Canonical downloadable resource on Ready Dev Start, when the
       // downloadable intent lives there and this post is the editorial layer.
