@@ -30,6 +30,8 @@ related: ["indie-game-marketing-strategies", "releasing-your-first-indie-game-a-
 
 Valve cancelled Steam Next Fest February 2027, originally set for February 22 to March 1, 2027, in a [Steamworks announcement on November 30, 2026](https://store.steampowered.com/news/group/4145017/view/696530069632320391), with no replacement event before the June 14 to 21, 2027 edition. A Steam demo Plan B is a self-run visibility schedule that uses Steam's built-in demo store pages, Steam Playtest waves, eligible 2027 themed fests, and targeted creator outreach instead of relying on a single showcase week. On December 18, 2026, Valve also closed the door on broad third-party "replacement Next Fest" demo events on Steam because they hit the same build-review backlog. If your game was scheduled to ship in the first half of 2027, you now face a clear fork: delay launch to catch the June Next Fest, or ship on time with a standalone demo rollout. This guide walks through both options so you can pick the one that fits your runway.
 
+<figure><img src="https://clan.fastly.steamstatic.com/images/37750094/c965321e98726cbf65540305ef4922c10b297a37.png" alt="Steam Next Fest key art with the Steam logo" width="800" height="450" loading="lazy" decoding="async"><figcaption>Steam Next Fest key art. Image: <a href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam</a>.</figcaption></figure>
+
 ## What actually happened to February 2027 Next Fest?
 
 Valve pulled the February 2027 edition because its review queues and Next Fest merchandising could not keep up with the surge of new games and demos. In its November 30, 2026 announcement, Valve named three specific bottlenecks: longer build-review wait times across games, demos, and DLCs; a growing wave of Next Fest participants that requires reworking how games get surfaced; and slower onboarding for new Steam Direct partner signups.
@@ -64,6 +66,8 @@ A rough demo hurts you twice: players bounce in five minutes, and they leave neg
 
 Because a Playtest app lives as a signup box on your base game's store page rather than a separate store page, it goes through a simplified review checklist (capsule images and icons), per Valve's [Steam Playtest documentation](https://partner.steamgames.com/doc/features/playtest), and lets you admit players in controlled waves. You can invite 50 players, patch the top three friction points, invite 200 more, and turn the Playtest off cleanly when your data is solid.
 
+<figure><img src="https://shared.fastly.steamstatic.com/community_assets/images/steamworks_docs/english/invitefriends1.png" alt="Steamworks dashboard showing current Steam Playtest status, participants with access and players waiting" width="787" height="503" loading="lazy" decoding="async"><figcaption>The Steam Playtest status screen in Steamworks, where you grant access in waves. Image: <a href="https://partner.steamgames.com/doc/features/playtest" target="_blank" rel="noopener">Steamworks documentation</a>.</figcaption></figure>
+
 ### 2. Build a separate demo store page and protect your one-shot email
 
 When your build is stable enough for strangers, configure a separate Steam demo store page. Valve's [Demos documentation](https://partner.steamgames.com/doc/store/application/demos) notes three real advantages: demos can collect their own user reviews, appear anywhere a free game can appear (including "New & Trending" plus genre and tag hubs), and link straight back to your base game for wishlists.
@@ -83,6 +87,8 @@ Check whether your game genuinely fits one of the announced first-half 2027 fest
 - **May:** Real-Time Strategy Fest (May 10-17), Mountaineering Fest (May 31-Jun 3)
 
 Do not force a roguelike deckbuilder into Witch Fest just because one card has a hat. If your tags and core loop truly fit, though, a themed fest puts your demo in front of players already hunting for that exact genre. Note how entry works: Valve invites eligible games automatically based on your store tags, and partners usually have six weeks or more to register, per the [Steam Themed Sale Events documentation](https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales). Keep your base game tags accurate and truthful now, or the invitation never arrives.
+
+<figure><img src="https://clan.fastly.steamstatic.com/images//4145017/f886c04c62a7017969cb77ab3de3a9117d67d32f.jpg" alt="Steamworks developer dashboard calendar showing upcoming deadlines, theme sales and seasonal sales" width="1299" height="741" loading="lazy" decoding="async"><figcaption>The Upcoming Deadlines and Dates calendar in the Steamworks dashboard, where theme sales and their registration windows show up. Image: <a href="https://store.steampowered.com/news/group/4145017/view/4031353167279731010" target="_blank" rel="noopener">Steamworks Development</a>.</figcaption></figure>
 
 ### 4. Build your own launch beat with small creators
 

@@ -48,6 +48,12 @@ if you change one, change the other in the same PR.
    so layout does not shift while it loads. Card images are 480x270.
 5. One primary CTA per page section. Sidebars and heroes do not get a
    second competing button.
+6. Equal-height cards are scoped to `.grid > .card`. Never put
+   `height: 100%` on a bare `.card`: the blog author box sits inside the
+   stretched article column, so it grew to the full article height and
+   painted its background over Keep reading and the footer (30 Dec 2026).
+   Cards outside a grid (author box, aside, hero capture) hug their
+   content. `scripts/check-layout.mjs` enforces this.
 
 ## Verification before merging any layout change
 
@@ -128,6 +134,16 @@ flagship exceptions: export from Canva, save under `public/`, and set
 - Copy is sober and plain: no em dashes, no unprovable claims, students
   are never "customers", live classes are never "self-paced". Only
   Willem Delventhal is named as a fixed teacher.
+- Blog articles carry 2 to 4 in-article reference images so the text is
+  never one giant unbroken block: roughly one per major section or every
+  300 to 400 words. Reference images only, taken from the internet and
+  relevant to the section they sit in (official product, store or
+  documentation screenshots and key art first); no designed graphics, no
+  AI images, no stock filler. Each one is a `<figure>` with descriptive
+  alt text, real `width`/`height`, `loading="lazy"`, and a `<figcaption>`
+  crediting and linking the source page. Verify the image URL loads from
+  another origin before publishing; a hotlink-blocked image is a broken
+  article. The hero/OG title card does not count as an in-article image.
 - The RSS feed (`/rss.xml`) is plain XML with no XSLT presentation
   layer: Chrome dropped XSLT support and showed an error instead
   (removed 25 Dec 2026, PR #18). The blog hero links it with a subtle
