@@ -45,6 +45,15 @@ if (hero) {
 check(!/\.blog-hero \.card\s*\{[^}]*height:\s*100%/.test(css),
   "blog hero card must not be height: 100%");
 
+// --- Cards: equal height only as grid items ---
+// A bare .card { height: 100% } stretched the blog author box to the full
+// article column height, painting its background over Keep reading and the
+// footer (30 Dec 2026). Height belongs on .grid > .card only.
+check(!/^\s*\.card\s*\{[^}]*height:\s*100%/m.test(css),
+  "bare .card must not be height: 100%; scope equal height to .grid > .card");
+check(/\.grid > \.card\s*\{[^}]*height:\s*100%/.test(css),
+  "equal-height cards must be scoped as .grid > .card { height: 100% }");
+
 // --- No inline max-width layout styles in blog markup ---
 function* astroFiles(dir) {
   for (const name of readdirSync(dir)) {
