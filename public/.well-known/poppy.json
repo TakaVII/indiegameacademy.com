@@ -1,0 +1,9 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Indie Game Academy",
+    "domain": "indiegameacademy.com",
+    "logo_uri": "https://indiegameacademy.com/brand/iga-crest.png"
+  },
+  "web": {}
+}

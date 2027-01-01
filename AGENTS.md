@@ -110,6 +110,15 @@ the PR and verify the arithmetic instead: container width minus padding,
 column widths and gaps, at 1280 and 1440. Do not claim a visual check you
 did not do.
 
+## Sitemap lastmod and llms.txt
+
+Every sitemap URL carries a real lastmod: blog posts from `updatedAt`
+frontmatter, other pages from `src/data/page-dates.json` (last commit that
+touched the page source). After changing page content, run
+`npm run update:page-dates` and commit the result. `llms.txt` is generated
+at build time by `src/pages/llms.txt.ts` from `src/config.ts` and the blog
+collection; do not re-add a hand-maintained `public/llms.txt`.
+
 ## Blog social cards (OG images)
 
 Every published post gets a generated 1200x630 card at `/og/{slug}.png`

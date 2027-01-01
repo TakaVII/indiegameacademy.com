@@ -8,8 +8,11 @@ const active = campaign
   ? new Date(`${campaign.endsOn}T23:59:59-05:00`).getTime() > Date.now()
   : false;
 ---
+{/* Visual duplicate of the promo bar message and hero CTA (same href):
+    kept out of tab order and the text flow so agents and screen readers
+    read the offer once. Mouse/touch clicks still work. */}
 {campaign && active && (
-  <a class="campaign-pill" href={campaign.href} data-until={campaign.endsOn} data-cta="hero-campaign-pill">
+  <a class="campaign-pill" href={campaign.href} data-until={campaign.endsOn} data-cta="hero-campaign-pill" aria-hidden="true" tabindex="-1">
     <span class="campaign-pill__dot" aria-hidden="true"></span>
     {campaign.pill}
     <span aria-hidden="true">→</span>
