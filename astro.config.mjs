@@ -6,6 +6,9 @@ import fs from "node:fs";
 // 0-second meta refresh and a canonical tag, which search engines treat as a redirect.
 // Old URLs come from the WordPress sitemap (read 2026-11-13). Blog post URLs did not change.
 const games = JSON.parse(fs.readFileSync(new URL("./src/data/games.json", import.meta.url), "utf8"));
+// Real lastmod for non-blog pages, from the last commit that touched each
+// page's source. Regenerate with: npm run update:page-dates
+const pageDates = JSON.parse(fs.readFileSync(new URL("./src/data/page-dates.json", import.meta.url), "utf8"));
 const professors = JSON.parse(fs.readFileSync(new URL("./src/data/professors.json", import.meta.url), "utf8"));
 // Blog lastmod comes from each post's frontmatter (updatedAt), read directly
 // so the content collection stays the single source of truth.
@@ -89,10 +92,13 @@ export default defineConfig({
         !/\/(thanks|gracias)\/?$/.test(page) &&
         !Object.keys(redirects).some((r) => page.replace(/\/$/, "").endsWith(r)) &&
         ![...archivedSlugs].some((slug) => page === `https://indiegameacademy.com/${slug}/`),
-      // Real lastmod for blog posts, from updatedAt in frontmatter.
+      // Real lastmod everywhere: blog posts from updatedAt in frontmatter,
+      // every other page from src/data/page-dates.json (git history).
       serialize: (item) => {
         const post = posts.find((p) => item.url === `https://indiegameacademy.com/${p.slug}/`);
-        if (post?.modified) item.lastmod = new Date(post.modified).toISOString();
+        const path = new URL(item.url).pathname;
+        const modified = post?.modified ?? pageDates[path];
+        if (modified) item.lastmod = new Date(modified).toISOString();
         return item;
       },
     }),

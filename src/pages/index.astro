@@ -38,19 +38,22 @@ const websiteSchema = {
     <FlowField />
     <div class="wrap hero__inner">
       <div class="hero__copy">
+        {/* Definition first in the DOM so agents and screen readers meet what
+            IGA is before the campaign pill; flex order below restores the
+            visual order (pill, kicker, headline, lead). */}
+        <p class="lead">Indie Game Academy is a live, online game dev school. You build a game with a team, launch it, and pitch it at Pitch Night. Classes are live twice a week, taught by devs who ship games.</p>
         <CampaignPill />
         {campaignOn
-          ? <span class="kicker" data-after={campaign!.endsOn} hidden>Welcome, wizard</span>
+          ? <span class="kicker" data-after={campaign!.endsOn} hidden aria-hidden="true">Welcome, wizard</span>
           : <span class="kicker">Welcome, wizard</span>}
         <PongHeroTitle text="Launch a game. Found a studio." />
-        <p class="lead">Indie Game Academy is a live, online game dev school. You build a game with a team, launch it, and pitch it at Pitch Night. Classes are live twice a week, taught by devs who ship games.</p>
         {campaignOn ? (
           <>
             <div class="row" data-until={campaign!.endsOn}>
               <a class="iga-btn iga-btn--primary" href={campaign!.href} data-cta="hero-campaign">{campaign!.cta} →</a>
               <a class="iga-btn iga-btn--ghost" href="/programs/">Explore programs</a>
             </div>
-            <div class="row" data-after={campaign!.endsOn} hidden>
+            <div class="row" data-after={campaign!.endsOn} hidden aria-hidden="true">
               <a class="iga-btn iga-btn--primary" href="/programs/">Explore programs</a>
               <a class="iga-btn iga-btn--ghost" href={links.consultation} target="_blank" rel="noopener">Book a Call with our Headmaster</a>
             </div>
@@ -65,7 +68,7 @@ const websiteSchema = {
         {campaignOn ? (
           <>
             <p class="caption hero__note" data-until={campaign!.endsOn}>{campaign!.note}</p>
-            <p class="caption hero__note" data-after={campaign!.endsOn} hidden>Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{upcoming.public && <> and check out <a href={upcoming.url} target="_blank" rel="noopener">{upcoming.name}</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
+            <p class="caption hero__note" data-after={campaign!.endsOn} hidden aria-hidden="true">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{upcoming.public && <> and check out <a href={upcoming.url} target="_blank" rel="noopener">{upcoming.name}</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
           </>
         ) : (
           <p class="caption hero__note">Between cohorts: meet the <a href="/foundry/">Indie Game Foundry</a>, learn free on <a href={links.readyDevStart} target="_blank" rel="noopener">Ready Dev Start</a>{upcoming.public && <> and check out <a href={upcoming.url} target="_blank" rel="noopener">{upcoming.name}</a></>}, or <a href={links.level3Waitlist} target="_blank" rel="noopener">join the Level 3 waitlist</a>.</p>
@@ -239,6 +242,14 @@ const websiteSchema = {
   @media (min-width: 900px) { .hero__inner { grid-template-columns: 1fr 1fr; gap: 48px; } }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 11em; }
   .hero__note { margin-top: var(--space-3); }
+  .hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero__copy .campaign-pill { order: 1; }
+  .hero__copy .kicker { order: 2; }
+  .hero__copy .pong-hero { order: 3; align-self: stretch; }
+  .hero__copy .lead { order: 4; }
+  .hero__copy .row { order: 5; }
+  .hero__copy .hero__rating { order: 6; }
+  .hero__copy .hero__note { order: 7; }
   .hero__rating { margin: var(--space-4) 0 0; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
   .hero__rating span { color: var(--golden-yellow); }
   .hero__rating a { color: var(--white); }

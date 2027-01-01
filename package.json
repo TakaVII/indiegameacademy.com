@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "migrate": "node scripts/migrate-wp.mjs",
     "astro": "astro",
-    "check:layout": "node scripts/check-layout.mjs"
+    "check:layout": "node scripts/check-layout.mjs",
+    "update:page-dates": "node scripts/update-page-dates.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

@@ -7,19 +7,24 @@ import { promo } from "../config";
 const expired = promo ? new Date(`${promo.endsOn}T23:59:59-05:00`).getTime() < Date.now() : true;
 ---
 {promo && !expired && (
-  <div class="promo-bar" data-until={promo.endsOn}>
+  <aside class="promo-bar" aria-label="Announcement" data-until={promo.endsOn}>
     <div class="wrap promo-bar__in">
       <p>{promo.text}</p>
       <a href={promo.href} data-cta="promo-bar">{promo.cta} <span aria-hidden="true">→</span></a>
     </div>
-  </div>
+  </aside>
 )}
 <script is:inline>
   (function () {
     var end = function (d) { return new Date(d + "T23:59:59-05:00").getTime(); };
     var now = Date.now();
-    document.querySelectorAll("[data-until]").forEach(function (el) { if (now > end(el.getAttribute("data-until"))) el.hidden = true; });
-    document.querySelectorAll("[data-after]").forEach(function (el) { el.hidden = now <= end(el.getAttribute("data-after")); });
+    // Keep aria-hidden in sync with hidden so dated duplicates (the variant
+    // that is not showing) stay out of the accessibility/text flow too.
+    var sync = function (el) { if (el.hidden) el.setAttribute("aria-hidden", "true"); else el.removeAttribute("aria-hidden"); };
+    // data-until: only ever hide (some, like the campaign pill, are
+    // aria-hidden on purpose while visible; never strip that).
+    document.querySelectorAll("[data-until]").forEach(function (el) { if (now > end(el.getAttribute("data-until"))) { el.hidden = true; el.setAttribute("aria-hidden", "true"); } });
+    document.querySelectorAll("[data-after]").forEach(function (el) { el.hidden = now <= end(el.getAttribute("data-after")); sync(el); });
   })();
 </script>
 <style>

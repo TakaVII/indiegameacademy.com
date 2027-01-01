@@ -116,6 +116,32 @@ const t = es
       iframeTitle: "Partner inquiry form",
     };
 
+// Service schema for agents/search: the five real inquiry types (the
+// "Other" card is a form catch-all, not a service). No prices, by design.
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: t.title,
+  description: t.description,
+  url: `${site.url}${es ? "/es/partners/" : "/partners/"}`,
+  inLanguage: lang,
+  provider: {
+    "@type": "EducationalOrganization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    email: site.email,
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: t.typesTitle,
+    itemListElement: t.types.slice(0, 5).map(([name, text]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, description: text },
+    })),
+  },
+};
+
 const alternates = [
   { hreflang: "en", href: `${site.url}/partners/` },
   { hreflang: "es", href: `${site.url}/es/partners/` },
@@ -129,6 +155,7 @@ const alternates = [
   lang={lang}
   alternates={alternates}
   ogLocale={es ? "es_ES" : "en_US"}
+  schema={serviceSchema}
 >
   <section class="page-hero page-hero--banners partners-hero-section">
     <div class="wrap split partners-hero">

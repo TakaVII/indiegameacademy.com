@@ -41,7 +41,7 @@ const isActive = (href: string) => href !== "/" && path.startsWith(href);
       {campaignOn ? (
         <>
           <a class="iga-btn iga-btn--primary iga-btn--small" href={campaign!.href} data-until={campaign!.endsOn} data-cta="header-campaign">Join Level 2</a>
-          <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/" data-after={campaign!.endsOn} hidden>Explore programs</a>
+          <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/" data-after={campaign!.endsOn} hidden aria-hidden="true">Explore programs</a>
         </>
       ) : (
         <a class="iga-btn iga-btn--primary iga-btn--small" href="/programs/">Explore programs</a>
