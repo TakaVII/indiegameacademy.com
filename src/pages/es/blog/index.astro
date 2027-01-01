@@ -1,0 +1,66 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { CATEGORIES_ES, getAuthor, getPublishedPostsEs } from "../../../lib/blog";
+import PostCard from "../../../components/blog/PostCard.astro";
+import NewsletterCard from "../../../components/blog/NewsletterCard.astro";
+
+const posts = await getPublishedPostsEs();
+const authorNames = new Map<string, string>();
+for (const p of posts) authorNames.set(p.id, (await getAuthor(p)).data.name);
+const categories = Object.entries(CATEGORIES_ES).filter(([slug]) => posts.some((p) => p.data.category === slug));
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Blog de Indie Game Academy en español",
+  inLanguage: "es",
+  url: "https://indiegameacademy.com/es/blog/",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.data.title, url: `https://indiegameacademy.com/es/${p.id}/` })),
+  },
+};
+---
+<Base
+  title="Blog en español: guías de desarrollo de videojuegos"
+  description="Guías en español de Indie Game Academy sobre diseño, producción y lanzamiento de videojuegos indie, escritas por profesores y alumnos."
+  lang="es"
+  ogLocale="es_419"
+  alternates={[
+    { hreflang: "en", href: "https://indiegameacademy.com/blog/" },
+    { hreflang: "es", href: "https://indiegameacademy.com/es/blog/" },
+    { hreflang: "x-default", href: "https://indiegameacademy.com/blog/" },
+  ]}
+  crumbs={[{ label: "Español", href: "/es/" }, { label: "Blog" }]}
+  schema={schema}
+>
+  <section class="blog-hero">
+    <div class="wrap blog-hero__grid">
+      <div>
+        <span class="kicker">El blog de IGA en español</span>
+        <h1>Guías de desarrollo de videojuegos, escritas por gente que publica juegos</h1>
+        <p class="lead">
+          Nuestros profesores y alumnos escriben aquí sobre diseño, prototipado, producción y lanzamiento.
+          Las plantillas y herramientas viven en <a href="https://readydevstart.indiegameacademy.com/es/" target="_blank" rel="noopener">Ready Dev Start en español</a>, nuestra biblioteca gratuita.
+          El archivo completo está en <a href="/blog/" hreflang="en" lang="en">el blog en inglés</a>.
+        </p>
+        <div class="blog-hero__topics">
+          {categories.map(([slug, label]) => <a class="chip" href={`#${slug}`}>{label}</a>)}
+        </div>
+      </div>
+      <NewsletterCard id="email-blog-index-es" lang="es" />
+    </div>
+  </section>
+  <section class="section--tight" style="padding-bottom:var(--space-16)">
+    <div class="wrap">
+      <h2>Artículos en español</h2>
+      {categories.map(([slug, label]) => (
+        <div data-category-group={slug}>
+          <h3 id={slug} style="margin-top:var(--space-8)">{label}</h3>
+          <div class="grid grid--3">
+            {posts.filter((p) => p.data.category === slug).map((p) => <PostCard post={p} authorName={authorNames.get(p.id)} lang="es" />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

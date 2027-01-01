@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getPublishedPosts } from "../lib/blog";
+import { getPublishedPosts, getPublishedPostsEs } from "../lib/blog";
 import { links, programs, site, stats } from "../config";
 import { foundryGames } from "../data/foundry";
 
@@ -9,6 +9,7 @@ import { foundryGames } from "../data/foundry";
 // published post appears here on the next build with no manual step.
 export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
+  const postsEs = await getPublishedPostsEs();
   const { level1: l1, level2: l2, level3: l3 } = programs;
   const saleOn =
     new Date(`${l2.saleEnds}T23:59:59-05:00`).getTime() > Date.now();
@@ -20,6 +21,10 @@ export const GET: APIRoute = async () => {
       (p) =>
         `- [${p.data.title}](${site.url}/${p.id}/): ${p.data.description} (updated ${p.data.updatedAt.toISOString().slice(0, 10)})`,
     )
+    .join("\n");
+
+  const blogLinesEs = postsEs
+    .map((p) => `- [${p.data.title}](${site.url}/es/${p.id}/): ${p.data.description} (actualizado ${p.data.updatedAt.toISOString().slice(0, 10)})`)
     .join("\n");
 
   const foundryLine = foundryGames
@@ -64,6 +69,11 @@ Professors rotate every cohort by specialty. Headmaster Willem Delventhal (10+ y
 ## Blog: all published posts
 
 ${blogLines}
+
+## Blog en español
+
+- [Blog en español](${site.url}/es/blog/): guías en español de Indie Game Academy.
+${blogLinesEs}
 
 ## About
 
