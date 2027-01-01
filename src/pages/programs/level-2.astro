@@ -30,12 +30,12 @@ const courseSchema = {
 const steps = links.level2Deposit ? [
   { t: `Reserve your seat with ${l2.deposit}`, d: "Pay just $99 today to reserve your seat in the January cohort." },
   { t: "Register", d: "Then register in the Level 2 registration form (it opens in a new tab, below). We will email you the details." },
-  { t: "Pay the rest with us", d: `The remaining balance is due after signup. We contact you to settle it. The ${l2.saleLabel} of ${l2.salePrice} holds until ${l2.saleEndsText}; after that, Level 2 is ${l2.price}.` },
+  { t: "Pay the rest with us", d: `The remaining balance is due after signup. We contact you to settle it. Level 2 is ${l2.price}.` },
   { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price, or withdraw before the first class for a full refund.` },
 ] : [
   { t: "Register", d: "Fill in the Level 2 registration form. It takes a few minutes." },
   { t: `Hold your spot with ${l2.deposit}`, d: "We email you a secure link to pay the deposit that saves your seat." },
-  { t: "Pay the rest with us", d: `We contact you to settle the balance. The ${l2.saleLabel} of ${l2.salePrice} holds until ${l2.saleEndsText}; after that, Level 2 is ${l2.price}.` },
+  { t: "Pay the rest with us", d: `We contact you to settle the balance. Level 2 is ${l2.price}.` },
   { t: "Want a scholarship?", d: `Ask for one in the registration form. Scholarships are a lottery (1 in 5), drawn 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price, or withdraw before the first class for a full refund.` },
 ];
 // Visible FAQ (also emitted as FAQPage schema; keep the two in sync).
@@ -51,7 +51,7 @@ const faqs = [
   { q: "How big is the cohort?",
     a: "Small enough to get help in class. There is no fixed cap on seats, and cohorts normally run at about 40 students at most, so you can ask questions, share your screen and get unstuck live." },
   { q: "How much does Level 2 cost, and how does the $99 work?",
-    a: `Level 2 is ${l2.price}, with a Christmas Discount of ${l2.salePrice} until December 31. You do not pay it all now: ${l2.deposit} holds your spot in the January cohort, then you register, and the remaining balance is due after signup. We contact you to settle it.` },
+    a: `Level 2 is ${l2.price}. You do not pay it all now: ${l2.deposit} holds your spot in the January cohort, then you register, and the remaining balance is due after signup. We contact you to settle it.` },
   { q: "How do scholarships work?",
     a: `Ask for a scholarship in the registration form when you sign up. Scholarships are a lottery: 1 in 5 applicants is drawn, 1 to 2 weeks before the first class. If you are drawn, Level 2 costs ${l2.scholarshipPrice}. If you are not drawn, you pay the full price. You can also withdraw before the first class for a full refund.` },
   { q: "Can I buy Level 2 as a gift?",
@@ -64,7 +64,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 ---
-<Base title="Level 2: Explore, build a 3D platformer in Unreal" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-level2.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
+<Base title="Level 2: Explore, build a 3D platformer in Unreal" description={`Live online Level 2 starts January 19, 2027: build a 3D platformer in Unreal Engine in 4 weeks, Tue + Thu 6:30–8:30pm EST. ${saleOn ? `${l2.salePrice} until ${l2.saleEndsText}, then ` : ""}${l2.price}.`} image="/brand/og-programs.png" imageAlt="Level 2 is here: make a 3D platformer in Unreal Engine at Indie Game Academy. Starts Jan 19, Tue + Thu 6:30–8:30pm EST, 4 weeks." crumbs={[{ label: "Programs", href: "/programs/" }, { label: "Level 2: Explore" }]} schema={[courseSchema, faqSchema]}>
   <section class="page-hero page-hero--banners">
     <div class="wrap split">
       <div>
