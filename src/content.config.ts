@@ -5,9 +5,7 @@ import { z } from "astro/zod";
 // Blog posts live at the site root (/{slug}/), exactly where WordPress had
 // them. The file name is the slug and the slug is the URL: never rename a
 // file without adding a redirect in astro.config.mjs.
-const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z
+const blogSchema = z
     .object({
       title: z.string().min(10).max(110),
       // Card text and editorial summary, written by hand, never an excerpt.
@@ -48,7 +46,19 @@ const blog = defineCollection({
     })
     .refine((d) => !d.heroImage || Boolean(d.heroAlt), {
       message: "heroImage requires heroAlt",
-    }),
+    });
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: blogSchema,
+});
+
+// Spanish blog: same schema plus translationOf (the English slug), so
+// hreflang pairs are data, not guesswork. Articles live at /es/{slug}/,
+// index at /es/blog/.
+const blogEs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog-es" }),
+  schema: blogSchema.extend({ translationOf: z.string().optional() }),
 });
 
 const authors = defineCollection({
@@ -63,4 +73,4 @@ const authors = defineCollection({
   }),
 });
 
-export const collections = { blog, authors };
+export const collections = { blog, blogEs, authors };

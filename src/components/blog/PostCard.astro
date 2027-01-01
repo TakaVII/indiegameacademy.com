@@ -1,17 +1,18 @@
 ---
-import { CATEGORIES, LEVEL_LABELS, fmtDateShort, postUrl, type Post } from "../../lib/blog";
-interface Props { post: Post; authorName?: string }
-const { post, authorName } = Astro.props;
-const level = LEVEL_LABELS[post.data.level];
+import { CATEGORIES, CATEGORIES_ES, LEVEL_LABELS, LEVEL_LABELS_ES, fmtDateShort, fmtDateShortEs, postUrl, postUrlEs, type AnyPost, type PostEs } from "../../lib/blog";
+interface Props { post: AnyPost; authorName?: string; lang?: "en" | "es" }
+const { post, authorName, lang = "en" } = Astro.props;
+const es = lang === "es";
+const level = (es ? LEVEL_LABELS_ES : LEVEL_LABELS)[post.data.level];
 ---
-<a class="game-card" href={postUrl(post)} data-category={post.data.category}>
+<a class="game-card" href={es ? postUrlEs(post as PostEs) : postUrl(post as never)} data-category={post.data.category}>
   {post.data.heroImage
     ? <img src={post.data.heroImage} alt={post.data.heroAlt} loading="lazy" width="480" height="270" />
     : <img src="/brand/house-banners.jpg" alt="" loading="lazy" width="480" height="270" />}
   <div class="game-card__body">
-    <span class="game-card__genres">{CATEGORIES[post.data.category]} · {fmtDateShort(post.data.publishedAt)}{level ? ` · ${level}` : ""}</span>
+    <span class="game-card__genres">{(es ? CATEGORIES_ES : CATEGORIES)[post.data.category]} · {(es ? fmtDateShortEs : fmtDateShort)(post.data.publishedAt)}{level ? ` · ${level}` : ""}</span>
     <span class="game-card__title">{post.data.title}</span>
     <span class="muted" style="font-size:14px">{post.data.description}</span>
-    {authorName && <span class="muted" style="font-size:13px">By {authorName}</span>}
+    {authorName && <span class="muted" style="font-size:13px">{es ? "Por" : "By"} {authorName}</span>}
   </div>
 </a>

@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getAuthor, getPublishedPostsEs } from "../../lib/blog";
+import PostCard from "../../components/blog/PostCard.astro";
+
+const posts = (await getPublishedPostsEs()).slice(0, 3);
+const authorNames = new Map<string, string>();
+for (const p of posts) authorNames.set(p.id, (await getAuthor(p)).data.name);
+---
+<Base
+  title="Indie Game Academy en español"
+  description="Blog en español, página para organizaciones y recursos gratuitos de Indie Game Academy para desarrolladores de videojuegos indie."
+  lang="es"
+  ogLocale="es_419"
+  alternates={[
+    { hreflang: "en", href: "https://indiegameacademy.com/" },
+    { hreflang: "es", href: "https://indiegameacademy.com/es/" },
+    { hreflang: "x-default", href: "https://indiegameacademy.com/" },
+  ]}
+  crumbs={[{ label: "Español" }]}
+>
+  <section class="section--tight">
+    <div class="wrap">
+      <span class="kicker">Indie Game Academy en español</span>
+      <h1 style="font-size:clamp(32px,5vw,52px);margin-top:var(--space-4)">Aprende a publicar tu videojuego indie</h1>
+      <p class="lead">Guías en español de nuestros profesores y alumnos, recursos gratuitos y una vía directa para organizaciones que trabajan con desarrolladores de videojuegos.</p>
+      <div class="row" style="margin-top:var(--space-6)">
+        <a class="iga-btn iga-btn--primary" href="/es/blog/">Leer el blog en español</a>
+        <a class="iga-btn iga-btn--ghost" href="/es/partners/">Para organizaciones</a>
+        <a class="iga-btn iga-btn--ghost" href="https://readydevstart.indiegameacademy.com/es/" target="_blank" rel="noopener">Ready Dev Start en español</a>
+      </div>
+    </div>
+  </section>
+  {posts.length > 0 && (
+    <section class="section--tight" style="padding-bottom:var(--space-16)">
+      <div class="wrap">
+        <h2>Últimos artículos</h2>
+        <div class="grid grid--3">
+          {posts.map((p) => <PostCard post={p} authorName={authorNames.get(p.id)} lang="es" />)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -2,9 +2,9 @@
 // One primary CTA per post, chosen in frontmatter. Dates and prices always
 // come from src/config.ts so they cannot go stale inside a post.
 import { links, programs } from "../../config";
-import type { Post } from "../../lib/blog";
-interface Props { post: Post }
-const { post } = Astro.props;
+import type { AnyPost } from "../../lib/blog";
+interface Props { post: AnyPost; lang?: "en" | "es" }
+const { post, lang = "en" } = Astro.props;
 const kind = post.data.cta;
 const ctas: Record<string, { head: string; text: string; label: string; href: string }> = {
   "level-1": {
@@ -43,11 +43,13 @@ const ctas: Record<string, { head: string; text: string; label: string; href: st
     label: "Join the Discord", href: links.discord,
   },
 };
-const cta = ctas[kind];
+const cta = lang === "es" && kind === "partners"
+  ? { head: "¿Quieres esta auditoría para tu herramienta?", text: "Revisamos la documentación y el onboarding de herramientas y plataformas de desarrollo de videojuegos, empezando por la primera hora de un desarrollador nuevo en tu producto.", label: "Trabaja con nosotros", href: "/es/partners/" }
+  : ctas[kind];
 ---
 {cta && (
   <aside class="card">
-    <span class="kicker">Next step</span>
+    <span class="kicker">{lang === "es" ? "Siguiente paso" : "Next step"}</span>
     <h2>{cta.head}</h2>
     <p>{cta.text}</p>
     <div class="card__foot row">

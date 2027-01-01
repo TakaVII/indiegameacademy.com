@@ -1,0 +1,119 @@
+---
+// Spanish blog articles live at /es/{slug}/ (localized slug, SEO/GEO/AEO),
+// index at /es/blog/. translationOf in frontmatter pairs each article with
+// its English original for hreflang.
+import Base from "../../layouts/Base.astro";
+import { getCollection, getEntry, render } from "astro:content";
+import { CATEGORIES_ES, LEVEL_LABELS_ES, getAuthor, wordCount } from "../../lib/blog";
+import { ogImageForPost } from "../../lib/og";
+import Byline from "../../components/blog/Byline.astro";
+import CtaCard from "../../components/blog/CtaCard.astro";
+import Faq from "../../components/blog/Faq.astro";
+import NewsletterCard from "../../components/blog/NewsletterCard.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blogEs", ({ data }) => data.status !== "draft");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const author = await getAuthor(post);
+const og = ogImageForPost(post, "es");
+const ogAlt = og.generated ? `Tarjeta de título: ${post.data.title}. Indie Game Academy.` : post.data.heroAlt ?? post.data.title;
+const published = post.data.publishedAt.toISOString().slice(0, 10);
+const modified = post.data.updatedAt.toISOString().slice(0, 10);
+const level = LEVEL_LABELS_ES[post.data.level];
+const enUrl = post.data.translationOf ? `https://indiegameacademy.com/${post.data.translationOf}/` : undefined;
+const esUrl = `https://indiegameacademy.com/es/${post.id}/`;
+const alternates = enUrl
+  ? [
+      { hreflang: "en", href: enUrl },
+      { hreflang: "es", href: esUrl },
+      { hreflang: "x-default", href: enUrl },
+    ]
+  : undefined;
+const schema: object[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    description: post.data.metaDescription ?? post.data.description,
+    inLanguage: "es",
+    articleSection: CATEGORIES_ES[post.data.category],
+    keywords: post.data.tags.join(", "),
+    wordCount: wordCount(post),
+    datePublished: published,
+    dateModified: modified,
+    mainEntityOfPage: esUrl,
+    image: { "@type": "ImageObject", url: `https://indiegameacademy.com${og.src}`, ...(og.width ? { width: og.width } : {}), ...(og.height ? { height: og.height } : {}) },
+    author: author.data.isOrganization
+      ? { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: author.data.name }
+      : { "@type": "Person", name: author.data.name, url: `https://indiegameacademy.com/authors/${author.id}/`, jobTitle: author.data.role, ...(author.data.sameAs.length ? { sameAs: author.data.sameAs } : {}) },
+    publisher: { "@type": "EducationalOrganization", "@id": "https://indiegameacademy.com/#organization", name: "Indie Game Academy", logo: { "@type": "ImageObject", url: "https://indiegameacademy.com/brand/iga-crest.png" } },
+  },
+];
+if (post.data.faq.length) {
+  schema.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "es",
+    mainEntity: post.data.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+  });
+}
+const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+---
+<Base
+  title={post.data.metaTitle ?? post.data.title}
+  description={post.data.metaDescription ?? post.data.description}
+  image={og.src}
+  imageAlt={ogAlt}
+  imageWidth={og.width}
+  imageHeight={og.height}
+  type="article"
+  lang="es"
+  ogLocale="es_419"
+  alternates={alternates}
+  noindex={post.data.noindex}
+  publishedTime={published}
+  modifiedTime={modified}
+  articleSection={CATEGORIES_ES[post.data.category]}
+  tags={post.data.tags}
+  crumbs={[{ label: "Blog en español", href: "/es/blog/" }, { label: CATEGORIES_ES[post.data.category], href: `/es/blog/#${post.data.category}` }, { label: post.data.title }]}
+  schema={schema}
+>
+  <article class="section--tight">
+    <div class="wrap">
+     <div class="article-layout">
+      <div class="article-main">
+      <header class="article-header">
+        <span class="post-meta">
+          <a class="chip" href={`/es/blog/#${post.data.category}`}>{CATEGORIES_ES[post.data.category]}</a>
+          {level && <span class="chip">{level}</span>}
+          {enUrl && <a class="chip" href={enUrl} hreflang="en" lang="en">Read in English</a>}
+        </span>
+        <h1 style="font-size:clamp(32px,5vw,52px);margin-top:var(--space-4)">{post.data.title}</h1>
+        <Byline post={post} author={author} lang="es" />
+      </header>
+      {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.heroAlt} width={post.data.heroWidth ?? 960} height={post.data.heroHeight ?? 540} fetchpriority="high" decoding="async" class="article-hero" />}
+      <div class="prose"><Content /></div>
+      <Faq faq={post.data.faq} lang="es" />
+      {!author.data.isOrganization && (
+        <aside class="card author-box article-author">
+          <span class="byline__avatar" aria-hidden="true">{initials}</span>
+          <div>
+            <span class="kicker">Sobre el autor</span>
+            <h2 style="font-size:22px">{author.data.name}</h2>
+            <p>{author.data.bio}</p>
+            <p><a href={`/authors/${author.id}/`}>Más de {author.data.name.split(" ")[0]} (en inglés)</a></p>
+          </div>
+        </aside>
+      )}
+      </div>
+      <div class="article-aside">
+        {post.data.cta !== "newsletter" && <CtaCard post={post} lang="es" />}
+        <NewsletterCard id={`email-post-es-${post.id}`} lang="es" />
+      </div>
+     </div>
+    </div>
+  </article>
+</Base>

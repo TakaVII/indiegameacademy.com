@@ -2,15 +2,16 @@
 // Inline email capture. The promise matches what the list actually sends
 // today: free class, cohort and Pitch Night invites, a few emails a month.
 import Signup from "../Signup.astro";
-interface Props { id: string; more?: boolean }
-const { id, more = false } = Astro.props;
+interface Props { id: string; more?: boolean; lang?: "en" | "es" }
+const { id, more = false, lang = "en" } = Astro.props;
+const es = lang === "es";
 ---
 <aside class="card">
-  <span class="kicker">Stay in the loop</span>
-  <h2>Get the next free class invite</h2>
-  <p>One email when a free class, a new cohort or Pitch Night is coming. No weekly newsletter, no spam. Unsubscribe anytime.</p>
-  <Signup id={id} label="Email me" />
-  <p class="caption">We send a few emails a month at most.</p>
+  <span class="kicker">{es ? "Mantente al día" : "Stay in the loop"}</span>
+  <h2>{es ? "Recibe la invitación a la próxima clase gratuita" : "Get the next free class invite"}</h2>
+  <p>{es ? "Un correo cuando haya una clase gratuita, una nueva cohorte o Pitch Night. Sin boletín semanal ni spam. Cancela cuando quieras." : "One email when a free class, a new cohort or Pitch Night is coming. No weekly newsletter, no spam. Unsubscribe anytime."}</p>
+  <Signup id={id} label={es ? "Avísame por correo" : "Email me"} />
+  <p class="caption">{es ? "Enviamos unos pocos correos al mes como máximo." : "We send a few emails a month at most."}</p>
   {more && (
     <p class="card__more">
       New here? <a href="/free-class/">Start with a free class</a>, or grab the

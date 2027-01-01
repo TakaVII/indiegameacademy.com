@@ -22,6 +22,14 @@ const posts = fs.readdirSync(blogDir)
     return { slug: f.replace(/\.md$/, ""), modified: updated, archived };
   });
 const archivedSlugs = new Set(posts.filter((p) => p.archived).map((p) => p.slug));
+// Spanish blog posts: /es/{slug}/, lastmod from updatedAt like English posts.
+const blogEsDir = new URL("./src/content/blog-es/", import.meta.url);
+const postsEs = fs.existsSync(blogEsDir)
+  ? fs.readdirSync(blogEsDir).filter((f) => f.endsWith(".md")).map((f) => {
+      const fm = fs.readFileSync(new URL(f, blogEsDir), "utf8").split("---")[1] ?? "";
+      return { slug: f.replace(/\.md$/, ""), modified: fm.match(/^updatedAt:\s*(\S+)/m)?.[1] };
+    })
+  : [];
 
 const redirects = {
   // Programs
@@ -95,7 +103,8 @@ export default defineConfig({
       // Real lastmod everywhere: blog posts from updatedAt in frontmatter,
       // every other page from src/data/page-dates.json (git history).
       serialize: (item) => {
-        const post = posts.find((p) => item.url === `https://indiegameacademy.com/${p.slug}/`);
+        const post = posts.find((p) => item.url === `https://indiegameacademy.com/${p.slug}/`)
+          ?? postsEs.find((p) => item.url === `https://indiegameacademy.com/es/${p.slug}/`);
         const path = new URL(item.url).pathname;
         const modified = post?.modified ?? pageDates[path];
         if (modified) item.lastmod = new Date(modified).toISOString();

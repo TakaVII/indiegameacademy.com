@@ -30,7 +30,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { CATEGORIES, type Post } from "./blog";
+import { CATEGORIES, CATEGORIES_ES, type AnyPost } from "./blog";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -44,7 +44,7 @@ const WHITE = "#ffffff"; // --white
 // One accent per category, all from the global.css token set. The accent
 // paints the top bar and the corner circle; the category label stays gold
 // and the headline stays white, per the Fase 2 colour discipline.
-const CATEGORY_ACCENTS: Record<Post["data"]["category"], string> = {
+const CATEGORY_ACCENTS: Record<AnyPost["data"]["category"], string> = {
   "game-design": GOLD, // --golden-yellow
   production: "#6657ea", // --academy-purple
   career: LIGHT_BLUE, // --light-blue
@@ -53,7 +53,7 @@ const CATEGORY_ACCENTS: Record<Post["data"]["category"], string> = {
   industry: "#ecece9", // --pale-gray
 };
 
-export const ogCardUrl = (post: Post) => `/og/${post.id}.png`;
+export const ogCardUrl = (post: AnyPost) => `/og/${post.id}.png`;
 
 export interface OgImageChoice {
   src: string;
@@ -63,7 +63,7 @@ export interface OgImageChoice {
 }
 
 /** A hero that feeds can show as-is: wide enough, near 1.91:1. */
-function heroIsSocialReady(post: Post): boolean {
+function heroIsSocialReady(post: AnyPost): boolean {
   const { heroImage, heroWidth, heroHeight } = post.data;
   if (!heroImage || !heroWidth || !heroHeight) return false;
   // The old code-made title cards are replaced by the generated system.
@@ -72,12 +72,12 @@ function heroIsSocialReady(post: Post): boolean {
   return heroWidth >= 1200 && ratio >= 1.65 && ratio <= 2.05;
 }
 
-export function ogImageForPost(post: Post): OgImageChoice {
+export function ogImageForPost(post: AnyPost, lang: "en" | "es" = "en"): OgImageChoice {
   if (post.data.ogImage) {
     return { src: post.data.ogImage, width: post.data.heroWidth, height: post.data.heroHeight, generated: false };
   }
   if (post.data.status === "published" && !heroIsSocialReady(post)) {
-    return { src: ogCardUrl(post), width: OG_WIDTH, height: OG_HEIGHT, generated: true };
+    return { src: lang === "es" ? `/og/es/${post.id}.png` : ogCardUrl(post), width: OG_WIDTH, height: OG_HEIGHT, generated: true };
   }
   return {
     src: post.data.heroImage ?? "/brand/og-default.png",
@@ -124,11 +124,11 @@ function titleFontSize(title: string): number {
   return 48;
 }
 
-export async function renderOgCard(post: Post, authorName: string, authorIsOrganization: boolean): Promise<Buffer> {
+export async function renderOgCard(post: AnyPost, authorName: string, authorIsOrganization: boolean, lang: "en" | "es" = "en"): Promise<Buffer> {
   const { fonts, crest } = loadAssets();
   const accent = CATEGORY_ACCENTS[post.data.category];
-  const category = CATEGORIES[post.data.category].toUpperCase();
-  const byline = authorIsOrganization ? "Indie Game Academy" : `By ${authorName}`;
+  const category = (lang === "es" ? CATEGORIES_ES : CATEGORIES)[post.data.category].toUpperCase();
+  const byline = authorIsOrganization ? "Indie Game Academy" : `${lang === "es" ? "Por" : "By"} ${authorName}`;
 
   const tree = el(
     "div",

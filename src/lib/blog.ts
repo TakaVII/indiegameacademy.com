@@ -1,6 +1,8 @@
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 
 export type Post = CollectionEntry<"blog">;
+export type PostEs = CollectionEntry<"blogEs">;
+export type AnyPost = Post | PostEs;
 export type Author = CollectionEntry<"authors">;
 
 export const CATEGORIES: Record<Post["data"]["category"], string> = {
@@ -20,24 +22,48 @@ export const LEVEL_LABELS: Record<string, string> = {
 };
 
 export const postUrl = (post: Post) => `/${post.id}/`;
+export const postUrlEs = (post: PostEs) => `/es/${post.id}/`;
+
+export const CATEGORIES_ES: Record<Post["data"]["category"], string> = {
+  "game-design": "Diseño de videojuegos",
+  production: "Producción",
+  career: "Carrera",
+  marketing: "Marketing",
+  community: "Comunidad",
+  industry: "Industria",
+};
+export const LEVEL_LABELS_ES: Record<string, string> = {
+  beginner: "Para principiantes",
+  intermediate: "",
+  advanced: "Para desarrolladores en activo",
+  all: "",
+};
+export async function getPublishedPostsEs(): Promise<PostEs[]> {
+  const posts = await getCollection("blogEs", ({ data }) => data.status === "published" && !data.noindex);
+  return posts.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+}
+export const fmtDateEs = (d: Date) =>
+  d.toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+export const fmtDateShortEs = (d: Date) =>
+  d.toLocaleDateString("es-ES", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 
 export async function getPublishedPosts(): Promise<Post[]> {
   const posts = await getCollection("blog", ({ data }) => data.status === "published" && !data.noindex);
   return posts.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 }
 
-export async function getAuthor(post: Post): Promise<Author> {
+export async function getAuthor(post: AnyPost): Promise<Author> {
   const author = await getEntry(post.data.author);
   if (!author) throw new Error(`Unknown author for ${post.id}`);
   return author;
 }
 
-export function readingMinutes(post: Post): number {
+export function readingMinutes(post: AnyPost): number {
   const words = (post.body ?? "").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 
-export function wordCount(post: Post): number {
+export function wordCount(post: AnyPost): number {
   return (post.body ?? "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 }
 

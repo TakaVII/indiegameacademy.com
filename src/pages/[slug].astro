@@ -23,6 +23,12 @@ const related = relatedPosts(post, all, 3);
 const authorNames = new Map<string, string>();
 for (const p of related) authorNames.set(p.id, (await getAuthor(p)).data.name);
 const archived = post.data.status === "archived";
+const esTranslation = (await getCollection("blogEs", ({ data }) => data.status === "published" && data.translationOf === post.id))[0];
+const alternates = esTranslation ? [
+  { hreflang: "en", href: `https://indiegameacademy.com/${post.id}/` },
+  { hreflang: "es", href: `https://indiegameacademy.com/es/${esTranslation.id}/` },
+  { hreflang: "x-default", href: `https://indiegameacademy.com/${post.id}/` },
+] : undefined;
 // Social image: explicit ogImage, else a social-ready hero, else the
 // generated card at /og/{slug}.png. Rules in src/lib/og.ts.
 const og = ogImageForPost(post);
@@ -96,6 +102,7 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
   articleSection={CATEGORIES[post.data.category]}
   tags={post.data.tags}
   rss
+  alternates={alternates}
   crumbs={[{ label: "Blog", href: "/blog/" }, { label: CATEGORIES[post.data.category], href: `/blog/#${post.data.category}` }, { label: post.data.title }]}
   schema={schema}
 >
@@ -107,6 +114,7 @@ const initials = author.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("
         <span class="post-meta">
           <a class="chip" href={`/blog/#${post.data.category}`}>{CATEGORIES[post.data.category]}</a>
           {level && <span class="chip">{level}</span>}
+          {esTranslation && <a class="chip" href={`/es/${esTranslation.id}/`} hreflang="es" lang="es">Leer en español</a>}
         </span>
         <h1 style="font-size:clamp(32px,5vw,52px);margin-top:var(--space-4)">{post.data.title}</h1>
         <Byline post={post} author={author} />
