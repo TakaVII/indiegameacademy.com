@@ -107,11 +107,11 @@ export const programs = {
 // Site-wide promo bar above the header. Hidden automatically after endsOn (end of day, EST). Set to null for none.
 export const promo: { id: string; text: string; cta: string; href: string; endsOn: string } | null = {
   id: "l2-jan-2027",
-  text: "Level 2 starts January 19: build a 3D platformer in Unreal. Christmas Discount $449 until December 31.",
+  text: "Level 2 starts January 19: build a 3D platformer in Unreal. $599, hold your spot with $99.",
   cta: "See Level 2",
   href: "/programs/level-2/",
-  // The $449 price ends Dec 31, so the bar turns itself off then (build check + client script in PromoBar).
-  endsOn: "2026-12-31",
+  // Runs until the cohort starts (build check + client script in PromoBar).
+  endsOn: "2027-01-19",
 };
 
 // Homepage hero campaign module (announcement pill + primary CTA). Swap or null this
@@ -120,11 +120,11 @@ export const promo: { id: string; text: string; cta: string; href: string; endsO
 export const campaign: {
   pill: string; href: string; cta: string; note: string; endsOn: string;
 } | null = {
-  pill: "Level 2 starts Jan 19 · Christmas Discount $449 until Dec 31",
+  pill: "Level 2 starts Jan 19 · $599, hold your spot with $99",
   href: "/programs/level-2/",
   cta: "Reserve your seat in Level 2",
-  note: "Level 2: Explore · 4 weeks live, Tue + Thu 6:30–8:30pm EST · $449 until Dec 31, hold your spot with $99.",
-  endsOn: "2026-12-31",
+  note: "Level 2: Explore · 4 weeks live, Tue + Thu 6:30–8:30pm EST · $599, hold your spot with $99.",
+  endsOn: "2027-01-19",
 };
 
 // Public proof points (sources in the internal IGA notes).
